@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+
+# data & run artifacts (too big / not for a public repo)
+/data/
+/runs/
+/videos/
+*.zst
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node / web
+node_modules/
+
+# os
+.DS_Store
+
+# keep the template
+!.env.example

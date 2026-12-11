@@ -1,0 +1,53 @@
+# Hacker News window w0001 | stories 2006-10-09 → 2006-10-22 | 44 stories, 6 comments
+#S 1 | 2006-10-09 | pts 57 | cmts 15 | ycombinator.com | Y Combinator
+#C 15 ^1 | "the rising star of venture capital" -unknown VC eating lunch on SHR
+#C 17 ^15 | Is there anywhere to eat on Sandhill Road?
+#S 2 | 2006-10-09 | pts 16 | cmts 0 | paulgraham.com | A Student's Guide to Startups
+#S 3 | 2006-10-09 | pts 7 | cmts 0 | foundersatwork.com | Woz Interview: the early days of Apple
+#S 4 | 2006-10-09 | pts 5 | cmts 0 | avc.blogs.com | NYC Developer Dilemma
+#S 5 | 2006-10-09 | pts 7 | cmts 0 | techcrunch.com | Google, YouTube acquisition announcement could come tonight
+#S 6 | 2006-10-09 | pts 4 | cmts 0 | 360techblog.com | Business Intelligence the Inkling Way: cool prediction markets software
+#S 7 | 2006-10-09 | pts 5 | cmts 0 | featured.gigaom.com | Sevin Rosen Unfunds - why?
+#S 8 | 2006-10-09 | pts 10 | cmts 0 | news.bbc.co.uk | LikeBetter featured by BBC
+#S 9 | 2006-10-09 | pts 4 | cmts 0 | weekendr.com | weekendr: social network for the weekend
+#S 10 | 2006-10-09 | pts 3 | cmts 0 | techcrunch.com | PhotoShow: Broadcast Photos to Cable TV
+#S 11 | 2006-10-09 | pts 5 | cmts 0 | useit.com | Participation Inequality: Encouraging More Users to Contribute
+#S 12 | 2006-10-09 | pts 5 | cmts 0 | wired.com | Wired: The Desktop is Dead
+#S 13 | 2006-10-09 | pts 5 | cmts 0 | paulgraham.com | The Hardest Lessons for Startups to Learn
+#S 14 | 2006-10-09 | pts 4 | cmts 0 | blogs.zdnet.com | Small is Beautiful: Building a Successful Company with Less Capital
+#S 16 | 2006-10-09 | pts 11 | cmts 0 | feld.com | Feld: Question Regarding NDAs
+#S 18 | 2006-10-09 | pts 3 | cmts 0 | thealarmclock.com | Voddler Raises $2.2M For Virtual Cable TV
+#S 19 | 2006-10-09 | pts 2 | cmts 0 | technologyreview.com | Will Silicon Light Illuminate the Future?
+#S 20 | 2006-10-09 | pts 8 | cmts 1 | avc.blogs.com | Salaries at VC-backed companies
+#C 23 ^20 | This is interesting, but the limitations become apparent with one of their example searches: http://tinyurl.com/qqnum
+This comparison shows "early stage" companies offering a higher salary than fortune XXX companies. However, these numbers don't seem to indicate total compensation, such as benefits and stock or options.
+Still, a cool use of search technology.
+#S 21 | 2006-10-10 | pts 6 | cmts 1 | techcrunch.com | Best IRR ever? YouTube 1.65B...
+#C 22 ^21 | It's kind of funny that Sevin Rosen is giving up at the same time Sequoia is scoring on this scale.
+#S 24 | 2006-10-10 | pts 9 | cmts 0 | startup-review.com | MySpace: Not a purely viral start
+#S 25 | 2006-10-10 | pts 5 | cmts 0 | usatoday.com | A Story About Not Going IPO During The Bubble
+#S 27 | 2006-10-10 | pts 12 | cmts 0 | google.com | Google Acquires YouTube For $1.6B
+#S 32 | 2006-10-10 | pts 5 | cmts 0 | scratchtop.com | Scratchtop - notepad for the web
+#S 37 | 2006-10-10 | pts 4 | cmts 1 | marcusfoster.com | Woah, Scrybe! - A new kind of online organiser.
+#C 41 ^37 | it's interesting how a simple set of features can make the product seem wholly different, new, and interesting. that, and the use of 'revolutionary' and 'incredible' everywhere. =)
+#S 38 | 2006-10-10 | pts 3 | cmts 0 | nytimes.com | Dot-Com Boom Echoed in Deal to Buy YouTube - New York Times
+#S 39 | 2006-10-10 | pts 3 | cmts 0 | techcrunch.com | Competitio.us: track your competitors online
+#S 40 | 2006-10-10 | pts 3 | cmts 0 | cioinsight.com | Scoble: Google web apps "will sneak in the back door"
+#S 42 | 2006-10-11 | pts 5 | cmts 0 | venturebeat.com | An alternative to VC: "Selling In"
+#S 43 | 2006-10-11 | pts 3 | cmts 1 | nytimes.com | Yahoo's Growth Being Eroded by New Rivals - New York Times
+#C 44 ^43 | Welcome back, Randall
+#S 45 | 2006-10-11 | pts 5 | cmts 0 | techcrunch.com | Coghead Goes Live: Build Applications Visually
+#S 46 | 2006-10-11 | pts 4 | cmts 0 | rentometer.com | Rentometer: Check How Your Rent Compares to Others in Your Area
+#S 47 | 2006-10-11 | pts 2 | cmts 0 | business2.blogs.com | Another audience-driven news site that thinks it will win by paying users
+#S 49 | 2006-10-12 | pts 4 | cmts 0 | techcrunch.com | Preezo Enters Online Office Race
+#S 50 | 2006-10-12 | pts 4 | cmts 0 | masshightech.bizjournals.com | Boston VCs invest in fewer consumer Internet startups than Silicon Valley firms
+#S 51 | 2006-10-12 | pts 3 | cmts 0 | techcrunch.com | How Much Money Do You Make?
+#S 52 | 2006-10-12 | pts 2 | cmts 0 | polls.gigaom.com | Winners and Losers in the Google YouTube deal
+#S 53 | 2006-10-12 | pts 7 | cmts 0 | rondam.blogspot.com | Top ten geek business myths
+#S 54 | 2006-10-13 | pts 1 | cmts 0 | techcrunch.com | The PayPerPost Virus Spreads
+#S 55 | 2006-10-13 | pts 2 | cmts 0 | techcrunch.com | RealTravel Trip Planner: Cut, Paste & Share Travel Tips
+#S 56 | 2006-10-14 | pts 4 | cmts 0 | nytimes.com | Cyberface: New technology that "captures the soul"
+#S 57 | 2006-10-14 | pts 12 | cmts 1 | rampantgames.com | Black triangle: a useful shorthand and metaphor
+#S 58 | 2006-10-15 | pts 7 | cmts 0 | nytimes.com | NYT: How Friendster Blew It
+#S 59 | 2006-10-17 | pts 3 | cmts 0 | nytimes.com | NYT on the network of ex-PayPal employees in Silicon Valley
+#S 61 | 2006-10-22 | pts 2 | cmts 0 | nytimes.com | VCs Prefer to Fund Nearby Firms - New York Times

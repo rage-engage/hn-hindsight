@@ -1,0 +1,578 @@
+"""`hns` command-line entry point."""
+
+from __future__ import annotations
+
+import typer
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+
+
+@app.command("download")
+def download_cmd(workers: int = typer.Option(16, help="Parallel file downloads")) -> None:
+    """Fetch the raw Parquet files (data/*, stats.csv) into data/raw."""
+    from hns.download import download
+
+    download(max_workers=workers)
+
+
+@app.command("backfill")
+def backfill_cmd(months: list[str] = typer.Argument(..., help="Months as YYYY-MM")) -> None:
+    """Pull months missing from the HF dataset from its upstream (ClickHouse playground) into data/raw/backfill."""
+    from hns.download import backfill
+
+    backfill(months)
+
+
+@app.command("hnapi")
+def hnapi_cmd(
+    end: int = typer.Option(None, help="Last item id (default: maxitem at first run, then remembered)"),
+    concurrency: int = typer.Option(64, help="Parallel GETs"),
+    consolidate_only: bool = typer.Option(False, "--consolidate-only", help="Only rebuild the monthly files"),
+) -> None:
+    """Backfill everything after the HF dataset (id > 49,395,220) from the official HN API."""
+    from hns import hnapi
+
+    if consolidate_only:
+        hnapi.consolidate()
+    else:
+        hnapi.backfill(end=end, concurrency=concurrency)
+
+
+@app.command("probe")
+def probe_cmd(name: str = typer.Argument(..., help="basic | cache | cache_concurrent | rate")) -> None:
+    """Phase 0 API probes. Results go to runs/probe/<name>.json."""
+    import asyncio
+    import json
+
+    from hns.probe import PROBES
+
+    if name not in PROBES:
+        raise typer.BadParameter(f"unknown probe {name!r}; choose from {sorted(PROBES)}")
+    out = asyncio.run(PROBES[name]())
+    print(json.dumps(out, indent=2, ensure_ascii=False)[:6000])
+
+
+pack_app = typer.Typer(no_args_is_help=True, help="P0 Pack: roots -> threads -> windows.")
+app.add_typer(pack_app, name="pack")
+
+
+@pack_app.command("roots")
+def pack_roots() -> None:
+    """Root story id of every item in the archive -> data/derived/roots.parquet."""
+    from hns import pack
+
+    pack.roots()
+
+
+@pack_app.command("threads")
+def pack_threads(
+    first: str = typer.Option(..., "--from", help="First story month, YYYY-MM"),
+    last: str = typer.Option(..., "--to", help="Last story month, YYYY-MM"),
+    workers: int = typer.Option(8),
+    force: bool = typer.Option(False, help="Rebuild months that already exist"),
+) -> None:
+    """Render every thread (story + comments, tree order, cleaned, token-counted) per story month."""
+    from hns import pack
+
+    pack.threads(first, last, workers=workers, force=force)
+
+
+@pack_app.command("windows")
+def pack_windows(
+    first: str = typer.Option(..., "--from"),
+    last: str = typer.Option(..., "--to"),
+    target: int = typer.Option(..., help="Target estimated (o200k) tokens per window"),
+    name: str = typer.Option(None, help="Output folder under data/windows (default: <from>_<to>_<target>k)"),
+) -> None:
+    """Group whole threads into windows of ~target tokens."""
+    from hns import pack
+
+    pack.windows(first, last, target, name)
+
+
+@pack_app.command("stats")
+def pack_stats_cmd(name: str = typer.Argument(..., help="Pack folder under data/windows")) -> None:
+    """Write reports/pack_stats.md for one pack."""
+    from hns.stats import pack_stats
+
+    pack_stats(name)
+
+
+@pack_app.command("judge-stats")
+def judge_stats_cmd() -> None:
+    """Write reports/judge_input_stats.md (Judge story-list size per score threshold)."""
+    from hns.stats import judge_stats
+
+    judge_stats()
+
+
+@app.command("probe-windows")
+def probe_windows_cmd(
+    name: str = typer.Argument(..., help="Pack folder under data/windows"),
+    wids: str = typer.Argument(..., help="Comma-separated window ids, sent concurrently"),
+    effort: str = typer.Option("low"),
+) -> None:
+    """Calibration + throughput probe on real packed windows (small pilot)."""
+    import asyncio
+    import json
+
+    from hns.probe import windows_probe
+
+    out = asyncio.run(windows_probe(name, wids.split(","), effort))
+    print(json.dumps(out, indent=2))
+
+
+run_app = typer.Typer(no_args_is_help=True, help="LLM passes.")
+app.add_typer(run_app, name="run")
+
+
+def _select(pack: str, windows: str | None, years: str | None) -> list[str]:
+    from hns.passes.p1_discover import manifest
+
+    man = manifest(pack)
+    wids = sorted(man)
+    if windows:
+        sel: list[str] = []
+        for part in windows.split(","):
+            if "-" in part:
+                a, b = part.split("-")
+                sel += [w for w in wids if a <= w <= b]
+            else:
+                sel.append(part)
+        wids = [w for w in sel if w in man]
+    if years:
+        ys = {int(y) for y in years.split(",")}
+        wids = [w for w in wids if man[w]["story_time_min"].year in ys]
+    return wids
+
+
+def _run_pass(passname: str, pack: str, windows, years, effort: str, concurrency: int, tag, force: bool, dry_run: bool,
+              out_per_window: int) -> None:
+    import asyncio
+    import json
+    import time
+    from datetime import datetime, timezone
+
+    from hns.client import new_http
+    from hns.config import OPUS_PRICE, PRICE
+    from hns.pack import TOKENS_PER_REAL
+    from hns.passes import ai_ledger, labels, p1_discover
+    from hns.runner import run_pool
+
+    mod = {"p1": p1_discover, "ai": ai_ledger, "labels": labels}[passname]
+    man = p1_discover.manifest(pack)
+    wids = _select(pack, windows, years)
+    out = mod.OUT / (pack if not tag else f"{pack}@{tag}")
+    todo = [w for w in wids if force or not mod.is_done(out, w, man[w]["sha256"])]
+    toks = sum(man[w]["est_tokens"] for w in todo) / TOKENS_PER_REAL
+    out_toks = out_per_window * len(todo)
+    print(f"{passname} {pack}{'@' + tag if tag else ''}: {len(todo)} of {len(wids)} windows to run, effort {effort}, concurrency {concurrency}")
+    print(f"  input  ≈ {toks / 1e6:,.1f}M tokens, output ≈ {out_toks / 1e6:,.1f}M ({out_per_window / 1e3:.0f}K/window assumed)")
+    # Output-bound (reports/pilot_p1.md): ~120 output tokens/s per call in flight.
+    hours = max(toks / 2.2e6 / 60, out_toks / (concurrency * 120) / 3600)
+    print(f"  time   ≈ {hours:,.1f} h (output-bound at ~120 tok/s per call x {concurrency} calls, or 2.2M input tokens/min)")
+    print(f"  list   ≈ ${(toks * PRICE['input'] + out_toks * PRICE['output']) / 1e6:,.2f}   "
+          f"Opus-equivalent ≈ ${(toks * OPUS_PRICE['input'] + out_toks * OPUS_PRICE['output']) / 1e6:,.0f}", flush=True)
+    if dry_run or not todo:
+        return
+
+    failed_path = out / "failed.jsonl"
+    t_start = time.monotonic()
+
+    def done(wid, res, stats, lim):
+        el = (time.monotonic() - t_start) / 60
+        extra = res.get("summary") or (f"cov {res['cov']:.3f} ent {res['ent']} pred {res['pred']} retro {res['retro']} "
+                                       f"compl {res['compl']} bad_ids {res['bad_ids']}")
+        print(f"{datetime.now():%H:%M:%S} ok {res['wid']} {res['s']}s in {res['in'] / 1e3:.0f}K out {res['out'] / 1e3:.1f}K "
+              f"(reason {res['reason'] / 1e3:.1f}K) {extra} | {stats['ok']}/{len(todo)} "
+              f"| {lim.tokens_last_minute() / 1e6:.1f}M tok sent last min | {el:.0f} min", flush=True)
+
+    def error(wid, e, stats):
+        print(f"{datetime.now():%H:%M:%S} FAIL {wid}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+        out.mkdir(parents=True, exist_ok=True)
+        with open(failed_path, "a") as f:
+            f.write(json.dumps({"wid": wid, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                "error": f"{type(e).__name__}: {str(e)[:1000]}"}) + "\n")
+
+    async def main():
+        async with new_http() as http:
+            return await run_pool(
+                todo,
+                lambda w: mod.run_window(http, pack, w, effort=effort, man=man, label=tag, out=out),
+                concurrency=concurrency,
+                cost_of=lambda w: int(man[w]["est_tokens"] / TOKENS_PER_REAL),
+                on_done=done,
+                on_error=error,
+            )
+
+    stats = asyncio.run(main())
+    print(f"done: {stats['ok']} ok, {stats['failed']} failed, {stats['wall_s'] / 60:.1f} min", flush=True)
+
+
+@run_app.command("p1")
+def run_p1(
+    pack: str = typer.Option("ai-500k", help="Pack folder under data/windows"),
+    windows: str = typer.Option(None, help="w0001,w0005 or w0001-w0100 (default: all)"),
+    years: str = typer.Option(None, help="Only windows whose first story is in these years, e.g. 2023,2024"),
+    effort: str = typer.Option("low", help="reasoning_effort: low | medium | high | max"),
+    concurrency: int = typer.Option(9),
+    tag: str = typer.Option(None, help="Write to runs/p1/<pack>@<tag> (pilots, effort comparisons)"),
+    force: bool = typer.Option(False, help="Re-run windows that already have a valid output"),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Print the token/time/cost estimate and exit"),
+) -> None:
+    """P1 Discover over a pack, pipelined and resumable."""
+    _run_pass("p1", pack, windows, years, effort, concurrency, tag, force, dry_run, out_per_window=25_000)
+
+
+@run_app.command("ai")
+def run_ai(
+    pack: str = typer.Option("ai-sel-150k", help="AI-selection pack under data/windows (hns ai-select)"),
+    windows: str = typer.Option(None),
+    years: str = typer.Option(None),
+    effort: str = typer.Option("low"),
+    concurrency: int = typer.Option(9),
+    tag: str = typer.Option(None),
+    force: bool = typer.Option(False),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    """AI Ledger over an AI-selection pack, pipelined and resumable."""
+    _run_pass("ai", pack, windows, years, effort, concurrency, tag, force, dry_run, out_per_window=60_000)
+
+
+@run_app.command("labels")
+def run_labels(
+    pack: str = typer.Option("labels-all", help="Label batch pack under data/windows (hns labels-build)"),
+    windows: str = typer.Option(None),
+    effort: str = typer.Option("low"),
+    concurrency: int = typer.Option(3),
+    tag: str = typer.Option(None),
+    force: bool = typer.Option(False),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    """Story labels from title lines, pipelined and resumable."""
+    _run_pass("labels", pack, windows, None, effort, concurrency, tag, force, dry_run, out_per_window=58_000)
+
+
+@app.command("labels-build")
+def labels_build_cmd(
+    name: str = typer.Option("labels-all"),
+    first: str = typer.Option(None, "--from"),
+    last: str = typer.Option(None, "--to"),
+) -> None:
+    """Batches of 2,000 title lines: stories with >=10 comments plus a 2% sample of the rest."""
+    from hns.passes.labels import build
+
+    build(name, first, last)
+
+
+judge_app = typer.Typer(no_args_is_help=True, help="P2 Judge on raw story history.")
+app.add_typer(judge_app, name="judge")
+
+
+@judge_app.command("build")
+def judge_build(min_score: int = typer.Option(200)) -> None:
+    """Write data/judge/stories_ge<T>.txt: every live story with score >= T, one raw line each."""
+    from hns.passes.judge import build_input
+
+    build_input(min_score)
+
+
+@judge_app.command("run")
+def judge_run(
+    min_score: int = typer.Option(200),
+    effort: str = typer.Option("high"),
+    tag: str = typer.Option("v1"),
+    run_id: int = typer.Option(1, help="Independent run number (keep races found in >= 2 runs)"),
+    mentions: str = typer.Option(None, help="Mentions folder for the stage-A entities (default: built for this run)"),
+) -> None:
+    """Run the Judge: two calls (entities, then races/hypotheses/subjects) on the cached story list."""
+    import asyncio
+
+    from hns.passes.judge import run
+
+    asyncio.run(run(min_score, effort, tag, run_id, mentions))
+
+
+@app.command("items")
+def items_cmd(
+    first: str = typer.Option(..., "--from"),
+    last: str = typer.Option(..., "--to"),
+    workers: int = typer.Option(6),
+    force: bool = typer.Option(False),
+) -> None:
+    """Explode rendered threads into one row per story/comment -> data/derived/items/<month>.parquet."""
+    from hns.dossier import items
+
+    items(first, last, workers, force)
+
+
+lc_app = typer.Typer(no_args_is_help=True, help="L1-L3 long-context tasks on subject dossiers.")
+app.add_typer(lc_app, name="lc")
+
+
+@lc_app.command("mentions")
+def lc_mentions(
+    catalog: str = typer.Argument(..., help="Judge catalog JSON (runs/judge/...)"),
+    first: str = typer.Option("2006-10", "--from"),
+    last: str = typer.Option("2026-12", "--to"),
+    workers: int = typer.Option(6),
+    name: str = typer.Option(None, help="Mentions folder name (default: catalog file stem)"),
+) -> None:
+    """Keyword pass with the catalog's aliases -> data/derived/mentions/<name>/<month>.parquet."""
+    from pathlib import Path
+
+    from hns.dossier import mentions
+
+    mentions(Path(catalog), first, last, workers, name)
+
+
+@lc_app.command("build")
+def lc_build(
+    catalog: str = typer.Argument(...),
+    task: str = typer.Option(..., help="L1 | L2 | L3"),
+    subjects: str = typer.Option(None, help="Comma-separated subject ids (default: all subjects with this task)"),
+    name: str = typer.Option(None, help="Mentions folder name (default: catalog file stem)"),
+) -> None:
+    """Build raw subject dossiers (deterministic selection, time order) for one task."""
+    import json
+    from pathlib import Path
+
+    from hns.passes.longctx import build
+
+    cat = json.loads(Path(catalog).read_text())
+    name = name or Path(catalog).stem
+    want = set(subjects.split(",")) if subjects else None
+    for s in cat["subjects"]:
+        if task not in s["tasks"] or (want and s["subject_id"] not in want):
+            continue
+        out, meta = build(Path(catalog), s, task, name)
+        print(f"{task} {s['subject_id']}: {meta['est_tokens']:,} est tokens -> {out}", flush=True)
+
+
+@lc_app.command("run")
+def lc_run(
+    catalog: str = typer.Argument(...),
+    task: str = typer.Option(...),
+    subjects: str = typer.Option(None),
+    effort: str = typer.Option("high"),
+    concurrency: int = typer.Option(3),
+    inflight: float = typer.Option(3.6e6, help="Max dossier tokens in flight (other passes use the rest of the 5M)"),
+    tag: str = typer.Option("v1"),
+    name: str = typer.Option(None, help="Dossier/mentions folder name (default: catalog file stem)"),
+    force: bool = typer.Option(False),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    """Run L1/L2/L3 on built dossiers: one call per subject, pipelined, resumable."""
+    import asyncio
+    import json
+    import time
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    from hns.client import new_http
+    from hns.pack import TOKENS_PER_REAL
+    from hns.passes.longctx import DOSSIERS, OUT, run_one
+    from hns.runner import Limiter
+
+    cat = json.loads(Path(catalog).read_text())
+    name = name or Path(catalog).stem
+    want = set(subjects.split(",")) if subjects else None
+    subs = [s["subject_id"] for s in cat["subjects"] if task in s["tasks"] and (not want or s["subject_id"] in want)]
+    meta = {s: json.loads((DOSSIERS / name / task / f"{s}.json").read_text()) for s in subs
+            if (DOSSIERS / name / task / f"{s}.json").exists()}
+    todo = [s for s in meta if force or not (OUT / name / task / f"{s}.json").exists()]
+    todo.sort(key=lambda s: -meta[s]["est_tokens"])  # biggest first, so the tail is short
+    toks = sum(meta[s]["est_tokens"] for s in todo) / TOKENS_PER_REAL
+    print(f"{task} {name}: {len(todo)} of {len(subs)} subjects to run ({len(subs) - len(meta)} without a dossier), "
+          f"≈{toks / 1e6:,.1f}M input tokens, ≈{len(todo) * 25_000 / 1e6:.1f}M output, concurrency {concurrency}", flush=True)
+    if dry_run or not todo:
+        return
+    failed = OUT / name / task / "failed.jsonl"
+
+    async def main():
+        lim = Limiter(concurrency=concurrency, inflight_tokens=inflight)
+        async with new_http(timeout_s=3600) as http:
+            async def one(s):
+                n = int(meta[s]["est_tokens"] / TOKENS_PER_REAL)
+                await lim.acquire(n)
+                try:
+                    res = await run_one(http, name, task, s, effort, tag)
+                    print(f"{datetime.now():%H:%M:%S} " + json.dumps(res), flush=True)
+                except Exception as e:
+                    print(f"{datetime.now():%H:%M:%S} FAIL {s}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+                    failed.parent.mkdir(parents=True, exist_ok=True)
+                    with open(failed, "a") as f:
+                        f.write(json.dumps({"subject": s, "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                            "error": f"{type(e).__name__}: {str(e)[:1000]}"}) + "\n")
+                finally:
+                    await lim.release(n)
+            t0 = time.monotonic()
+            await asyncio.gather(*(one(s) for s in todo))
+            print(f"done {task}: {len(todo)} subjects in {(time.monotonic() - t0) / 60:.0f} min", flush=True)
+
+    asyncio.run(main())
+
+
+@lc_app.command("report")
+def lc_report(
+    catalog: str = typer.Argument(...),
+    task: str = typer.Option("L1", help="L1 (others to come)"),
+    name: str = typer.Option(None, help="Run folder name (default: catalog file stem)"),
+    min_days: int = typer.Option(90, help="Outcome evidence must be at least this many days after the prediction"),
+) -> None:
+    """Aggregate a task's outputs with the timestamp integrity rules -> reports/ (no model call)."""
+    import json
+    from pathlib import Path
+
+    from hns.l1_report import aggregate
+
+    if task != "L1":
+        raise typer.BadParameter("only L1 for now")
+    print(json.dumps(aggregate(Path(catalog), name or Path(catalog).stem, min_days), indent=1))
+
+
+@app.command("site")
+def site_cmd(
+    catalog: str = typer.Argument("runs/judge/v1_curated.json"),
+    name: str = typer.Option("v1_ge200_run1"),
+) -> None:
+    """Write the results site's data (site/data/*.json) and site/index.html. No model call."""
+    import json
+    from pathlib import Path
+
+    from hns.site import build
+
+    print(json.dumps(build(Path(catalog), name), indent=1))
+
+
+abl_app = typer.Typer(no_args_is_help=True, help="L1 ablation: chunked (A) and RAG (B) vs full context (C).")
+app.add_typer(abl_app, name="ablation")
+
+ABL_SUBJECTS = "vcs-migrations,cloud-hosting-costs,sqlite-everywhere,open-weight-models"
+
+
+@abl_app.command("run")
+def ablation_run(
+    name: str = typer.Option("v1_ge200_run1"),
+    subjects: str = typer.Option(ABL_SUBJECTS),
+    arms: str = typer.Option("A,B"),
+    effort: str = typer.Option("high"),
+    concurrency: int = typer.Option(1),
+    inflight: float = typer.Option(1.0e6),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    """Run arms A (chunked map-reduce) and B (vector RAG) of the L1 ablation. Resumable."""
+    import asyncio
+    import json
+    import time
+    from datetime import datetime
+
+    from hns.ablation import plan, rag_batches, run_chunked, run_rag
+    from hns.client import new_http
+    from hns.runner import Limiter
+
+    subs = subjects.split(",")
+    want = set(arms.split(","))
+    p = plan(name, subs)
+    a = sum(v["A_calls"] for v in p.values()) if "A" in want else 0
+    b = sum(v["B_calls"] for v in p.values()) if "B" in want else 0
+    est_in = (sum(v["est_tokens"] for v in p.values()) * 1.05 if "A" in want else 0) + b * 95_000
+    print(f"ablation {name}: {len(subs)} subjects, arm A ≈{a} calls, arm B ≤{b} calls, ≈{est_in / 1e6:.1f}M input, "
+          f"≈${est_in / 1e6 * 0.10 + (a + b) * 12_000 / 1e6 * 0.50:.2f} list", flush=True)
+    print(json.dumps(p), flush=True)
+    if dry_run:
+        return
+    prepared = {}
+    if "B" in want:
+        for s in subs:
+            t0 = time.monotonic()
+            prepared[s] = rag_batches(name, s)
+            print(f"{datetime.now():%H:%M:%S} retrieval ready {s}: {len(prepared[s][1])} calls "
+                  f"({time.monotonic() - t0:.0f} s)", flush=True)
+
+    async def main():
+        lim = Limiter(concurrency=concurrency, inflight_tokens=inflight)
+        async with new_http(timeout_s=3600) as http:
+            async def go(arm, s):
+                t0 = time.monotonic()
+                try:
+                    if arm == "A":
+                        r = await run_chunked(http, lim, name, s, effort)
+                    else:
+                        r = await run_rag(http, lim, name, s, prepared[s], effort)
+                    print(f"{datetime.now():%H:%M:%S} done {arm} {s}: {len(r['rows'])} rows "
+                          f"({(time.monotonic() - t0) / 60:.0f} min)", flush=True)
+                except Exception as e:
+                    print(f"{datetime.now():%H:%M:%S} FAIL {arm} {s}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+            await asyncio.gather(*(go(arm, s) for s in subs for arm in ("A", "B") if arm in want))
+
+    asyncio.run(main())
+
+
+@abl_app.command("report")
+def ablation_report(
+    name: str = typer.Option("v1_ge200_run1"),
+    subjects: str = typer.Option(ABL_SUBJECTS),
+) -> None:
+    """Score the finished arms against each other -> reports/ablation.md. No model call."""
+    import json
+
+    from hns.ablation import score
+
+    print(json.dumps(score(name, subjects.split(",")), indent=1))
+
+
+@app.command("ai-select")
+def ai_select_cmd(
+    first: str = typer.Option(..., "--from"),
+    last: str = typer.Option(..., "--to"),
+    target: int = typer.Option(150_000, help="Target est. tokens per window"),
+    name: str = typer.Option(None),
+) -> None:
+    """Select AI-related text (AI-titled threads whole, AI-mentioning comments with parent) into windows."""
+    from hns.ai_select import build
+
+    build(first, last, target, name)
+
+
+@app.command("eval")
+def eval_cmd(
+    name: str = typer.Argument("p1", help="p1 | ai"),
+    effort: str = typer.Option("low"),
+) -> None:
+    """Golden eval on a synthetic window (small Savant call)."""
+    import json
+
+    from hns.evals import main, main_ai
+
+    res = {"p1": main, "ai": main_ai}[name](effort)
+    print(json.dumps(res, indent=1))
+    print(f"{name} golden @ {effort}: {res['passed']}/{res['total']} passed")
+
+
+@app.command("status")
+def status_cmd(minutes: int = typer.Option(10, help="Throughput window")) -> None:
+    """Progress per pass and recent throughput from the ledger."""
+    from hns.status import status
+
+    print(status(minutes))
+
+
+@app.command("cost")
+def cost_cmd(since: str = typer.Option(None, help="ISO timestamp (UTC), e.g. 2026-12-11T05:00")) -> None:
+    """Ledger totals per pass: tokens, cached, reasoning, list $ and Opus-equivalent $."""
+    from hns.status import cost
+
+    print(cost(since))
+
+
+@app.command("version")
+def version_cmd() -> None:
+    """Print the package version."""
+    from importlib.metadata import version
+
+    print(version("hackernews-sweep"))
+
+
+if __name__ == "__main__":
+    app()

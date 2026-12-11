@@ -1,0 +1,133 @@
+"""Static results site: site/page.html (hand-written page) + site/data/*.json (generated here).
+
+`hns site` writes the data files and site/index.html (page.html wrapped in a full HTML document, for
+GitHub Pages). No model call. Content rules apply here too: the L1 rows are already filtered by
+l1_report; L2 rows go through the same politics filter and username check before they're written.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import statistics as st
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pyarrow.parquet as pq
+
+from hns.config import ROOT
+from hns.guards import is_political
+from hns.passes.longctx import DOSSIERS, OUT as LC_OUT
+
+SITE = ROOT / "site"
+HEADLINE = ("came_true", "came_false", "partly")
+
+
+def _ym(ts: float) -> str:
+    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m")
+
+
+def _distance(name: str, rows: list[dict]) -> dict:
+    """Where each judged prediction and its farthest outcome sat inside the same dossier (est tokens)."""
+    dist = []
+    for sid in sorted({r["subject"] for r in rows}):
+        p = DOSSIERS / name / "L1" / f"{sid}.txt"
+        text = p.read_text()
+        tpc = json.loads(p.with_suffix(".json").read_text())["est_tokens"] / len(text)
+        pos = {int(m.group(1)): m.start() for m in re.finditer(r"^#C (\d+)", text, re.M)}
+        for r in rows:
+            if r["subject"] == sid and r["verdict"] in HEADLINE and r["cid"] in pos:
+                d = [abs(pos[e] - pos[r["cid"]]) * tpc for e in r["evidence"] if e in pos]
+                if d:
+                    dist.append(max(d))
+    gaps = [r["gap_days"] / 365.25 for r in rows if r["verdict"] in HEADLINE]
+    share = lambda xs, x: round(100 * sum(v >= x for v in xs) / len(xs))
+    return {"tokens_median": round(st.median(dist)), "tokens_ge_100k": share(dist, 1e5),
+            "tokens_ge_1m": share(dist, 1e6), "years_median": round(st.median(gaps), 1),
+            "years_ge_10": share(gaps, 10)}
+
+
+def _l2(name: str, subjects: dict[str, str], safe: set[str]) -> dict:
+    from hns.l1_report import _lookup, user_hits
+
+    files = sorted((LC_OUT / name / "L2").glob("*.json"))
+    raw = {f.stem: json.loads(f.read_text()) for f in files}
+    ids = {x for d in raw.values() for r in d["rows"] for x in r.get("evidence", [])}
+    times, by, _ = _lookup(ids)
+    subs, issues, dropped = [], [], {"political": 0, "username": 0}
+    for sid, d in sorted(raw.items()):
+        longest = next((r["longest"] for r in d["rows"] if "longest" in r), [])
+        n = 0
+        for r in d["rows"]:
+            if "issue" not in r:
+                continue
+            if is_political(r["issue"], r["desc"]):
+                dropped["political"] += 1
+                continue
+            handles = {by[x] for x in r["evidence"] if x in by}
+            if user_hits(r["desc"], handles, safe) or user_hits(r["issue"], handles, safe):
+                dropped["username"] += 1
+                continue
+            issues.append({"s": sid, "i": r["issue"], "d": r["desc"], "f": r["first"], "l": r["last"],
+                           "st": r["status"], "ev": [[x, _ym(times[x])] for x in r["evidence"] if x in times],
+                           "lg": r["issue"] in longest})
+            n += 1
+        subs.append({"id": sid, "name": subjects.get(sid, sid), "n": n})
+    return {"subjects": subs, "issues": issues, "dropped": dropped}
+
+
+def build(catalog: Path, name: str) -> dict:
+    cat = json.loads(catalog.read_text())
+    subjects = {s["subject_id"]: s["name"] for s in cat["subjects"]}
+    rows = pq.read_table(LC_OUT / name / "L1_predictions.parquet").to_pylist()
+    consensus = json.loads((LC_OUT / name / "L1_consensus.json").read_text())
+    audit_p = LC_OUT / name / "L1_audit.json"
+    audit = json.loads(audit_p.read_text()) if audit_p.exists() else None
+
+    l1_subs = []
+    for sid in sorted({r["subject"] for r in rows}):
+        rs = [r for r in rows if r["subject"] == sid]
+        c = {v: sum(1 for r in rs if r["verdict"] == v) for v in
+             ("came_true", "came_false", "partly", "unresolved", "unclear", "too_soon", "model_knowledge")}
+        l1_subs.append({"id": sid, "name": subjects.get(sid, sid), "consensus": consensus.get(sid, ""), "c": c})
+    preds = [{"s": r["subject"], "c": r["cid"], "t": _ym(r["time"]), "v": r["verdict"], "cl": r["claim"],
+              "ev": [[x, _ym(t)] for x, t in zip(r["evidence"], r["ev_times"])], "to": r["title_only"]}
+             for r in sorted(rows, key=lambda r: r["time"])]
+    eras = []
+    for e in cat["eras"]:
+        es = [r for r in rows if e["start"] <= _ym(r["time"]) <= e["end"] and r["verdict"] in HEADLINE]
+        eras.append({"name": e["name"], "start": e["start"][:4], "end": e["end"][:4],
+                     **{v: sum(1 for r in es if r["verdict"] == v) for v in HEADLINE}})
+    judged = [r for r in rows if r["verdict"] in HEADLINE]
+    t = sum(r["verdict"] == "came_true" for r in judged)
+    f = sum(r["verdict"] == "came_false" for r in judged)
+    p = sum(r["verdict"] == "partly" for r in judged)
+    meta = {"built": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "run": name,
+            "l1": {"subjects": len(l1_subs), "predictions": len(rows), "judged": len(judged),
+                   "came_true": t, "came_false": f, "partly": p,
+                   "hit": round(100 * t / (t + f)), "hit_half": round(100 * (t + 0.5 * p) / (t + f + p)),
+                   **_distance(name, rows)},
+            "audit": None if not audit else {
+                k: sum(1 for i in audit["items"] if i["audit"] == k)
+                for k in ("supported", "strength_off", "not_forecast", "wrong")},
+            "eras": eras}
+    from hns.l1_report import entity_words
+
+    l2 = _l2(name, subjects, entity_words(cat))
+    meta["l2"] = {"subjects": len(l2["subjects"]), "issues": len(l2["issues"]), "planned": sum(
+        1 for s in cat["subjects"] if "L2" in s["tasks"])}
+
+    data = SITE / "data"
+    data.mkdir(parents=True, exist_ok=True)
+    (data / "meta.json").write_text(json.dumps(meta, separators=(",", ":")))
+    (data / "l1.json").write_text(json.dumps({"subjects": l1_subs, "preds": preds}, separators=(",", ":")))
+    (data / "l2.json").write_text(json.dumps(l2, separators=(",", ":")))
+    page = (SITE / "page.html").read_text()
+    (SITE / "index.html").write_text(
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        "<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
+        "body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>\n"
+        "</head>\n<body>\n" + page + "\n</body>\n</html>\n")
+    return {"l1_subjects": len(l1_subs), "preds": len(preds), "l2_subjects": len(l2["subjects"]),
+            "l2_issues": len(l2["issues"]), "dropped_l2": l2["dropped"], **meta["l1"]}
