@@ -476,18 +476,23 @@ def ablation_run(
     p = plan(name, subs)
     a = sum(v["A_calls"] for v in p.values()) if "A" in want else 0
     b = sum(v["B_calls"] for v in p.values()) if "B" in want else 0
-    est_in = (sum(v["est_tokens"] for v in p.values()) * 1.05 if "A" in want else 0) + b * 95_000
-    print(f"ablation {name}: {len(subs)} subjects, arm A ≈{a} calls, arm B ≤{b} calls, ≈{est_in / 1e6:.1f}M input, "
-          f"≈${est_in / 1e6 * 0.10 + (a + b) * 12_000 / 1e6 * 0.50:.2f} list", flush=True)
+    dd = sum(v["D_calls"] for v in p.values()) * len(want & {"D", "E"})
+    est_in = (sum(v["est_tokens"] for v in p.values()) * 1.05 if "A" in want else 0) + (b + dd) * 95_000
+    print(f"ablation {name}: {len(subs)} subjects, arm A ≈{a} calls, arm B ≤{b} calls, arm D ≤{dd} calls, "
+          f"≈{est_in / 1e6:.1f}M input, ≈${est_in / 1e6 * 0.10 + (a + b + dd) * 12_000 / 1e6 * 0.50:.2f} list", flush=True)
     print(json.dumps(p), flush=True)
     if dry_run:
         return
     prepared = {}
-    if "B" in want:
+    from hns.ablation import RAG_ARMS
+
+    for arm, (src, _) in RAG_ARMS.items():
+        if arm not in want:
+            continue
         for s in subs:
             t0 = time.monotonic()
-            prepared[s] = rag_batches(name, s)
-            print(f"{datetime.now():%H:%M:%S} retrieval ready {s}: {len(prepared[s][1])} calls "
+            prepared[arm, s] = rag_batches(name, s, src)
+            print(f"{datetime.now():%H:%M:%S} retrieval ready {arm} {s}: {len(prepared[arm, s][1])} calls "
                   f"({time.monotonic() - t0:.0f} s)", flush=True)
 
     async def main():
@@ -499,12 +504,12 @@ def ablation_run(
                     if arm == "A":
                         r = await run_chunked(http, lim, name, s, effort)
                     else:
-                        r = await run_rag(http, lim, name, s, prepared[s], effort)
+                        r = await run_rag(http, lim, name, s, prepared[arm, s], effort, arm)
                     print(f"{datetime.now():%H:%M:%S} done {arm} {s}: {len(r['rows'])} rows "
                           f"({(time.monotonic() - t0) / 60:.0f} min)", flush=True)
                 except Exception as e:
                     print(f"{datetime.now():%H:%M:%S} FAIL {arm} {s}: {type(e).__name__}: {str(e)[:300]}", flush=True)
-            await asyncio.gather(*(go(arm, s) for s in subs for arm in ("A", "B") if arm in want))
+            await asyncio.gather(*(go(arm, s) for s in subs for arm in ("A", "B", "D", "E") if arm in want))
 
     asyncio.run(main())
 
@@ -520,6 +525,73 @@ def ablation_report(
     from hns.ablation import score
 
     print(json.dumps(score(name, subjects.split(",")), indent=1))
+
+
+@abl_app.command("l2-run")
+def ablation_l2_run(
+    name: str = typer.Option("v1_ge200_run1"),
+    subjects: str = typer.Option("cloud-hosting-costs,vcs-migrations,web-servers,single-board-computers"),
+    arms: str = typer.Option("A,B"),
+    effort: str = typer.Option("high"),
+    concurrency: int = typer.Option(1),
+    inflight: float = typer.Option(1.0e6),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    """L2 ablation: chunked map-reduce (A) and RAG handed C's issues (B). Resumable."""
+    import asyncio
+    import json
+    import time
+    from datetime import datetime
+
+    from hns.ablation_l2 import plan, rag_batches, run_chunked, run_rag
+    from hns.client import new_http
+    from hns.runner import Limiter
+
+    subs, want = subjects.split(","), set(arms.split(","))
+    p = plan(name, subs)
+    a = sum(v["A_calls"] for v in p.values()) if "A" in want else 0
+    b = sum(v["B_calls"] for v in p.values()) if "B" in want else 0
+    est_in = (sum(v["est_tokens"] for v in p.values()) * 1.05 if "A" in want else 0) + b * 95_000
+    print(f"ablation L2 {name}: {len(subs)} subjects, arm A ≈{a} calls, arm B ≈{b} calls, ≈{est_in / 1e6:.1f}M input, "
+          f"≈${est_in / 1e6 * 0.10 + (a + b) * 15_000 / 1e6 * 0.50:.2f} list", flush=True)
+    print(json.dumps(p), flush=True)
+    if dry_run:
+        return
+    prepared = {}
+    if "B" in want:
+        for s in subs:
+            t0 = time.monotonic()
+            prepared[s] = rag_batches(name, s)
+            print(f"{datetime.now():%H:%M:%S} retrieval ready L2 B {s}: {len(prepared[s][1])} calls "
+                  f"({time.monotonic() - t0:.0f} s)", flush=True)
+
+    async def main():
+        lim = Limiter(concurrency=concurrency, inflight_tokens=inflight)
+        async with new_http(timeout_s=3600) as http:
+            async def go(arm, s):
+                t0 = time.monotonic()
+                try:
+                    r = await (run_chunked(http, lim, name, s, effort) if arm == "A" else run_rag(http, lim, name, s, prepared[s], effort))
+                    print(f"{datetime.now():%H:%M:%S} done L2 {arm} {s}: {len(r['rows'])} rows "
+                          f"({(time.monotonic() - t0) / 60:.0f} min)", flush=True)
+                except Exception as e:
+                    print(f"{datetime.now():%H:%M:%S} FAIL L2 {arm} {s}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+            await asyncio.gather(*(go(arm, s) for s in subs for arm in ("A", "B") if arm in want))
+
+    asyncio.run(main())
+
+
+@abl_app.command("l2-report")
+def ablation_l2_report(
+    name: str = typer.Option("v1_ge200_run1"),
+    subjects: str = typer.Option("cloud-hosting-costs,vcs-migrations,web-servers,single-board-computers"),
+) -> None:
+    """Score the L2 ablation arms -> reports/ablation_l2.md. No model call."""
+    import json
+
+    from hns.ablation_l2 import score
+
+    print(json.dumps(score(name, subjects.split(",")), indent=1, default=str))
 
 
 @app.command("ai-select")
@@ -571,7 +643,7 @@ def version_cmd() -> None:
     """Print the package version."""
     from importlib.metadata import version
 
-    print(version("hackernews-sweep"))
+    print(version("hn-hindsight"))
 
 
 if __name__ == "__main__":

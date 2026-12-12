@@ -1,6 +1,6 @@
 # AI Pulse — module spec
 
-> Gio's personal-interest module. It's part of `hackernews-sweep`, but it has its own fixed schema and **doesn't depend on the Judge**, so it can run as soon as the P1 pilot is validated.
+> Gio's personal-interest module. It's part of `hn-hindsight`, but it has its own fixed schema and **doesn't depend on the Judge**, so it can run as soon as the P1 pilot is validated.
 >
 > Read `docs/SPEC.md` first for the data, the API and the global rules.
 >

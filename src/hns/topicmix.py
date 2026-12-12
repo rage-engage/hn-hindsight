@@ -21,16 +21,19 @@ OUT = DATA / "topicmix"
 GROUP = {b: b[0] for b in BUCKETS}  # A / B / C
 
 
-def load_labels(name: str = "labels-all") -> pa.Table:
-    ids, buckets = [], []
-    for f in sorted((RUNS / "labels" / name).glob("b*.json")):
-        for k, v in json.loads(f.read_text())["labels"].items():
-            ids.append(int(k))
-            buckets.append(v)
-    return pa.table({"id": ids, "bucket": buckets})
+PACKS = "labels-all,labels-tail"  # the tail pack covers stories after labels-all was built (Aug-Dec 2026)
 
 
-def build(name: str = "labels-all") -> str:
+def load_labels(name: str = PACKS) -> pa.Table:
+    labels: dict[int, str] = {}
+    for pack in name.split(","):
+        for f in sorted((RUNS / "labels" / pack).glob("b[0-9]*.json")):
+            for k, v in json.loads(f.read_text())["labels"].items():
+                labels.setdefault(int(k), v)
+    return pa.table({"id": list(labels), "bucket": list(labels.values())})
+
+
+def build(name: str = PACKS) -> str:
     OUT.mkdir(parents=True, exist_ok=True)
     con = _con()
     con.register("lab", load_labels(name))

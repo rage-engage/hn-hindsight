@@ -2,7 +2,7 @@
 
 You score four things: **use of long context, technical execution, usefulness and originality**. You also set a bar: *"If your project would work just as well on a small context model, it won't win."* This page answers each one with evidence you can check. The README explains what the project is, and [JOURNAL.md](JOURNAL.md) records how it was built.
 
-> **Status (Sat Dec 12, 00:35 JST):** L1 is done ([reports/l1_did_hn_call_it.md](reports/l1_did_hn_call_it.md), with a hand audit in [reports/l1_audit.md](reports/l1_audit.md)). 25 subjects passed our quality guard; 2 are queued for a re-run. L2 is half done and L3 is next. The ablation is running. A browsable results page is built from `site/`. The ablation numbers will be filled in below before the Dec 15 deadline. Placeholders are marked ⏳.
+> **Status (Sat Dec 12, 21:42 JST):** L1, L2 and L3 are done for all 113 subject runs: 991 judged predictions, 1,147 long-running issues and 180 opinion flips. See [reports/l1_did_hn_call_it.md](reports/l1_did_hn_call_it.md), the hand audit in [reports/l1_audit.md](reports/l1_audit.md), and the browsable page in `site/`. The first ablation results are in ([reports/ablation.md](reports/ablation.md)). **The ablations (L1 and L2) don't support "a short-context model can't do this", so we don't claim it** (§1). Full context beats time-chunking everywhere. On L1 it's better than retrieval at judgment. On L2, retrieval handed the issue list checks status as well or better. Placeholders are marked ⏳.
 
 ---
 
@@ -13,26 +13,58 @@ The core idea is that **every reasoning step gets one subject's complete history
 | Task | Context per call | Why a short-context model with retrieval fails |
 |---|---|---|
 | **Judge** | 2.65M tokens: every story with ≥200 points, 2006 → Dec 2026 (78,350 lines), plus a deterministic count table | HN's eras, races and surprises are properties of the whole timeline. A chunk sees one era; retrieval needs a query, and the question is "what's interesting?" |
-| **L1: Did HN call it?** | 0.5–3.3M tokens per subject: every prediction-like comment, every look-back, and the later outcome discussion | A 2013 prediction and the 2020 comment that settles it are years apart and share no wording. To retrieve the outcome you'd need to know the outcome already. |
-| **L2: What was never fixed?** | Up to 3.3M tokens of complaints and requests per subject, all years | Absence only shows against the full history. A chunk can't tell "fixed" from "not discussed in this chunk." |
+| **L1: Did HN call it?** | 0.5–3.3M tokens per subject: every prediction-like comment, every look-back, and the later outcome discussion | A 2013 prediction and the 2020 comment that settles it are years apart. Retrieval *can* bridge that once it's told what to look for (below). Where full context wins is in picking the real forecasts and in finding the ones that failed. |
+| **L2: What was never fixed?** | Up to 3.3M tokens of complaints and requests per subject, all years | We expected absence to need the full history ("a chunk can't tell fixed from not discussed"). **The ablation only partly backs that**: chunking recovers about two thirds of the issues, and retrieval, once handed the issue list, judges status as well as full context (below). |
 | **L3: When did HN change its mind?** | Up to 3.3M tokens: the top threads of every quarter | A flip is a relationship between periods. It isn't in any single chunk. |
 | **L4: AI switching journeys** | ~3.4M tokens: the complete 2022 → 2026 AI history of a batch of pseudonymous authors | "Thinking of leaving" (2023) → "came back" (2025), plus implied references ("like I said last year"). |
 
-**Measured on the finished L1 run: how far apart the two ends really were.** There are 940 predictions that Savant judged against later HN comments (25 subjects, inputs of 0.08–3.0M tokens, median 0.96M). For each one, we measured where the prediction and its farthest cited outcome sat **inside the same context**:
+**Measured on the finished L1 run: how far apart the two ends really were.** There are 991 predictions that Savant judged against later HN comments (27 subjects, inputs of 0.08–3.0M tokens, median 0.96M). For each one, we measured where the prediction and its farthest cited outcome sat **inside the same context**:
 
 | | Median | 75th pct | Share ≥100K tokens apart | ≥500K | ≥1M |
 |---|---:|---:|---:|---:|---:|
-| Distance in the context | 307K tokens | 614K tokens | **77%** | 36% | 14% |
-| Distance in time | 4.1 years | 7.6 years | | ≥5 y: 41% | ≥10 y: 16% |
+| Distance in the context | 282K tokens | 613K tokens | **77%** | 35% | 13% |
+| Distance in time | 4.1 years | 7.5 years | | ≥5 y: 40% | ≥10 y: 15% |
 
-So in 3 of 4 cases, a 100K-token window can't hold both the claim and its outcome. In 14% of cases, even a 1M-token window can't. For example, a Feb 2010 comment ([1136790](https://news.ycombinator.com/item?id=1136790)) said that unless Git fixed its usability, "it won't be Git it'll be Mercurial or SVN-DVCS or something new." Savant judged it `came_false`, citing comments from 2012, 2013, 2019 and 2026: a migration story, a "git has won" debate, "why Mercurial failed", and a 2026 "Git won the war". The outcome is spread across 16 years of the dossier, not one passage a retriever could fetch. Every number above uses outcome evidence that's at least **90 days** after the prediction. 67 verdicts whose only "outcome" was a quick reply were moved to `too_soon` and excluded.
+So in 3 of 4 cases, a 100K-token window can't hold both the claim and its outcome, and in 13% of cases even a 1M-token window can't. That defeats time-chunking, but as the ablation below shows, it doesn't defeat retrieval. For example, a Feb 2010 comment ([1136790](https://news.ycombinator.com/item?id=1136790)) said that unless Git fixed its usability, "it won't be Git it'll be Mercurial or SVN-DVCS or something new." Savant judged it `came_false`, citing comments from 2012, 2013, 2019 and 2026: a migration story, a "git has won" debate, "why Mercurial failed", and a 2026 "Git won the war". The outcome is spread across 16 years of the dossier. Distance alone doesn't prove the case, though: in the ablation below, the chunked and RAG arms got this one right too. Every number above uses outcome evidence that's at least **90 days** after the prediction. 74 verdicts whose only "outcome" was a quick reply were moved to `too_soon` and excluded.
 
-**We measure the gap rather than only claiming it.** The ablation harness ([docs/LONG_CONTEXT.md](docs/LONG_CONTEXT.md) §7) runs the same instructions three ways:
-- **chunked:** 100K time slices, then a merge call
-- **vector RAG:** local `bge-small` embeddings, top-k up to 100K
-- **full context**
+**We measured the gap, and on L1 it isn't where we expected it to be.** The ablation ([reports/ablation.md](reports/ablation.md), `hns ablation`) ran the L1 task four ways. It used 4 subjects (Git and VCS migrations, cloud hosting costs, SQLite, open-weight models; 0.5–1.1M tokens each), with the same model, effort, output format and 90-day evidence rule:
 
-It runs on gold sets of predictions, issues and journeys. ⏳ *Results in `reports/ablation.md`, with a "what chunking missed" chart and three side-by-side examples.*
+| Arm | Judged | Settled by evidence ≥5 years later | Full context's ≥5-year calls also settled | Hand-verified calls also judged the same |
+|---|---:|---:|---:|---:|
+| **C. Full context**, one call per subject | 151 | 68 | – | – |
+| **A. Chunked**: ~100K-token time slices, then a merge call | 280 | 7 | 29 of 68 | 2 of 12 |
+| **B. Vector RAG**, handed C's predictions: ~16K tokens of the most similar later comments each (local `bge-small`) | 149 | 68 | 65 of 68 | 6 of 12 |
+| **D. Chunked finds, RAG judges**: A's predictions, judged the way B does. Nothing comes from the full-context run | 501 | 143 | 39 of 68 | 6 of 12 |
+| **E. Same as D, but the judge may answer "not a forecast"** | 413 | 119 | 33 of 68 | 4 of 12 |
+
+What it shows:
+- **Full context beats chunking alone clearly.** Chunking finds *more* predictions, including 62% of C's. But each slice can only see about a year ahead, so the median prediction-to-evidence gap is 0.8 years, against 2–9 years for full context. Chunking settled 7 predictions with evidence ≥5 years out; full context settled 68.
+- **Retrieval closes that gap.** Handed a prediction, RAG found later evidence for 65 of full context's 68 long-range calls and agreed on direction 78% of the time (arm B).
+- **Retrieval softens refutations.** On the same predictions, when full context found one `came_false`, RAG agreed only 9 of 21 times and called most of the rest `partly`. When full context found one `came_true`, RAG agreed 24 of 32 times. That fits how similarity search works: the comments most similar to a prediction tend to repeat it, not refute it. Across the arms, full context calls 16% of its verdicts `came_false`; the retrieval arms call 5–9%.
+- **A short-context pipeline that has to find the predictions itself gets more volume, but less of what matters.** Chunking finds the predictions and RAG judges them (arm D): 129 calls of ~100K tokens, 3.6× C's input tokens, about $1.37 at list price. It settled 143 predictions with evidence ≥5 years later, against full context's 68. But it missed 29 of those 68, including the oldest in every subject, because the slices never surfaced them ("What chunking missed" in the report).
+- **Most of its extra volume isn't real.** We hand-checked 15 of D's extra long-range verdicts ([reports/ablation_audit_D.md](reports/ablation_audit_D.md)). Only 4 were supported; 8 weren't forecasts at all. In the 40-item audit of full context, 26 were supported and 5 weren't forecasts. Arm E gave the judge a "not a forecast" option, since D's prompt (reused from B) had none. E rejected 14% of the predictions overall, but only 3 of the 8 we had flagged, so the noise mostly stayed (119 long-range verdicts against D's 143).
+- **What this means for L1.** Long context isn't needed to *reach* old outcomes. Retrieval does that once it knows what to look for. Full context is better at the judgment: which comments are real forecasts, and which ones failed. The evidence is 4 subjects plus a 15-item hand check by an auditor (Claude Code) who knew which arm each verdict came from.
+
+**L2 ("what was never fixed?") has the same pattern** ([reports/ablation_l2.md](reports/ablation_l2.md), [hand check](reports/ablation_l2_audit.md)). We ran 4 subjects (cloud hosting costs, VCS migrations, web servers, single-board computers; 0.7–1.0M tokens each). There's no ground truth, so each arm is compared with full context, and the disagreements were checked by hand:
+
+| Arm | Issues | Full context's issues found | Same status as full context | Full context's ≥10-year open issues kept open |
+|---|---:|---:|---:|---:|
+| **C. Full context**, one call per subject | 107 | – | – | 33 |
+| **A2. Chunked**: ~100K slices, then a merge | 139 | 64–82 of 107 | 39 of 64 | 19–25 of 33 |
+| **B2. Vector RAG**, handed C's issues: ~16K tokens of the most similar comments from any year, per issue | 106 | 106 of 107 | 71 of 106 | 32 of 33 |
+
+(A2's issues are coarser than C's, so the matches depend on the threshold. The ranges are embedding similarity ≥0.80 and ≥0.75.)
+
+- **Chunking gets most of it, not all.** A merge over time slices recovers 60–77% of full context's issues and keeps 58–76% of its decade-long open issues open.
+- **Retrieval doesn't fail at absence the way we assumed.** We checked by hand every case where full context said an issue had *faded* and retrieval said it hadn't. Retrieval was right 8 times and full context 6, with 5 unclear. In the 8, HN was still raising the issue in 2023–2026, and full context had missed those late mentions in a 0.7–1M-token read. In one, retrieval found the comment saying the problem had been fixed. Retrieval's 6 errors all came from treating a merely similar comment as a mention.
+- **So what full context does on L2** is find and merge the issues in one pass. Chunking gets about two thirds of that. Once you have the issue list, retrieval per issue checks status as well or better, because it isn't spreading attention over a million tokens.
+
+**What we claim, then.** Our first pitch was "a short-context model can't do this." Our own ablations don't support that for L1 or L2, so we don't claim it. What they do support:
+1. Full context beats time-chunking on every measure we tried.
+2. One long call per subject replaces a multi-stage pipeline (chunk, merge, then retrieve per item) with a single read, and it's better at judgment (L1: picking real forecasts and spotting failures).
+3. Retrieval per item beats it at recalling late, sparse mentions.
+
+The best system would likely combine them: a long call to find and judge, then targeted retrieval to check status. ⏳ The Judge and L3 haven't been ablated.
 
 **Where long context isn't used, we say so.** The AI Ledger (per-comment AI usage) and the story labels are local tagging over 40–150K-token inputs. They feed the charts. The reasoning that makes the project long-context happens in the Judge and in L1–L4.
 
@@ -87,7 +119,7 @@ cat reports/pilot_longctx.md           # L1–L3 pilot with ids you can open on 
 uv run pytest
 ```
 
-Full L1 results: **[reports/l1_did_hn_call_it.md](reports/l1_did_hn_call_it.md)**. It has 940 judged predictions, the hit rate by the Judge's eras and by subject, the longest-range calls with links, and Savant's one-line verdict per subject. Rebuild it with `uv run hns lc report runs/judge/v1_curated.json --name v1_ge200_run1` (no model call).
+Full L1 results: **[reports/l1_did_hn_call_it.md](reports/l1_did_hn_call_it.md)**. It has 991 judged predictions, the hit rate by the Judge's eras and by subject, the longest-range calls with links, and Savant's one-line verdict per subject. Rebuild it with `uv run hns lc report runs/judge/v1_curated.json --name v1_ge200_run1` (no model call).
 
 Pilot examples with IDs to open:
 - **IPv6, issue "fixed": HN itself only got IPv6 in Jan 2024.**

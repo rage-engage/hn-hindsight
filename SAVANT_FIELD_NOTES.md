@@ -42,6 +42,10 @@ All 273 attempts, Dec 10 23:25 → Dec 11 16:45 JST:
 | 1 | `HTTP 502 "The model is temporarily unavailable"` | 23:15 | Server | Retried, OK |
 | **6** | **The same empty `[DONE]`** | **Two more events: 23:33:54 (2 streams), 23:52:40 (4)** | Server-side | 5 caught by the empty-stream check and retried |
 | **1** | **`[DONE]` after one line of content, with no usage and no `finish_reason`** | 23:52:40, same event | A new variant: the stream was cut after it had started answering | Our check missed it, because it only looked for *empty* streams, so one L2 subject (gpu-shortage) was saved as finished with 1 line instead of ~30. Fixed at 00:10 Dec 12: `[DONE]` without usage and `finish_reason` is now a retryable failure. No successful call in 630 ever lacked them. The bad row was set aside and re-queued |
+| 4 | Stream ended without `[DONE]` after 1,800–1,802 s | Dec 12 00:22, 00:24, 01:55, 03:26 | ~30-min cutoff on long L2/AI Ledger answers | Retried, OK |
+| 3 | Stream ended without `[DONE]` after 20–250 s | Dec 12 02:27, 08:06, 08:17 | Mid-stream drops | Retried, OK |
+| **5** | **`[DONE]` with no usage or `finish_reason`** (3 empty, 2 after some content) | **Dec 12 07:06–07:28**, spread over 22 min, after 4.5–15 min of running | Server-side. Unlike the earlier events, these weren't within 1–2 s of each other | All 5 caught by the checks above and retried, OK |
+| **6** | **Silent stall: the stream stayed open but sent nothing for 30 min, until our read timeout fired** | **Dec 12, last bytes 08:37–08:42**, on all 6 open AI Ledger calls (the other 4 slots happened to be idle) | Server-side, new. Our read timeout is 1,800 s, because a big prefill can legitimately send nothing for minutes | Retried, OK. Cost ~3 slot-hours. A shorter idle timeout would catch this sooner, but we haven't measured the longest legitimate silence, so we left it |
 
 **Outside the deliberate probes,** across 655 production attempts by 00:10 JST Dec 12:
 - **5 server events** that ended several open streams at once (18 streams in all);
@@ -50,6 +54,8 @@ All 273 attempts, Dec 10 23:25 → Dec 11 16:45 JST:
 - **1 HTTP 502.**
 
 Nothing else failed. **Correction (00:10 Dec 12):** an earlier version of this page said each event hit *every* open stream. The ledger says otherwise. In every event, 5–8 other calls were open and stayed up, while 2–5 were cut. That fits one backend replica restarting more than an outage. It's a guess; we can't confirm it from outside.
+
+**Update (18:30 JST Dec 12):** the next 1,013 attempts (00:10 → 18:20 Dec 12) had 18 failures: 4 cutoffs at ~30 min, 3 mid-stream drops, 5 cut streams with no usage, and one stall that froze 6 streams at once (rows above). Every one was retried and succeeded. No result was lost, but the stall alone used ~3 slot-hours.
 
 ## 3. Speed
 
@@ -145,6 +151,7 @@ That's **~2.3–2.7M output tokens per hour** for the whole account. With 10 con
 | ClickHouse public playground | `demo` user: 10K rows per query (HTTP 500 above that) and **60K rows per hour** quota. A backfill would take ~26 h, so we abandoned it |
 | Official HN Firebase API | One item per request, **~45–55 items/s regardless of concurrency** (HTTP/1.1 at 64 and 256 connections, HTTP/2 at 256 and 512 streams). Range queries (`orderBy="$key"`) return 401. Backfilling 1.45M items took ~8 h |
 | macOS clamshell sleep | With the lid closed on battery, the Mac slept 00:03–07:30 despite `caffeinate -dimsu`. Nothing ran overnight. Fix: AC power with the lid open |
+| Our VPN switched relays (Dec 12, 20:14–20:19) | Mullvad reconnected, then moved to a different exit relay. All 7 calls in flight were through the old exit, so they stayed "established" locally but never got another byte. Our client would only have noticed at its 30-min read timeout. We saw it in the byte counters (7 connections silent for 7+ min), confirmed it in Mullvad's log, and restarted the two jobs. They resumed from their saved windows; we lost ~15 min of 7 calls' work. **The same log shows the tunnel up without a break from Dec 11 07:30 until this event**, so the server-side events in §2, including the 08:40 stall, weren't caused by our network |
 
 ## 9. Our own mistakes (fixed)
 
@@ -159,6 +166,9 @@ That's **~2.3–2.7M output tokens per hour** for the whole account. With 10 con
 | Empty months wrote null-typed Parquet columns | DuckDB couldn't combine the files | Explicit schemas |
 | A month with no stories (2006-11) | Thread rendering crashed | Treat it as empty |
 | We first wrote "reasoning streams if you drop the JSON schema" | Not true: it streams in only ~28% of calls without a schema (§4) | Corrected here and in the docs |
+| The ablation called `enc(text)` instead of `enc().encode_ordinary(text)` | Every arm crashed before its first API call, and it went unnoticed for 7 h | Fixed; smoke-test the full call path before a long run |
+| The ablation scorer globbed `b*.json` for batch outputs | It also matched its own `batches.json`, so a finished RAG arm read as unfinished on a re-score | Glob `b[0-9]*.json`. Caught before any wrong number was published |
+| Next jobs weren't chained to start automatically | 4 slots idle 08:10–11:02 and again 17:29–18:22 Dec 12 (about 4 h) | Queue the follow-on job before the current one ends |
 
 ---
 
@@ -169,3 +179,4 @@ That's **~2.3–2.7M output tokens per hour** for the whole account. With 10 con
 3. Treat an end-of-stream with no content or usage as an error event, so clients don't record empty successes. We saw three such events in one afternoon.
 4. Document the cache layout (document in its own message, plus `prompt_cache_key`). It's the difference between 0% and ~100% hits.
 5. Higher concurrency for long jobs. With output at ~50–150 tokens/s per call, concurrency is the only throughput lever.
+6. A heartbeat (an SSE comment every ~30 s) while a request is prefilling or reasoning. Then a client could tell a slow call from a stalled one in a minute instead of 30 (see the Dec 12 stall in §2).

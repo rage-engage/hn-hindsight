@@ -142,6 +142,16 @@ verdict: came_true | came_false | partly | unresolved | unclear | model_knowledg
 No usernames. Plain text only."""
 
 
+# Arm E: arm D with the judge allowed to reject a non-forecast. A's slices surface opinions and descriptions as
+# "predictions", and the B/D prompt has no verdict for that, so it judges them anyway (hand check of D, Dec 12).
+RAG_STRICT_INSTRUCTIONS = RAG_INSTRUCTIONS.replace(
+    "verdict: came_true | came_false | partly | unresolved | unclear | model_knowledge",
+    "verdict: came_true | came_false | partly | unresolved | unclear | model_knowledge | not_prediction\n"
+    "- not_prediction: the comment makes no real, checkable claim about the future (an opinion, complaint, description, "
+    "question or wish). Use it whenever that's the case; only real forecasts should be judged.")
+RAG_ARMS = {"B": ("C", RAG_INSTRUCTIONS), "D": ("A", RAG_INSTRUCTIONS), "E": ("A", RAG_STRICT_INSTRUCTIONS)}
+
+
 def _ids(units: list[Unit]) -> set[int]:
     ids = set()
     for u in units:
@@ -166,16 +176,25 @@ def _keep_lines(text: str) -> str:
 
 # ------------------------------------------------------------------ retrieval (arm B)
 
-def rag_blocks(name: str, sid: str) -> list[tuple[int, str]]:
+def _preds(name: str, sid: str, src: str, ok: set[int]) -> list[int]:
+    """Prediction ids to retrieve for: C = the full-context run's (arm B), A = the chunked run's (arm D)."""
+    import pyarrow.parquet as pq
+
+    if src == "C":
+        cids = [r["cid"] for r in pq.read_table(LC_OUT / name / "L1_predictions.parquet").to_pylist() if r["subject"] == sid]
+    else:
+        cids = [r["cid"] for r in json.loads((OUT / name / "A" / sid / "merge.json").read_text())["rows"] if "cid" in r]
+    return list(dict.fromkeys(c for c in cids if c in ok))
+
+
+def rag_blocks(name: str, sid: str, src: str = "C") -> list[tuple[int, str]]:
     """One block of text per prediction: the prediction, then its retrieved later comments."""
     import numpy as np
-    import pyarrow.parquet as pq
     from fastembed import TextEmbedding
 
     header, _, units, tpc = load(name, sid)
     by_id = {u.cid: u for u in units}
-    preds = [r["cid"] for r in pq.read_table(LC_OUT / name / "L1_predictions.parquet").to_pylist()
-             if r["subject"] == sid and r["cid"] in by_id]
+    preds = _preds(name, sid, src, set(by_id))
     cache = OUT / name / "B" / sid / "emb.npy"
     model = TextEmbedding("BAAI/bge-small-en-v1.5")
     if cache.exists():
@@ -209,9 +228,9 @@ def rag_blocks(name: str, sid: str) -> list[tuple[int, str]]:
     return blocks
 
 
-def rag_batches(name: str, sid: str) -> tuple[str, list[str]]:
+def rag_batches(name: str, sid: str, src: str = "C") -> tuple[str, list[str]]:
     header, _, _, tpc = load(name, sid)
-    blocks = rag_blocks(name, sid)
+    blocks = rag_blocks(name, sid, src)
     out, cur, n = [], [], 0
     for _, b in blocks:
         t = len(b) * tpc
@@ -237,8 +256,11 @@ def plan(name: str, subjects: list[str]) -> dict:
         _, _, units, tpc = load(name, sid)
         sl = slices(units, tpc)
         n_pred = sum(1 for r in rows if r["subject"] == sid)
+        a = OUT / name / "A" / sid / "merge.json"
+        n_d = len(_preds(name, sid, "A", {u.cid for u in units})) if a.exists() else 0
         res[sid] = {"est_tokens": round(sum(u.chars for u in units) * tpc), "A_calls": len(sl) + 1,
-                    "B_preds": n_pred, "B_calls": -(-n_pred * RAG_PER_PRED // RAG_CALL)}
+                    "B_preds": n_pred, "B_calls": -(-n_pred * RAG_PER_PRED // RAG_CALL),
+                    "D_preds": n_d, "D_calls": -(-n_d * RAG_PER_PRED // RAG_CALL)}
     return res
 
 
@@ -249,7 +271,7 @@ async def _call(http, text: str, instructions: str, max_tokens: int, label: str,
 
     msgs = [{"role": "system", "content": WINDOW_SYSTEM}, {"role": "user", "content": text},
             {"role": "user", "content": instructions}]
-    est = int(len(enc(text)) / TOKENS_PER_REAL)
+    est = int(len(enc().encode_ordinary(text)) / TOKENS_PER_REAL)
     return await chat(http, msgs, max_tokens=max_tokens, reasoning_effort=effort, cache_key=window,
                       est_prompt_tokens=est, meta={"pass": "ablation", "window": window, "label": label})
 
@@ -309,7 +331,8 @@ async def run_chunked(http, lim, name: str, sid: str, effort: str = "high") -> d
     return obj
 
 
-async def run_rag(http, lim, name: str, sid: str, prepared: tuple[str, list[str]], effort: str = "high") -> dict:
+async def run_rag(http, lim, name: str, sid: str, prepared: tuple[str, list[str]], effort: str = "high",
+                  arm: str = "B") -> dict:
     """`prepared` is rag_batches(name, sid), computed before the event loop starts (embedding is CPU-bound)."""
     import asyncio
 
@@ -317,7 +340,7 @@ async def run_rag(http, lim, name: str, sid: str, prepared: tuple[str, list[str]
 
     _, _, units, tpc = load(name, sid)
     ids = _ids(units)
-    d = OUT / name / "B" / sid
+    d = OUT / name / arm / sid
     header, batches = prepared
 
     async def one(k: int, body: str):
@@ -328,7 +351,7 @@ async def run_rag(http, lim, name: str, sid: str, prepared: tuple[str, list[str]
         n = int(len(text) * tpc)
         await lim.acquire(n)
         try:
-            r = await _call(http, text, RAG_INSTRUCTIONS, MAP_MAX_TOKENS, "B-rag", f"abl:B:{sid}:{k}", effort)
+            r = await _call(http, text, RAG_ARMS[arm][1], MAP_MAX_TOKENS, f"{arm}-rag", f"abl:{arm}:{sid}:{k}", effort)
         finally:
             await lim.release(n)
         rows, rep = parse("L1", r.content or "", ids)
@@ -350,21 +373,25 @@ def _arm_rows(name: str, sid: str) -> dict[str, list[dict] | None]:
     """Raw prediction rows per arm; None when the arm hasn't finished for this subject."""
     c = LC_OUT / name / "L1" / f"{sid}.json"
     a = OUT / name / "A" / sid / "merge.json"
-    bdir = OUT / name / "B" / sid
-    bs = sorted(bdir.glob("b*.json")) if bdir.exists() else []
-    nf = bdir / "batches.json"
-    if bs and not nf.exists():
-        nf.write_text(json.dumps({"n": len(rag_batches(name, sid)[1])}))  # embeddings are cached, so this is quick
-    complete_b = bool(bs) and len(bs) == json.loads(nf.read_text())["n"]
     rows = lambda f: [r for r in json.loads(f.read_text())["rows"] if "cid" in r]
+
+    def rag(arm: str, src: str):
+        d = OUT / name / arm / sid
+        bs = sorted(d.glob("b[0-9]*.json")) if d.exists() else []
+        nf = d / "batches.json"
+        if bs and not nf.exists():
+            nf.write_text(json.dumps({"n": len(rag_batches(name, sid, src)[1])}))  # embeddings are cached
+        return [r for f in bs for r in rows(f)] if bs and len(bs) == json.loads(nf.read_text())["n"] else None
+
     return {"C": rows(c) if c.exists() else None,
             "A": rows(a) if a.exists() else None,
-            "B": [r for f in bs for r in rows(f)] if complete_b else None}
+            "B": rag("B", "C"), "D": rag("D", "A"), "E": rag("E", "A")}
 
 
 def _usage_sum(name: str, sid: str) -> dict:
     out = {}
-    for arm, pat in (("A", f"A/{sid}/*.json"), ("B", f"B/{sid}/b*.json")):
+    for arm, pat in (("A", f"A/{sid}/[cm]*.json"), ("B", f"B/{sid}/b[0-9]*.json"), ("D", f"D/{sid}/b[0-9]*.json"),
+                     ("E", f"E/{sid}/b[0-9]*.json")):
         fs = list((OUT / name).glob(pat))
         us = [json.loads(f.read_text()).get("usage") or {} for f in fs]
         out[arm] = {"calls": len(fs), "in": sum(u.get("prompt_tokens") or 0 for u in us),
@@ -385,7 +412,7 @@ def score(name: str, subjects: list[str], min_days: int = 90) -> dict:
     from hns.l1_report import _lookup
 
     arms = {s: _arm_rows(name, s) for s in subjects}
-    ids = {x for a in arms.values() for k in "ABC" if a[k] for r in a[k] for x in (r["cid"], *r["evidence"])}
+    ids = {x for a in arms.values() for k in "ABCDE" if a[k] for r in a[k] for x in (r["cid"], *r["evidence"])}
     times, _, stories = _lookup(ids)
     audit_p = LC_OUT / name / "L1_audit.json"
     gold = {i["cid"]: i for i in json.loads(audit_p.read_text())["items"]} if audit_p.exists() else {}
@@ -406,9 +433,9 @@ def score(name: str, subjects: list[str], min_days: int = 90) -> dict:
     res, examples = {}, []
     for s in subjects:
         a = arms[s]
-        J = {k: judge(a[k]) if a[k] is not None else None for k in "ABC"}
+        J = {k: judge(a[k]) if a[k] is not None else None for k in "ABCDE"}
         row = {"usage": _usage_sum(name, s)}
-        for k in "ABC":
+        for k in "ABCDE":
             if J[k] is None:
                 row[k] = None
                 continue
@@ -418,10 +445,12 @@ def score(name: str, subjects: list[str], min_days: int = 90) -> dict:
                       "gap_median": round(st.median(gaps), 1) if gaps else None,
                       "ge5y": sum(g >= 5 for g in gaps), "model_knowledge": sum(x["v"] == "model_knowledge" for x in J[k].values()),
                       "unresolved": sum(x["v"] in ("unresolved", "unclear") for x in J[k].values()),
-                      "too_soon": sum(x["v"] == "too_soon" for x in J[k].values())}
+                      "too_soon": sum(x["v"] == "too_soon" for x in J[k].values()),
+                      "rejected": sum(x["v"] == "not_prediction" for x in J[k].values()),
+                      "mix": {v: sum(1 for x in jd.values() if x["v"] == v) for v in HEADLINE}}
         if J["C"] is not None:
             cj = {c: x for c, x in J["C"].items() if x["v"] in HEADLINE}
-            for k in "AB":
+            for k in "ABDE":
                 if J[k] is None:
                     continue
                 kj = {c: x for c, x in J[k].items() if x["v"] in HEADLINE}
@@ -430,7 +459,11 @@ def score(name: str, subjects: list[str], min_days: int = 90) -> dict:
                            "same_direction": sum(DIR[cj[c]["v"]] == DIR[kj[c]["v"]] for c in both),
                            "full_long_5y": sum(1 for c in cj if cj[c]["gap"] >= 5),
                            "full_long_5y_kept": sum(1 for c in cj if cj[c]["gap"] >= 5 and c in kj),
-                           "only_here": len(set(kj) - set(cj))}
+                           "only_here": len(set(kj) - set(cj)),
+                           "c_false": sum(1 for c in both if cj[c]["v"] == "came_false"),
+                           "c_false_same": sum(1 for c in both if cj[c]["v"] == "came_false" and kj[c]["v"] == "came_false"),
+                           "c_true": sum(1 for c in both if cj[c]["v"] == "came_true"),
+                           "c_true_same": sum(1 for c in both if cj[c]["v"] == "came_true" and kj[c]["v"] == "came_true")}
                 g = [c for c in cj if c in gold and gold[c]["audit"] == "supported"]
                 row[k] |= {"gold": len(g), "gold_judged_same": sum(1 for c in g if c in kj and DIR[kj[c]["v"]] == DIR[cj[c]["v"]])}
             if J["A"] is not None:
@@ -439,7 +472,9 @@ def score(name: str, subjects: list[str], min_days: int = 90) -> dict:
                     if x["gap"] >= 5 and not x["title_only"] and (ax is None or ax["v"] not in HEADLINE):
                         examples.append({"s": s, "cid": c, "claim": x["claim"], "v": x["v"], "ev": x["ev"], "gap": x["gap"],
                                          "t": x["t"], "a": None if ax is None else ax["v"],
-                                         "b": (J["B"] or {}).get(c, {}).get("v") if J["B"] is not None else None})
+                                         "b": (J["B"] or {}).get(c, {}).get("v") if J["B"] is not None else None,
+                                         "d": (J["D"] or {}).get(c, {}).get("v") if J["D"] is not None else None,
+                                         "e": (J["E"] or {}).get(c, {}).get("v") if J["E"] is not None else None})
                         break
         res[s] = row
     _write_ablation(res, examples, name, min_days, ROOT / "reports" / "ablation.md")
@@ -455,14 +490,16 @@ def _write_ablation(res: dict, examples: list[dict], name: str, min_days: int, p
          "the later comments) ran three ways on the same subjects, with the same model, effort and output format:", "",
          "- **A. Chunked:** the subject's dossier split by time into ~100K-token slices, one call per slice, then a merge call over the slices' output lines (map-reduce).",
          "- **B. Vector RAG:** each prediction that the full-context run found is embedded (bge-small-en-v1.5, local), and its most similar *later* comments from the same dossier are retrieved, ~16K tokens per prediction. Savant judges it from those alone. This arm is generous: it's handed the predictions and doesn't have to find them.",
+         "- **D. Chunked finds, RAG judges:** the predictions arm A found (its merged list), each judged the same way as B, from its ~16K tokens of most similar later comments. This is the strongest short-context pipeline we built: nothing in it is handed over from the full-context run.",
+         "- **E. Same as D, but the judge may reject:** D's prompt (like B's) has no verdict for \"this isn't a forecast\", so it judged everything A surfaced. E adds `not_prediction`. Everything else is identical to D.",
          "- **C. Full context:** the whole dossier in one call (the main run).", "",
          f"Every arm goes through the same rules: evidence must exist and be at least {min_days} days after the prediction. Politics is filtered out.", ""]
     L += ["## Per subject", "",
           "| Subject | Arm | Calls | Input tok | Judged | Median gap (y) | Judged ≥5 y | Of C's judged | Same direction as C | C's ≥5 y calls kept | Only in this arm | Audited gold kept |",
           "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    tot = {k: {"judged": 0, "ge5y": 0, "both": 0, "same": 0, "c_long": 0, "c_long_kept": 0, "gold": 0, "gold_same": 0} for k in "ABC"}
+    tot = {k: {"judged": 0, "ge5y": 0, "both": 0, "same": 0, "c_long": 0, "c_long_kept": 0, "gold": 0, "gold_same": 0} for k in "ABCDE"}
     for s, row in res.items():
-        for k in "CAB":
+        for k in "CABDE":
             x = row.get(k)
             if not x:
                 L.append(f"| {s} | {k} | – | – | pending | | | | | | | |")
@@ -479,21 +516,42 @@ def _write_ablation(res: dict, examples: list[dict], name: str, min_days: int, p
                 t["c_long"] += x["full_long_5y"]; t["c_long_kept"] += x["full_long_5y_kept"]
                 t["gold"] += x["gold"]; t["gold_same"] += x["gold_judged_same"]
     L += ["", "## Totals", "", "| Arm | Judged | Judged with evidence ≥5 years later | C's ≥5-year calls this arm also settled | Audited-supported calls this arm also got right |", "|---|---:|---:|---:|---:|"]
-    for k, nm in (("C", "C. Full context"), ("A", "A. Chunked"), ("B", "B. Vector RAG")):
+    for k, nm in (("C", "C. Full context"), ("A", "A. Chunked"), ("B", "B. Vector RAG (handed C's predictions)"),
+                  ("D", "D. Chunked finds, RAG judges"), ("E", "E. Chunked finds, RAG judges, may reject")):
         t = tot[k]
+        if not any(row.get(k) for row in res.values()):
+            L.append(f"| {nm} | pending | | | |")
+            continue
         if k == "C":
             L.append(f"| {nm} | {t['judged']} | {t['ge5y']} | – | – |")
         else:
             L.append(f"| {nm} | {t['judged']} | {t['ge5y']} | {t['c_long_kept']} of {t['c_long']} | {t['gold_same']} of {t['gold']} |")
+    L += ["", "## Verdict mix", "",
+          "Share of each arm's judged verdicts, and, on the predictions both C and the arm judged, how often the arm agreed with C's `came_true` and `came_false`.", "",
+          "| Arm | came_true | partly | came_false | Rejected as not a forecast | Agrees with C's came_true | Agrees with C's came_false |",
+          "|---|---:|---:|---:|---:|---:|---:|"]
+    for k, nm in (("C", "C. Full context"), ("A", "A. Chunked"), ("B", "B. Vector RAG"), ("D", "D. Chunked + RAG"), ("E", "E. Chunked + RAG, may reject")):
+        xs = [row[k] for row in res.values() if row.get(k)]
+        if not xs:
+            continue
+        m = {v: sum(x["mix"][v] for x in xs) for v in HEADLINE}
+        n = sum(m.values()) or 1
+        pct = lambda v: f"{100 * m[v] / n:.0f}%"
+        agree = "| – | –" if k == "C" else (
+            f"| {sum(x['c_true_same'] for x in xs)} of {sum(x['c_true'] for x in xs)} "
+            f"| {sum(x['c_false_same'] for x in xs)} of {sum(x['c_false'] for x in xs)}")
+        rej = sum(x["rejected"] for x in xs)
+        L.append(f"| {nm} | {pct('came_true')} | {pct('partly')} | {pct('came_false')} | {rej if k == 'E' else '–'} {agree} |")
     if examples:
         L += ["", "## What chunking missed", "",
               "For each subject, this is C's longest-range settled prediction (comment evidence, not titles) that the chunked arm didn't settle.", "",
-              "| Subject | Prediction | Claim (Savant's paraphrase) | Full context | Chunked | RAG | Settled by |", "|---|---|---|---|---|---|---|"]
+              "| Subject | Prediction | Claim (Savant's paraphrase) | Full context | Chunked | RAG | Chunked+RAG (D) | D, may reject (E) | Settled by |", "|---|---|---|---|---|---|---|---|---|"]
         for e in examples:
             L.append(f"| {e['s']} | {yr(e['t'])}, {link(e['cid'])} | {e['claim']} | {e['v']} ({e['gap']:.0f} y later) | "
-                     f"{e['a'] or 'not found'} | {e['b'] or '–'} | {', '.join(link(x) for x in e['ev'][:3])} |")
+                     f"{e['a'] or 'not found'} | {e['b'] or '–'} | {e.get('d') or ('not found' if e['a'] is None else '–')} | {e.get('e') or ('not found' if e['a'] is None else '–')} | {', '.join(link(x) for x in e['ev'][:3])} |")
     L += ["", "## Caveats", "",
           "- Four subjects; this is a pilot-sized comparison, not a benchmark.",
           "- C is the reference for \"same direction\", and C isn't always right: the hand audit found 26 of 40 C verdicts fully supported. The audited-gold column uses only those.",
-          "- B is given C's predictions, so B's \"judged\" can't exceed C's set. What it measures is whether retrieval finds the evidence."]
+          "- B is given C's predictions, so B's \"judged\" can't exceed C's set. What it measures is whether retrieval finds the evidence.",
+          "- D can only settle predictions that A's slices surfaced; \"C's ≥5-year calls kept\" for D is capped by A's recall of C's predictions."]
     path.write_text("\n".join(L) + "\n")

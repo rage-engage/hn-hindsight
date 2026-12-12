@@ -1,6 +1,6 @@
 # Did HN call it? (L1, run `v1_ge200_run1`)
 
-Generated 2026-12-11 15:30 UTC by `hns lc report`, with no model call. Source: one Savant call per subject over its full 2006 → 2026 dossier (`runs/longctx/v1_ge200_run1/L1`).
+Generated 2026-12-11 22:31 UTC by `hns lc report`, with no model call. Source: one Savant call per subject over its full 2006 → 2026 dossier (`runs/longctx/v1_ge200_run1/L1`).
 
 ## How to read this
 
@@ -13,40 +13,40 @@ Generated 2026-12-11 15:30 UTC by `hns lc report`, with no model call. Source: o
 
 | | n |
 |---|---:|
-| Predictions Savant returned | 1087 |
+| Predictions Savant returned | 1148 |
 | Dropped: politics filter | 2 |
 | Dropped: username check | 0 |
 | Dropped: no timestamp | 0 |
-| Kept | 1085 |
-| Evidence ids removed by the 90-day rule | 116 |
-| Verdicts moved to `too_soon` | 67 |
+| Kept | 1146 |
+| Evidence ids removed by the 90-day rule | 126 |
+| Verdicts moved to `too_soon` | 74 |
 
 | Verdict | n |
 |---|---:|
-| came_true | 222 |
-| came_false | 182 |
-| partly | 536 |
-| unresolved | 61 |
+| came_true | 240 |
+| came_false | 193 |
+| partly | 558 |
+| unresolved | 63 |
 | unclear | 3 |
-| too_soon | 67 |
-| model_knowledge | 14 |
+| too_soon | 74 |
+| model_knowledge | 15 |
 
-**Judged against later HN evidence: 940. Hit rate: 55% (52%).**
+**Judged against later HN evidence: 991. Hit rate: 55% (52%).**
 
-Robustness: 144 of these verdicts cite only story titles as evidence. In a hand audit of 40 verdicts ([l1_audit.md](l1_audit.md)), title-only evidence was wrong 3 times in 7, and comment-backed evidence 2 times in 33. Without the title-only verdicts: 796 judged, hit rate 57% (53%).
+Robustness: 145 of these verdicts cite only story titles as evidence. In a hand audit of 40 verdicts ([l1_audit.md](l1_audit.md)), title-only evidence was wrong 3 times in 7, and comment-backed evidence 2 times in 33. Without the title-only verdicts: 846 judged, hit rate 57% (53%).
 
 ## By era (the Judge's eras, by prediction date)
 
 | Era | Years | Judged | true | false | partly | Hit rate |
 |---|---|---:|---:|---:|---:|---:|
-| The self-referential founding era | 2006–2009 | 34 | 10 | 9 | 15 | 53% (51%) |
+| The self-referential founding era | 2006–2009 | 35 | 10 | 9 | 16 | 53% (51%) |
 | Gadgets, frameworks and the first Bitcoin sightings | 2010–2011 | 54 | 8 | 15 | 31 | 35% (44%) |
 | Raspberry Pi, Rust and Docker arrive | 2012–2013 | 88 | 25 | 22 | 41 | 53% (52%) |
 | Containers, microservices and deep learning | 2014–2015 | 51 | 15 | 11 | 25 | 58% (54%) |
-| AlphaGo, WebAssembly and platform fatigue | 2016–2017 | 66 | 17 | 15 | 34 | 53% (52%) |
-| Privacy, self-hosting and the platform-power backlash | 2018–2019 | 96 | 21 | 14 | 61 | 60% (54%) |
-| Remote work, M1 Macs and the homelab boom | 2020–2021 | 189 | 38 | 37 | 114 | 51% (50%) |
-| The generative AI shock | 2022–2023 | 222 | 63 | 36 | 123 | 64% (56%) |
+| AlphaGo, WebAssembly and platform fatigue | 2016–2017 | 85 | 24 | 16 | 45 | 60% (55%) |
+| Privacy, self-hosting and the platform-power backlash | 2018–2019 | 98 | 21 | 15 | 62 | 58% (53%) |
+| Remote work, M1 Macs and the homelab boom | 2020–2021 | 215 | 49 | 44 | 122 | 53% (51%) |
+| The generative AI shock | 2022–2023 | 225 | 63 | 38 | 124 | 62% (56%) |
 | AI everywhere and the platform backlash | 2024 | 75 | 16 | 13 | 46 | 55% (52%) |
 | Reasoning models, agents and open weights | 2025 | 43 | 5 | 8 | 30 | 38% (47%) |
 | The AI-saturated front page | 2026 | 22 | 4 | 2 | 16 | 67% (55%) |
@@ -69,10 +69,12 @@ Robustness: 144 of these verdicts cite only story titles as evidence. In a hand 
 | Rust ecosystem | 33 | 6 | 11 | 16 | 2 | 0 | 35% (42%) |
 | Open-hardware phones | 32 | 8 | 3 | 21 | 7 | 0 | 73% (58%) |
 | Chip design | 29 | 7 | 8 | 14 | 0 | 3 | 47% (48%) |
+| CPU rivalry | 28 | 10 | 9 | 9 | 0 | 6 | 53% (52%) |
 | Local-first data | 28 | 2 | 0 | 26 | 2 | 1 | 100% (54%) |
 | Scientific machine learning | 27 | 9 | 1 | 17 | 4 | 3 | 90% (65%) |
 | Portable gaming hardware | 26 | 5 | 8 | 13 | 6 | 4 | 38% (44%) |
 | Postgres extensions | 25 | 8 | 2 | 15 | 5 | 1 | 80% (62%) |
+| Game-playing AI | 23 | 8 | 2 | 13 | 2 | 2 | 80% (63%) |
 | Cloud hosting costs | 20 | 6 | 2 | 12 | 1 | 0 | 75% (60%) |
 | Programming language shootouts | 17 | 3 | 4 | 10 | 3 | 0 | 43% (47%) |
 | Go ecosystem | 14 | 3 | 7 | 4 | 5 | 0 | 30% (36%) |
@@ -116,7 +118,9 @@ Each subject's final CONSENSUS line, written by Savant after reading the whole h
 - **Analytics databases:** HN was broadly right that ClickHouse would dominate real-time analytics and DuckDB would become a default local OLAP engine. It was most wrong in 2018-2020, doubting ClickHouse's clustering and durability and DuckDB's production seriousness; later threads mostly corrected those claims.
 - **Chip design:** HN was most wrong in the early era: it repeatedly predicted an Apple ARM switch within 3-5 years (it took about ten) and treated Intel as invincible, while correctly sensing ARM's long rise and Intel's eventual process erosion.
 - **Cloud hosting costs:** HN underestimated Heroku early: 2007-2010 predictions that it was only for toy apps and would vanish were wrong. From about 2013 on, predictions of high cost, stagnation under Salesforce and eventual decline proved largely accurate.
+- **CPU rivalry:** HN mostly got the direction right: Apple's ARM switch succeeded, x86 lost share slowly, and ARM Windows followed. It was most wrong just before launch, underestimating M1, and in 2021 overestimating how fast rivals would collapse.
 - **Federated social networks:** Predictions split: the 2017-18 "Mastodon will crash" calls were wrong, while "federation won't go mainstream" held. HN was most wrong in 2022-23, repeatedly crowning Mastodon as Twitter's heir while dismissing Bluesky, which then grew.
+- **Game-playing AI:** HN mostly got the direction right - Go fell, humans stayed behind - but timing swung wildly: 2016 estimates of 5-10 years collapsed within months. It was most wrong in 2016-17, calling AlphaGo incremental when AlphaZero soon beat Stockfish.
 - **Go ecosystem:** HN was most wrong in 2009-2016, predicting Go would fail or never get generics; it instead became a durable server language. Claims it would replace C/C++ or end the JVM also missed. Later predictions remain open.
 - **GPU shortage:** HN predicted Nvidia's downfall for two decades and was mostly wrong; CUDA and AI demand kept winning. Worst era: 2012-16, backing Intel or OpenCL. 4090 power rumors also missed.
 - **Hobby operating systems:** HN was most wrong in the early era, overrating Haiku as the future; later comments were rightly skeptical. Haiku stayed niche, SerenityOS split into Ladybird, and Redox remained small, so most "next big OS" predictions failed.

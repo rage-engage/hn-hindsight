@@ -1,5 +1,5 @@
 [project]
-name = "hackernews-sweep"
+name = "hn-hindsight"
 version = "0.1.0"
 description = "Every Hacker News story and comment (2006-2026), read by SubQ Savant in long-context windows."
 readme = "README.md"

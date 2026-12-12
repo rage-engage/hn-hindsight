@@ -1,4 +1,6 @@
-# hackernews-sweep
+# HN Hindsight
+
+*Repo `hn-hindsight` (it started as `hackernews-sweep`; the command-line tool is still `hns`).*
 
 **What has Hacker News believed, predicted, complained about and changed its mind about over 20 years? We read the history in full contexts to find out.**
 
@@ -6,7 +8,14 @@ This repo reads Hacker News from its first story (Oct 2006) to Dec 10, 2026. Tha
 
 It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/contextmax). #BuiltWithSavant
 
-> **Status (Sat Dec 12, 00:35 JST):** L1 "Did HN call it?" is done: 940 judged predictions across 25 subjects, with 2 more being re-run ([reports/l1_did_hn_call_it.md](reports/l1_did_hn_call_it.md), [audit](reports/l1_audit.md)). There's a browsable results page in `site/` (`uv run hns site`). L2, L3, the ablation, the AI Ledger and the topic labels are still running.
+> **Status (Sat Dec 12, 18:30 JST):** L1, L2 and L3 are done:
+> - **991** judged predictions ([report](reports/l1_did_hn_call_it.md), [hand audit](reports/l1_audit.md));
+> - **1,147** long-running issues, of which **17** are marked fixed;
+> - **180** opinion flips across 39 subjects.
+>
+> To browse it all, build `site/` with `uv run hns site`. Topic labels are done. The AI Ledger is still running.
+>
+> **Ablations** (L1: [report](reports/ablation.md); L2: [report](reports/ablation_l2.md)): full context beats time-chunking on everything we measured. It does **not** beat retrieval across the board. Retrieval reaches old outcomes once it's told what to look for, and on L2 it checked issue status as well or better. Where full context won was judgment: picking real forecasts and spotting failed ones. So we don't claim "a short-context model can't do this". [JUDGES.md](JUDGES.md) §1 has the numbers and what we got wrong.
 
 ---
 
@@ -43,7 +52,7 @@ Savant does all the reading and reasoning. Claude Code (Opus 5.5) wrote and ran 
 
 **Selection, never summaries.** When a subject's history is larger than 3.3M tokens, it's cut down deterministically: keyword and cue matching, then even thinning over time. No model-written summary ever feeds a reasoning step.
 
-**Proving it needs long context.** An ablation harness runs the same L1/L2/L4 instructions three ways: on time-chunked input (map-reduce), on vector-RAG retrieval (local `bge-small` embeddings), and on full context. Then it reports what each arm missed. This is planned, see [JUDGES.md](JUDGES.md).
+**Testing whether it needs long context.** An ablation harness runs the same instructions several ways: on time-chunked input (map-reduce), on vector-RAG retrieval (local `bge-small` embeddings), and on full context. Then it reports what each arm missed. L1 has run five ways (chunked; RAG; chunked-then-RAG, with and without a reject option); L2 three ways (chunked; RAG; full). See [reports/ablation.md](reports/ablation.md), [reports/ablation_l2.md](reports/ablation_l2.md) and [JUDGES.md](JUDGES.md).
 
 ---
 

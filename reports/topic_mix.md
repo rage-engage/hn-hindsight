@@ -1,6 +1,6 @@
 # Topic mix: what is HN about?
 
-From `runs/labels/labels-all`: every story with ≥10 comments plus a 1-in-50 sample of the rest (weighted ×50). A = hacking & startups, B = other intellectual curiosity, C = off-topic (C1 politics is count-only).
+From `runs/labels/labels-all,labels-tail`: every story with ≥10 comments plus a 1-in-50 sample of the rest (weighted ×50). A = hacking & startups, B = other intellectual curiosity, C = off-topic (C1 politics is count-only).
 
 | Year | A submissions | B submissions | C submissions | A comments | B comments | C comments |
 |---|---|---|---|---|---|---|
@@ -8,4 +8,20 @@ From `runs/labels/labels-all`: every story with ≥10 comments plus a 1-in-50 sa
 | 2007 | 84% | 13% | 3% | 84% | 13% | 3% |
 | 2008 | 74% | 21% | 5% | 71% | 23% | 6% |
 | 2009 | 70% | 23% | 7% | 66% | 26% | 7% |
-| 2010 | 74% | 18% | 8% | 66% | 21% | 13% |
+| 2010 | 70% | 22% | 9% | 68% | 22% | 10% |
+| 2011 | 72% | 19% | 9% | 73% | 17% | 10% |
+| 2012 | 72% | 18% | 10% | 72% | 17% | 11% |
+| 2013 | 70% | 18% | 12% | 66% | 19% | 16% |
+| 2014 | 71% | 19% | 10% | 69% | 20% | 12% |
+| 2015 | 68% | 23% | 9% | 64% | 24% | 12% |
+| 2016 | 67% | 22% | 11% | 63% | 23% | 13% |
+| 2017 | 68% | 23% | 9% | 64% | 24% | 13% |
+| 2018 | 64% | 25% | 10% | 59% | 28% | 13% |
+| 2019 | 61% | 28% | 11% | 58% | 28% | 14% |
+| 2020 | 60% | 30% | 10% | 58% | 27% | 15% |
+| 2021 | 58% | 30% | 11% | 58% | 28% | 14% |
+| 2022 | 59% | 29% | 12% | 58% | 29% | 13% |
+| 2023 | 62% | 28% | 10% | 58% | 27% | 15% |
+| 2024 | 62% | 28% | 10% | 59% | 28% | 14% |
+| 2025 | 64% | 25% | 11% | 61% | 23% | 16% |
+| 2026 | 69% | 21% | 10% | 65% | 22% | 14% |

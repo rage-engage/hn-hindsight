@@ -1,4 +1,4 @@
-# hackernews-sweep — Spec
+# hn-hindsight (formerly hackernews-sweep) — Spec
 
 > Working public title: **Orange Site Olympics** (not final).
 > Owner: Gio. Spec written 2026-12-10 (JST), for handoff to Claude Code on Gio's Mac.

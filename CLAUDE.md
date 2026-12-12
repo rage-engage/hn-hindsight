@@ -1,4 +1,4 @@
-# hackernews-sweep
+# hn-hindsight (formerly hackernews-sweep)
 
 This is our entry for Subquadratic's **Contextmaxxing Competition**.
 

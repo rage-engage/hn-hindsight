@@ -72,8 +72,36 @@ def _l2(name: str, subjects: dict[str, str], safe: set[str]) -> dict:
                            "st": r["status"], "ev": [[x, _ym(times[x])] for x in r["evidence"] if x in times],
                            "lg": r["issue"] in longest})
             n += 1
-        subs.append({"id": sid, "name": subjects.get(sid, sid), "n": n})
+        subs.append({"id": sid, "name": subjects.get(sid, sid), "n": n, "lc": d.get("low_confidence")})
     return {"subjects": subs, "issues": issues, "dropped": dropped}
+
+
+def _l3(name: str, subjects: dict[str, str], safe: set[str]) -> dict:
+    from hns.l1_report import _lookup, user_hits
+
+    raw = {f.stem: json.loads(f.read_text()) for f in sorted((LC_OUT / name / "L3").glob("*.json"))}
+    ids = {x for d in raw.values() for r in d["rows"] for x in r.get("evidence", []) + r.get("trigger", [])}
+    times, by, _ = _lookup(ids)
+    dated = lambda xs: [[x, _ym(times[x])] for x in xs if x in times]
+    out, dropped = [], {"political": 0, "username": 0}
+    for sid, d in raw.items():
+        items = []
+        for r in d["rows"]:
+            text = r.get("view") or r.get("what") or ""
+            cited = r.get("evidence", []) + r.get("trigger", [])
+            if is_political(text):
+                dropped["political"] += 1
+                continue
+            if user_hits(text, {by[x] for x in cited if x in by}, safe):
+                dropped["username"] += 1
+                continue
+            if "phase" in r:
+                items.append({"k": "p", "a": r["start"], "b": r["end"], "st": r["stance"], "x": r["view"], "ev": dated(r["evidence"])})
+            elif "flip" in r:
+                items.append({"k": "f", "a": r["when"], "ch": r["change"], "x": r["what"], "ev": dated(r["trigger"])})
+        if items:
+            out.append({"id": sid, "name": subjects.get(sid, sid), "items": items})
+    return {"subjects": out, "dropped": dropped}
 
 
 def build(catalog: Path, name: str) -> dict:
@@ -116,12 +144,16 @@ def build(catalog: Path, name: str) -> dict:
     l2 = _l2(name, subjects, entity_words(cat))
     meta["l2"] = {"subjects": len(l2["subjects"]), "issues": len(l2["issues"]), "planned": sum(
         1 for s in cat["subjects"] if "L2" in s["tasks"])}
+    l3 = _l3(name, subjects, entity_words(cat))
+    meta["l3"] = {"subjects": len(l3["subjects"]), "phases": sum(i["k"] == "p" for s in l3["subjects"] for i in s["items"]),
+                  "flips": sum(i["k"] == "f" for s in l3["subjects"] for i in s["items"])}
 
     data = SITE / "data"
     data.mkdir(parents=True, exist_ok=True)
     (data / "meta.json").write_text(json.dumps(meta, separators=(",", ":")))
     (data / "l1.json").write_text(json.dumps({"subjects": l1_subs, "preds": preds}, separators=(",", ":")))
     (data / "l2.json").write_text(json.dumps(l2, separators=(",", ":")))
+    (data / "l3.json").write_text(json.dumps(l3, separators=(",", ":")))
     page = (SITE / "page.html").read_text()
     (SITE / "index.html").write_text(
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -130,4 +162,5 @@ def build(catalog: Path, name: str) -> dict:
         "body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>\n"
         "</head>\n<body>\n" + page + "\n</body>\n</html>\n")
     return {"l1_subjects": len(l1_subs), "preds": len(preds), "l2_subjects": len(l2["subjects"]),
-            "l2_issues": len(l2["issues"]), "dropped_l2": l2["dropped"], **meta["l1"]}
+            "l2_issues": len(l2["issues"]), "dropped_l2": l2["dropped"], "l3": meta["l3"], "dropped_l3": l3["dropped"],
+            **meta["l1"]}
