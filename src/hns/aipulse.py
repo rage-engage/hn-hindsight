@@ -1,10 +1,13 @@
-"""AI Pulse aggregates (AI_PULSE §5-6) from AI Ledger v2 records.
+"""AI Pulse aggregates (AI_PULSE §5-6) from AI Ledger v2 records. No model call.
 
-- Records come from runs/ai/<pack>/w*.json (tagged pilot dirs `<pack>@<tag>` are skipped).
-- Each record is joined to its comment's time and author in DuckDB AFTER extraction.
-  Authors are hashed with HMAC-SHA256(HNS_SALT, by). The hash table stays in data/aipulse/
-  (git-ignored) and raw handles never leave this function.
-- Published tables are aggregates only. Any cell counting people with k < 20 is suppressed.
+- Records come from runs/ai/<pack>/w*.json for the five production packs (2022-11 -> 2026-12), all at effort low.
+- Each record is joined to its comment's time and author in DuckDB AFTER extraction. Authors are hashed with
+  HMAC-SHA256(HNS_SALT, by) and raw handles are dropped right away. The per-mention table with hashes stays in
+  data/aipulse/ (git-ignored).
+- Everything published (site/data/aipulse.json, reports/ai_pulse.md) is an aggregate. Any cell that counts people,
+  or whose mean is taken over people, is suppressed when it has fewer than K_MIN = 20 distinct authors.
+- Politics is count-only: records tagged `politics` keep their mention but carry no sentiment, aspects or switches
+  (enforced in the parser), and they're excluded from sentiment and praise here.
 """
 
 from __future__ import annotations
@@ -13,15 +16,24 @@ import hashlib
 import hmac
 import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pyarrow as pa
 
-from hns.config import DATA, RUNS, load_env
+from hns.config import DATA, ROOT, RUNS, load_env
 from hns.pack import _con, _src, source_files
 
 OUT = DATA / "aipulse"
+PACKS = ("ai-sel-pilot", "ai-sel-2023b", "ai-sel-2024", "ai-sel-2025a", "ai-sel-2026b")
 K_MIN = 20
+PRIOR_N = 20          # Bayesian smoothing of net sentiment toward the provider's all-time mean
+SITE_JSON = ROOT / "site" / "data" / "aipulse.json"
+REPORT = ROOT / "reports" / "ai_pulse.md"
+NAMES = {"openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "meta": "Meta", "mistral": "Mistral",
+         "xai": "xAI", "deepseek": "DeepSeek", "qwen": "Qwen (Alibaba)", "microsoft": "Microsoft", "amazon": "Amazon",
+         "cohere": "Cohere", "moonshot": "Moonshot", "subq": "Subquadratic", "local": "Local / open weights",
+         "other": "Other"}
 
 
 def _salt() -> bytes:
@@ -36,66 +48,185 @@ def author_hash(by: str, salt: bytes) -> str:
     return hmac.new(salt, by.encode(), hashlib.sha256).hexdigest()
 
 
-def load_records() -> pa.Table:
-    rows = {"cid": [], "p": [], "mod": [], "rel": [], "sent": [], "lock": [], "asp": [], "sw": [], "pack": []}
-    for d in sorted((RUNS / "ai").glob("*")):
-        if not d.is_dir() or "@" in d.name:
-            continue
-        for f in sorted(d.glob("w*.json")):
-            rec = json.loads(f.read_text())
-            for r in rec["records"]:
+def load_records() -> tuple[pa.Table, pa.Table, pa.Table]:
+    """(mentions, switches, aspects), one row each, deduplicated by comment id across windows."""
+    seen: set[int] = set()
+    M = {k: [] for k in ("cid", "p", "mod", "rel", "sent", "lock", "politics", "pack")}
+    S = {k: [] for k in ("cid", "src", "dst", "st")}
+    A = {k: [] for k in ("cid", "p", "aspect", "pol")}
+    for pack in PACKS:
+        for f in sorted((RUNS / "ai" / pack).glob("w*.json")):
+            for r in json.loads(f.read_text())["records"]:
+                cid = r["cid"]
+                if cid in seen:
+                    continue
+                seen.add(cid)
+                pol = any(a["a"] == "politics" for a in r["asp"])
                 for m in r["m"]:
-                    rows["cid"].append(r["cid"])
-                    rows["p"].append(m["p"])
-                    rows["mod"].append(m["mod"])
-                    rows["rel"].append(m["rel"])
-                    rows["sent"].append(m["sent"])
-                    rows["lock"].append(r["lock"])
-                    rows["asp"].append(json.dumps(r["asp"]))
-                    rows["sw"].append(json.dumps(r["sw"]))
-                    rows["pack"].append(d.name)
-    return pa.table(rows)
+                    M["cid"].append(cid); M["p"].append(m["p"]); M["mod"].append(m["mod"]); M["rel"].append(m["rel"])
+                    M["sent"].append(m["sent"]); M["lock"].append(r["lock"]); M["politics"].append(pol); M["pack"].append(pack)
+                for s in r["sw"]:
+                    S["cid"].append(cid); S["src"].append(s["from"]); S["dst"].append(s["to"]); S["st"].append(s["st"])
+                if pol:
+                    continue
+                # v2 aspects are per comment. Attribute each to the providers whose sentiment has the same sign
+                # (a complaint goes to the provider the writer is negative about); if none match, to all of them.
+                for a in r["asp"]:
+                    sign = 1 if a["pol"] == "+" else -1
+                    ps = [m["p"] for m in r["m"] if m["sent"] * sign > 0] or [m["p"] for m in r["m"]]
+                    for p in dict.fromkeys(ps):
+                        A["cid"].append(cid); A["p"].append(p); A["aspect"].append(a["a"]); A["pol"].append(a["pol"])
+    return pa.table(M), pa.table(S), pa.table(A)
 
 
-def build() -> Path:
-    """Join records to time + hashed author; write data/aipulse/mentions.parquet and weekly aggregates."""
-    OUT.mkdir(parents=True, exist_ok=True)
-    recs = load_records()
-    con = _con()
-    con.register("recs", recs)
-    cids = pa.table({"id": sorted(set(recs.column("cid").to_pylist()))})
-    con.register("cids", cids)
-    meta = con.execute(
-        f"""SELECT s.id, s.time, s."by" FROM {_src(source_files('2022-11'))} s JOIN cids USING (id)"""
-    ).fetchall()
+def _join_authors(con, cids: list[int]) -> None:
+    """Register table `cm(cid, time, author)`; raw handles are hashed and discarded inside this function."""
+    con.register("cids", pa.table({"id": pa.array(sorted(cids), pa.uint32())}))
+    rows = con.execute(f'SELECT s.id, s.time, s."by" FROM {_src(source_files("2022-11"))} s JOIN cids USING (id)').fetchall()
     salt = _salt()
-    hashes = {i: author_hash(by, salt) if by else None for i, _t, by in meta}
-    times = {i: t for i, t, _by in meta}
-    del meta  # raw handles go out of scope here
-    con.register("cm", pa.table({"cid": list(times), "time": list(times.values()), "author": [hashes[i] for i in times]}))
-    con.execute(f"""COPY (SELECT r.*, cm.time, cm.author, date_trunc('week', cm.time) AS week
-                          FROM recs r JOIN cm USING (cid)) TO '{OUT / "mentions.parquet"}' (FORMAT parquet)""")
-    m = f"read_parquet('{OUT / 'mentions.parquet'}')"
-    # Weekly per provider: comments, distinct self-reported current users (WASU), sentiment, praise share.
-    con.execute(f"""COPY (
-        SELECT week, p AS provider,
-               count(*) AS mentions,
-               count(DISTINCT author) AS authors,
-               count(DISTINCT author) FILTER (WHERE rel = 'current') AS wasu,
-               avg(sent) FILTER (WHERE NOT asp LIKE '%politics%') AS sentiment,
-               avg(CASE WHEN sent > 0 THEN 1 ELSE 0 END) FILTER (WHERE NOT asp LIKE '%politics%') AS praise_share
-        FROM {m} GROUP BY 1, 2
-    ) TO '{OUT / "weekly_raw.parquet"}' (FORMAT parquet)""")
-    # Published version: suppress people-counting cells with k < K_MIN.
-    con.execute(f"""COPY (
-        SELECT week, provider, mentions,
-               CASE WHEN authors >= {K_MIN} THEN authors END AS authors,
-               CASE WHEN wasu >= {K_MIN} THEN wasu END AS wasu,
-               CASE WHEN authors >= {K_MIN} THEN sentiment END AS sentiment,
-               CASE WHEN authors >= {K_MIN} THEN praise_share END AS praise_share
-        FROM read_parquet('{OUT / "weekly_raw.parquet"}')
-    ) TO '{OUT / "weekly_public.parquet"}' (FORMAT parquet)""")
-    n = con.execute(f"SELECT count(*), count(DISTINCT cid), count(DISTINCT author) FROM {m}").fetchone()
-    print(f"aipulse: {n[0]:,} provider mentions in {n[1]:,} comments by {n[2]:,} hashed authors -> {OUT}")
-    return OUT
+    cm = pa.table({"cid": [r[0] for r in rows], "time": [r[1] for r in rows],
+                   "author": [author_hash(r[2], salt) if r[2] else None for r in rows]})
+    del rows
+    con.register("cm", cm)
 
+
+def build() -> dict:
+    OUT.mkdir(parents=True, exist_ok=True)
+    M, S, A = load_records()
+    con = _con()
+    con.register("m0", M); con.register("s0", S); con.register("a0", A)
+    _join_authors(con, M.column("cid").to_pylist())
+    for name, src in (("mentions", "m0"), ("switches", "s0"), ("aspects", "a0")):
+        con.execute(f"""COPY (SELECT x.*, cm.time, cm.author, date_trunc('week', cm.time) AS week,
+                                     strftime(cm.time, '%Y-%m') AS month,
+                                     strftime(cm.time, '%Y') || '-Q' || CAST(quarter(cm.time) AS VARCHAR) AS qtr
+                              FROM {src} x JOIN cm USING (cid) WHERE cm.author IS NOT NULL)
+                        TO '{OUT / f"{name}.parquet"}' (FORMAT parquet)""")
+    m, s, a = (f"read_parquet('{OUT / f'{n}.parquet'}')" for n in ("mentions", "switches", "aspects"))
+    k = K_MIN
+    def q(sql: str) -> list[dict]:
+        cur = con.execute(sql)
+        cols = [d[0] for d in cur.description]
+        return [dict(zip(cols, row)) for row in cur.fetchall()]
+
+    # Per provider per period: people counts and sentiment. Suppression happens in Python below.
+    def series(period: str) -> list[dict]:
+        return q(f"""
+            WITH base AS (SELECT {period} AS t, p, author, rel, sent, lock, politics FROM {m}),
+                 prior AS (SELECT p, avg(sent / 2.0) AS mu FROM {m} WHERE NOT politics GROUP BY 1)
+            SELECT t, p, count(*) AS mentions,
+                   count(DISTINCT author) AS authors,
+                   count(DISTINCT author) FILTER (WHERE rel = 'current') AS users,
+                   count(DISTINCT author) FILTER (WHERE rel = 'current' AND sent <= -1 AND NOT politics) AS unhappy,
+                   count(DISTINCT author) FILTER (WHERE rel = 'current' AND sent <= -1 AND lock IS NOT NULL) AS stuck,
+                   count(DISTINCT author) FILTER (WHERE NOT politics) AS sent_authors,
+                   (sum(sent / 2.0) FILTER (WHERE NOT politics) + {PRIOR_N} * any_value(prior.mu))
+                     / (count(*) FILTER (WHERE NOT politics) + {PRIOR_N}) AS net_sent,
+                   stddev_samp(sent / 2.0) FILTER (WHERE NOT politics) AS sd,
+                   count(*) FILTER (WHERE NOT politics) AS n_sent,
+                   avg(CASE WHEN sent >= 1 THEN 1.0 ELSE 0.0 END) FILTER (WHERE NOT politics) AS praise
+            FROM base JOIN prior USING (p) GROUP BY 1, 2 ORDER BY 1, 2""")
+
+    def publish(rows: list[dict]) -> list[dict]:
+        out = []
+        for r in rows:
+            sup = lambda v: v if v is not None and v >= k else None
+            ok_sent = r["sent_authors"] >= k
+            half = 1.645 * (r["sd"] or 0) / max(1, r["n_sent"]) ** 0.5
+            t = r["t"].strftime("%Y-%m-%d") if hasattr(r["t"], "strftime") else r["t"]
+            out.append({"t": t, "p": r["p"], "mentions": r["mentions"], "authors": sup(r["authors"]),
+                        "users": sup(r["users"]), "unhappy": sup(r["unhappy"]), "stuck": sup(r["stuck"]),
+                        "net": round(r["net_sent"], 3) if ok_sent else None,
+                        "lo": round(r["net_sent"] - half, 3) if ok_sent else None,
+                        "hi": round(r["net_sent"] + half, 3) if ok_sent else None,
+                        "praise": round(r["praise"], 3) if ok_sent and r["praise"] is not None else None})
+        return out
+
+    monthly, weekly, quarterly = publish(series("month")), publish(series("week")), publish(series("qtr"))
+
+    # Usage share among self-reported current users, per month (only providers whose cell passed k).
+    share = {}
+    for r in monthly:
+        if r["users"]:
+            share.setdefault(r["t"], {})[r["p"]] = r["users"]
+    shares = [{"t": t, "p": p, "share": round(v / sum(d.values()), 4)} for t, d in sorted(share.items()) for p, v in d.items()]
+
+    # Multi-homing: authors reporting >= 2 providers as current within the same month.
+    multi = q(f"""WITH c AS (SELECT month, author, count(DISTINCT p) AS n FROM {m} WHERE rel = 'current' GROUP BY 1, 2)
+                  SELECT month AS t, count(*) AS users, count(*) FILTER (WHERE n >= 2) AS multi FROM c GROUP BY 1 ORDER BY 1""")
+    multi = [{"t": r["t"], "users": r["users"], "multi": r["multi"] if r["multi"] >= k else None,
+              "rate": round(r["multi"] / r["users"], 3) if r["multi"] >= k else None} for r in multi]
+
+    # Switch flows per quarter and status, counted in distinct authors.
+    flows = [r for r in q(f"""SELECT qtr AS t, src, dst, st, count(DISTINCT author) AS authors FROM {s}
+                               WHERE src <> dst GROUP BY 1, 2, 3, 4 ORDER BY 1""") if r["authors"] >= k]
+    flows_all = [r for r in q(f"""SELECT strftime(time, '%Y') AS t, src, dst, st, count(DISTINCT author) AS authors FROM {s}
+                                   WHERE src <> dst GROUP BY 1, 2, 3, 4 ORDER BY 1""") if r["authors"] >= k]
+
+    # Churn intent: distinct authors considering leaving X, against X's current users, per quarter.
+    churn = q(f"""SELECT x.qtr AS t, x.src AS p, count(DISTINCT x.author) AS considering
+                  FROM {s} x WHERE x.st = 'considering' GROUP BY 1, 2""")
+    users_q = {(r["t"], r["p"]): r["users"] for r in quarterly}
+    churn = [{"t": r["t"], "p": r["p"], "considering": r["considering"],
+              "index": round(r["considering"] / users_q[(r["t"], r["p"])], 3)}
+             for r in churn if r["considering"] >= k and users_q.get((r["t"], r["p"]))]
+
+    # Lock-in reasons among unhappy current users ("stuck"), per provider and year.
+    lock = [r for r in q(f"""SELECT strftime(time, '%Y') AS t, p, lock, count(DISTINCT author) AS authors FROM {m}
+                              WHERE rel = 'current' AND lock IS NOT NULL GROUP BY 1, 2, 3 ORDER BY 1""") if r["authors"] >= k]
+
+    # Reasons: aspect x provider x year, in distinct authors, split by polarity.
+    reasons = [r for r in q(f"""SELECT strftime(time, '%Y') AS t, p, aspect, pol, count(DISTINCT author) AS authors FROM {a}
+                                 GROUP BY 1, 2, 3, 4 ORDER BY 1""") if r["authors"] >= k]
+
+    # Intent -> action (deterministic join; AI_PULSE §6 baseline, since L4 journeys weren't run).
+    # Cohort: an author's FIRST 'considering' switch away from X. Outcome within 180 days: they report a completed
+    # switch away from X, or say they're a former user of X, or report the target as current.
+    conv = q(f"""
+        WITH first_c AS (SELECT author, src, arg_min(dst, time) AS dst, min(time) AS t0 FROM {s}
+                         WHERE st = 'considering' GROUP BY 1, 2),
+             later AS (
+               SELECT f.author, f.src, f.t0, strftime(f.t0, '%Y') || CASE WHEN month(f.t0) <= 6 THEN '-H1' ELSE '-H2' END AS h,
+                 bool_or(x.st = 'completed' AND x.src = f.src AND x.time > f.t0 AND x.time <= f.t0 + INTERVAL 180 DAY) AS done_sw,
+                 bool_or(x.st = 'reverted' AND x.dst = f.src AND x.time > f.t0 AND x.time <= f.t0 + INTERVAL 180 DAY) AS reverted
+               FROM first_c f LEFT JOIN {s} x ON x.author = f.author GROUP BY 1, 2, 3),
+             rel AS (
+               SELECT f.author, f.src,
+                 bool_or(mm.p = f.src AND mm.rel = 'former' AND mm.time > f.t0 AND mm.time <= f.t0 + INTERVAL 180 DAY) AS former,
+                 bool_or(mm.p = f.dst AND mm.rel = 'current' AND mm.time > f.t0 AND mm.time <= f.t0 + INTERVAL 180 DAY) AS on_target,
+                 bool_or(mm.p = f.src AND mm.rel = 'current' AND mm.time > f.t0 + INTERVAL 30 DAY AND mm.time <= f.t0 + INTERVAL 180 DAY) AS still_on,
+                 bool_or(mm.time > f.t0 AND mm.time <= f.t0 + INTERVAL 180 DAY) AS seen_again
+               FROM first_c f LEFT JOIN {m} mm ON mm.author = f.author GROUP BY 1, 2)
+        SELECT l.h AS t, l.src AS p, count(*) AS cohort,
+               count(*) FILTER (WHERE r.seen_again) AS seen_again,
+               count(*) FILTER (WHERE l.done_sw OR r.former OR r.on_target) AS acted,
+               count(*) FILTER (WHERE r.still_on AND NOT (l.done_sw OR r.former OR r.on_target)) AS stayed
+        FROM later l JOIN rel r USING (author, src) GROUP BY 1, 2 ORDER BY 1, 2""")
+    sup = lambda v: v if v is not None and v >= k else None
+    conv = [{"t": r["t"], "p": r["p"], "cohort": r["cohort"], "seen_again": sup(r["seen_again"]), "acted": sup(r["acted"]),
+             "stayed": sup(r["stayed"]),
+             "rate": round(r["acted"] / r["seen_again"], 3) if r["seen_again"] >= k and r["acted"] >= k else None}
+            for r in conv if r["cohort"] >= k]
+    conv_all = q(f"""
+        WITH first_c AS (SELECT author, src, arg_min(dst, time) AS dst, min(time) AS t0 FROM {s} WHERE st = 'considering' GROUP BY 1, 2)
+        SELECT count(*) AS cohort,
+          count(*) FILTER (WHERE EXISTS (SELECT 1 FROM {m} mm WHERE mm.author = f.author AND mm.time > f.t0 AND mm.time <= f.t0 + INTERVAL 180 DAY)) AS seen_again,
+          count(*) FILTER (WHERE EXISTS (SELECT 1 FROM {s} x WHERE x.author = f.author AND x.st = 'completed' AND x.src = f.src AND x.time > f.t0 AND x.time <= f.t0 + INTERVAL 180 DAY)
+                              OR EXISTS (SELECT 1 FROM {m} mm WHERE mm.author = f.author AND mm.time > f.t0 AND mm.time <= f.t0 + INTERVAL 180 DAY
+                                         AND ((mm.p = f.src AND mm.rel = 'former') OR (mm.p = f.dst AND mm.rel = 'current')))) AS acted
+        FROM first_c f""")[0]
+    conv_all = {kk: sup(v) for kk, v in conv_all.items()}
+
+    tot = q(f"""SELECT count(*) AS mentions, count(DISTINCT cid) AS comments, count(DISTINCT author) AS authors,
+                       count(*) FILTER (WHERE politics) AS politics, min(month) AS first, max(month) AS last FROM {m}""")[0]
+    sw_tot = [r for r in q(f"SELECT st, count(*) AS n, count(DISTINCT author) AS authors FROM {s} GROUP BY 1 ORDER BY 2 DESC")
+              if r["authors"] >= k]
+    top = [r["p"] for r in q(f"""SELECT p, count(DISTINCT author) FILTER (WHERE rel = 'current') AS u FROM {m}
+                                  GROUP BY 1 ORDER BY 2 DESC""") if r["u"] >= k]
+    data = {"built": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "k_min": k, "names": NAMES, "providers": top,
+            "totals": tot, "switch_totals": sw_tot, "monthly": monthly, "weekly": weekly, "quarterly": quarterly,
+            "shares": shares, "multi": multi, "flows": flows, "flows_by_year": flows_all, "churn": churn, "lock": lock,
+            "reasons": reasons, "conversion": conv, "conversion_all": conv_all}
+    SITE_JSON.parent.mkdir(parents=True, exist_ok=True)
+    SITE_JSON.write_text(json.dumps(data, separators=(",", ":"), default=str))
+    return data

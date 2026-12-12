@@ -594,6 +594,17 @@ def ablation_l2_report(
     print(json.dumps(score(name, subjects.split(",")), indent=1, default=str))
 
 
+@app.command("aipulse")
+def aipulse_cmd() -> None:
+    """AI Pulse aggregates from the AI Ledger (k >= 20 per published cell) -> site/data/aipulse.json. No model call."""
+    from hns.aipulse import build
+
+    d = build()
+    t = d["totals"]
+    print(f"aipulse: {t['mentions']:,} provider mentions in {t['comments']:,} comments by {t['authors']:,} hashed authors, "
+          f"{t['first']} -> {t['last']}; providers with >= {d['k_min']} current users: {', '.join(d['providers'])}")
+
+
 @app.command("ai-select")
 def ai_select_cmd(
     first: str = typer.Option(..., "--from"),
