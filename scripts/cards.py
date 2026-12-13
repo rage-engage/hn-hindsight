@@ -4,7 +4,7 @@
 
 site/og.png              1200x630, shown when the site link is posted (committed with the site)
 videos/card_16pct.png    1080x1350, "talk vs walk" (L4 journeys)
-videos/card_jev.png      1080x1350, the after-cutoff test (Jev closed book vs with HN)
+videos/card_newtech.png  1080x1350, the after-cutoff test (10 launches: closed book vs with HN)
 
 Every number is read from site/data/*.json, so the cards can't drift from the site.
 """
@@ -130,13 +130,15 @@ def main() -> None:
               footer="Talk is cheap. Read the history.",
               source="SubQ Savant read each person's whole AI history in one context · github.com/rage-engage/hn-hindsight")
 
-    cb = nt["closed_book"]
-    k = round(nt["dossier"]["est_tokens"] / 1000)
-    post_card(ROOT / "videos" / "card_jev.png", big=f"{k}K", label="tokens of HN about a model launched after Savant's training data",
-              head1="ASKED COLD, IT MADE IT UP", head2="GIVEN HN, IT GOT IT RIGHT",
-              context=f"With no documents, SubQ Savant called Jev a tax and accounting agent. With everything HN said, it described a decision model that returns calibrated probabilities, and grouped its clones and rivals. Closed book, it said UNKNOWN to {cb['unknown']} of {cb['asked']} other new AI names.",
+    subs = nt["subjects"]
+    unknown = sum(x["closed"]["verdict"] == "unknown" for x in subs)
+    made_up = sum(x["closed"]["verdict"] == "wrong" for x in subs)
+    names = ", ".join(x["name"] for x in sorted(subs, key=lambda x: -x["dossier"]["hit_items"])[:6])
+    post_card(ROOT / "videos" / "card_newtech.png", big=str(len(subs)), label="AI launches SubQ Savant had never heard of",
+              head1="ASKED COLD, IT DIDN'T KNOW", head2="ONE READ OF HN, IT DID",
+              context=f"With no documents it said UNKNOWN to {unknown} and made up an answer for {made_up}. Given everything HN said about each, it explained what it is, how it works and what it competes with, citing the comments: {names} and more.",
               footer="The after-cutoff test.",
-              source="One call, every claim cited to a comment · github.com/rage-engage/hn-hindsight")
+              source="One call per launch · github.com/rage-engage/hn-hindsight")
 
 
 if __name__ == "__main__":

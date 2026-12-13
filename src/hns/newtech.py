@@ -42,18 +42,72 @@ PHASE | <start YYYY-MM-DD> | <end YYYY-MM-DD> | <enthusiastic|positive|mixed|ske
 UNSURE | <something this context doesn't settle, at most 20 words>                      (up to 5 lines)
 No usernames. Plain text only."""
 
+# Deep dives. Jev came first (Gio's pick). The others follow one rule: from the discovery list, the most-discussed
+# item (HN items since 2026-06 naming it) in each of the ten families whose top item is most discussed, skipping
+# generic words. Where the item is one release of a line, the subject is the line. Patterns are case-sensitive.
+SUBJECTS = {
+    "jev": {"name": "Jev", "family": "Decision models", "about": 'Jev (and the "System One" models around it)',
+            "pattern": PATTERN, "since": SINCE, "ask": 'Jev from the company TypeSafe AI, and TypeSafe\'s "System One" models'},
+    "claude5": {"name": "Claude Fable 5 and Mythos 5", "family": "Anthropic Claude models",
+                "about": "Anthropic's Claude Fable 5 and Claude Mythos 5 models and their point releases",
+                "pattern": r"(\bFable 5|\bMythos 5|Claude Fable|Claude Mythos)", "since": "2026-01-01",
+                "ask": "Anthropic's Claude Fable 5 and Claude Mythos 5 models"},
+    "gpt6": {"name": "GPT-5.6 and GPT-6", "family": "OpenAI frontier models",
+             "about": "OpenAI's GPT-5.6 and GPT-6 models (Sol, Luna, Astra, Terra variants)",
+             "pattern": r"(GPT-5\.6|GPT-6)", "since": "2026-01-01",
+             "ask": "OpenAI's GPT-5.6 and GPT-6 models, and their Sol, Luna, Astra and Terra variants"},
+    "gemini4": {"name": "Gemini 4", "family": "Google Gemini models",
+                "about": "Google's Gemini 4 models (Argon, Carbon, Hydrogen, Neon)",
+                "pattern": r"\bGemini 4\b", "since": "2026-01-01",
+                "ask": "Google's Gemini 4 models: Gemini 4 Argon, Carbon, Hydrogen and Neon"},
+    "muse": {"name": "Meta Muse", "family": "Meta Muse",
+             "about": "Meta's Muse models (Muse Spark, Muse Wonder, Muse Ember and the rest of the line)",
+             "pattern": r"(Muse Spark|Muse Wonder|Muse Ember|Muse Gadgets|Meta Muse|Meta's Muse|Muse models?\b)",
+             "since": "2026-01-01", "ask": "Meta's Muse models, such as Muse Spark and Muse Wonder"},
+    "kimik3": {"name": "Kimi K3", "family": "Open-weight model families", "about": "Kimi K3 and its variants",
+               "pattern": r"Kimi K3", "since": "2026-01-01", "ask": "Kimi K3, the model from Moonshot AI"},
+    "rtxspark": {"name": "RTX Spark", "family": "AI hardware", "about": "RTX Spark",
+                 "pattern": r"RTX Spark", "since": "2026-01-01", "ask": "Nvidia's RTX Spark"},
+    "cowork": {"name": "Claude Cowork", "family": "Anthropic Claude products", "about": "Anthropic's Claude Cowork",
+               "pattern": r"(Claude Cowork|\bCowork\b)", "since": "2026-01-01", "ask": "Anthropic's Claude Cowork"},
+    "chatgptwork": {"name": "ChatGPT Work", "family": "OpenAI products", "about": "OpenAI's ChatGPT Work",
+                    "pattern": r"ChatGPT Work\b", "since": "2026-01-01", "ask": "OpenAI's ChatGPT Work"},
+    "inkling2": {"name": "Inkling 2", "family": "Small and local models", "about": "Inkling 2 (Inkling 2 Mini, Inkling 2 Small)",
+                 "pattern": r"Inkling 2", "since": "2026-01-01", "ask": "the Inkling 2 models (Inkling 2 Mini and Inkling 2 Small)"},
+}
+SUBJECT_BUDGET = 800_000   # est tokens per dossier, so five run at once under the 5M in-flight limit
 
-def build() -> dict:
+GENERIC_INSTRUCTIONS = """The message above is everything Hacker News said in 2026 about {about}: the full threads of the stories that mention it and every other comment that names it, raw, in time order, after a table of weekly mention counts.
+Lines: #T = thread title, #P = parent comment snippet, #C <id> ^<parent> | <date> | <text>.
+
+{name} is probably newer than your training data, so work only from this context, and say so where the context doesn't settle something.
+Write these lines, citing 1-6 comment or story ids from this context on every line:
+WHAT | <at most 40 words: what {name} is> | <ids>
+WHO | <which company or lab made it and when it launched; no individual people's names> | <ids>
+HOW | <one technical point about how it works or what is new about it> | <ids>          (up to 6 lines)
+FAMILY | <name of a related project, model or product> | <clone, compatible, derivative, competitor or tool> | <at most 15 words on how it relates to {name}> | <ids>   (one line per related thing; group the similar tech)
+COMPARE | <what HN compared it to> | <at most 20 words> | <ids>                         (up to 6 lines)
+USE | <what people used it for, at most 15 words> | <ids>                                (up to 8 lines)
+DOUBT | <a criticism or doubt, at most 20 words> | <ids>                                 (up to 8 lines)
+PHASE | <start YYYY-MM-DD> | <end YYYY-MM-DD> | <enthusiastic|positive|mixed|skeptical|negative> | <ids> | <at most 20 words on HN's view>
+UNSURE | <something this context doesn't settle, at most 20 words>                      (up to 5 lines)
+No usernames, no individual people's names, nothing about politics or government. Plain text only."""
+
+
+def build(sid: str = "jev") -> dict:
     from hns.dossier import items_glob
     from hns.pack import TOKENS_PER_REAL, _con, _src, enc, source_files
 
+    S = SUBJECTS[sid]
+    pat, since = S["pattern"].replace("'", "''"), S["since"]
+    budget = BUDGET_EST if sid == "jev" else SUBJECT_BUDGET
     DOSSIER.mkdir(parents=True, exist_ok=True)
     con = _con()
     it = f"read_parquet('{items_glob()}')"
-    hits = con.execute(f"""SELECT id, kind, root FROM {it} WHERE time >= TIMESTAMP '{SINCE}' AND regexp_matches(text, '{PATTERN}')""").fetchall()
+    hits = con.execute(f"""SELECT id, kind, root FROM {it} WHERE time >= TIMESTAMP '{since}' AND regexp_matches(text, '{pat}')""").fetchall()
     roots = sorted({r for _, k, r in hits if k == "S"} | {r for _, k, r in hits if k == "C"})
     con.register("roots", pa.table({"id": pa.array(roots, pa.int64())}))
-    pts = dict(con.execute(f"SELECT s.id, s.score FROM {_src(source_files(SINCE[:7]))} s JOIN roots ON s.id = roots.id").fetchall())
+    pts = dict(con.execute(f"SELECT s.id, s.score FROM {_src(source_files(since[:7]))} s JOIN roots ON s.id = roots.id").fetchall())
     hit_ids = {i for i, _, _ in hits}
     # Full threads for stories that mention Jev (title or text) with enough points; otherwise only the matching comments.
     story_hits = {r for i, k, r in hits if k == "S"}
@@ -79,14 +133,14 @@ def build() -> dict:
     chosen, total = [], 0
     sizes = {r: est("\n".join(x[4] or "" for x in by_root[r])) for r in order}
     for r in order:
-        if total + sizes[r] > BUDGET_EST:
+        if total + sizes[r] > budget:
             continue
         chosen.append(r)
         total += sizes[r]
     # weekly counts table (deterministic)
     weekly = con.execute(f"""SELECT strftime(date_trunc('week', time), '%Y-%m-%d'), count(*) FILTER (WHERE kind = 'S'), count(*) FILTER (WHERE kind = 'C')
-                             FROM {it} WHERE time >= TIMESTAMP '{SINCE}' AND regexp_matches(text, '{PATTERN}') GROUP BY 1 ORDER BY 1""").fetchall()
-    head = ["# Subject: Jev (and the \"System One\" models around it), as discussed on Hacker News", "",
+                             FROM {it} WHERE time >= TIMESTAMP '{since}' AND regexp_matches(text, '{pat}') GROUP BY 1 ORDER BY 1""").fetchall()
+    head = [f"# Subject: {S['about']}, as discussed on Hacker News", "",
             "## Weekly mentions (deterministic)", "", "week | stories | comments"] + [f"{w} | {s} | {c}" for w, s, c in weekly]
     lines = head + ["", "## Threads and comments (time order)", ""]
     blocks = []
@@ -100,25 +154,27 @@ def build() -> dict:
         blocks.append((t0, "\n".join(body)))
     blocks.sort()
     text = "\n".join(lines) + "\n".join(b for _, b in blocks) + "\n"
-    (DOSSIER / "jev.txt").write_text(text)
+    (DOSSIER / f"{sid}.txt").write_text(text)
     meta = {"items": len(rows), "threads": len(chosen), "threads_full": len([r for r in chosen if r in full]),
             "est_tokens": est(text), "hit_items": len(hits)}
-    (DOSSIER / "jev.json").write_text(json.dumps(meta))
+    (DOSSIER / f"{sid}.json").write_text(json.dumps(meta))
     return meta
 
 
-async def run(http, effort: str = "high") -> dict:
+async def run(http, effort: str = "high", sid: str = "jev") -> dict:
     from hns.client import chat
     from hns.passes.p1_discover import _usage, _write_atomic
     from hns.prompts.p1 import WINDOW_SYSTEM
 
-    text = (DOSSIER / "jev.txt").read_text()
-    meta = json.loads((DOSSIER / "jev.json").read_text())
+    S = SUBJECTS[sid]
+    text = (DOSSIER / f"{sid}.txt").read_text()
+    meta = json.loads((DOSSIER / f"{sid}.json").read_text())
+    instr = INSTRUCTIONS if sid == "jev" else GENERIC_INSTRUCTIONS.format(about=S["about"], name=S["name"])
     ids = {int(x) for x in re.findall(r"^#[TCP] (\d+)", text, re.M)}
     msgs = [{"role": "system", "content": WINDOW_SYSTEM}, {"role": "user", "content": text},
-            {"role": "user", "content": INSTRUCTIONS}]
-    r = await chat(http, msgs, max_tokens=150_000, reasoning_effort=effort, cache_key="newtech:jev",
-                   est_prompt_tokens=meta["est_tokens"], meta={"pass": "newtech", "window": "jev", "label": None})
+            {"role": "user", "content": instr}]
+    r = await chat(http, msgs, max_tokens=150_000, reasoning_effort=effort, cache_key=f"newtech:{sid}",
+                   est_prompt_tokens=meta["est_tokens"], meta={"pass": "newtech", "window": sid, "label": None})
     rows, bad = [], 0
     for line in (r.content or "").splitlines():
         parts = [p.strip() for p in line.strip().split("|")]
@@ -130,52 +186,119 @@ async def run(http, effort: str = "high") -> dict:
     obj = {"usage": _usage(r), "bad_ids": bad, "rows": rows, "raw": r.content,
            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dossier": meta}
     OUT.mkdir(parents=True, exist_ok=True)
-    _write_atomic(OUT / "jev.json", obj)
+    _write_atomic(OUT / f"{sid}.json", obj)
     return obj
 
 
+# Spot-checks: ids we opened and read against Savant's line (by hand, after each run). A line citing one is marked.
+SPOT_CHECKED: dict[str, set[int]] = {"jev": HAND_CHECKED}
+# Our judgment of each closed-book answer against what HN's text supports: (verdict, note).
+CLOSED_VERDICT: dict[str, tuple[str, str]] = {
+    "jev": ("wrong", "It described a tax and accounting agent. HN's text says Jev is a decision model."),
+    "claude5": ("unknown", "Said the names don't match any Claude model it knows, and didn't guess."),
+    "gpt6": ("unknown", "Said it has no reliable information on GPT-5.6, GPT-6 or the variants."),
+    "gemini4": ("unknown", "Listed the Gemini families it knows, up to Gemini 3 Pro, and couldn't confirm these four."),
+    "muse": ("unknown", "Said it has no reliable knowledge of Meta Muse models."),
+    "kimik3": ("unknown", "Knew Kimi K2, but not K3."),
+    "rtxspark": ("unknown", "Knew DGX Spark, but not an RTX Spark."),
+    "cowork": ("unknown", "Answered with the single word UNKNOWN."),
+    "chatgptwork": ("unknown", "Said it doesn't know a product by that name."),
+    "inkling2": ("unknown", "Said it doesn't know models by those names."),
+}
+# Lines we corrected after a spot-check: (subject, kind, substring of the line) -> replacement fields and ids.
+CORRECTIONS: dict[tuple[str, str, str], dict] = {
+    # cited an unrelated story (Siri delay); "Windows support following later" isn't in the cited items
+    ("cowork", "WHO", "Anthropic made it"): {"f": ["Anthropic; it launched on 2026-01-12 in the Claude desktop app."], "ids": [46593022]},
+    # Carbon's launch thread is 2026-10-28, not November; Hydrogen and Neon dates aren't in the cited items
+    ("gemini4", "WHO", "Google DeepMind. Argon"): {"f": ["Google DeepMind. Gemini 4 Argon was announced on 2026-09-30 and launched on 2026-10-13; Gemini 4 Carbon followed on 2026-10-28."],
+                                                  "ids": [49913571, 50073879, 50276792]},
+}
+# Lines (not ids: launch stories are cited by many lines) whose cited items we read by hand: (subject, kind, line prefix).
+SPOT_LINES: set[tuple[str, str, str]] = {
+    ("claude5", "WHAT", "Claude Fable 5 is Anthropic"),   # launch post quoted in 48456104: same underlying model, extra safety measures on Fable 5
+    ("claude5", "WHO", "Anthropic, a US AI lab"),         # 48456104, 48463811 titles, 2026-06-09
+    ("kimik3", "WHAT", "Open-weight frontier LLM"),       # 48935342: 2.8T params, 1M context, native vision; 49065752: text, images, video
+    ("kimik3", "WHO", "Made by Moonshot AI"),             # 48935342 (Jul 16), 49065752 (HF, Jul 27)
+    ("cowork", "WHAT", "Anthropic's general-purpose agent"),  # 46593022 "Claude Code for the rest of your work"; 47218288 VM bundle
+    ("muse", "WHAT", "Meta's proprietary model family"),  # 47692102 Muse Spark, 50429024 Muse Ember, 49615537 Muse agent
+    ("muse", "WHO", "Meta, through Meta Superintelligence Labs"),  # 47692102, 47692043 (2026-04-08)
+    ("gpt6", "WHAT", "OpenAI's frontier large language model"),   # titles 48689028 (5.6 Sol preview), 48849066 (5.6), 49554643 (6 Astra)
+    ("gpt6", "WHO", "Built by OpenAI"),                   # 48849066 (2026-07-09), 49554643 (2026-09-03), 49805509 (Sol and Luna)
+    ("gemini4", "WHAT", "Google's Gemini 4 family"),      # 49913571: "output token limit to an industry-leading 1M tokens"; titles
+    ("rtxspark", "WHAT", "An Nvidia Arm-based"),          # 48352693: 20-core Grace CPU; 128GB unified memory in the launch threads
+    ("rtxspark", "WHO", "Made by Nvidia with Microsoft and MediaTek"),  # 48352693 MediaTek; 48424605 OEM list; 50118565 released 2026-10-16
+    ("chatgptwork", "WHO", "Made by OpenAI"),             # 48849059 openai.com "ChatGPT Work", 2026-07-09
+    ("inkling2", "WHO", "Thinking Machines"),             # 50386338, 50581260 thinkingmachines.ai titles
+}
+
+
+def _jev_row(r: dict) -> tuple[list, list, str | None]:
+    f, ids_, check = list(r["f"]), list(r["ids"]), None
+    joined = " ".join(f)
+    if r["k"] == "WHO":   # our rules: no individual people; and one citation was unrelated (checked by hand)
+        f, ids_, check = ["TypeSafe AI, a startup; Jev launched publicly on Hacker News on 2026-09-15."], [49717558], "corrected"
+    elif r["k"] == "HOW" and "noul" in joined:
+        check = "inference: the cited thread asks what 'noul' means; reading it as Bernoulli is Savant's guess"
+    elif r["k"] == "DOUBT" and "paid promotion" in joined:
+        f, ids_, check = ["A December thread on a marketing agency's case study said Jev's launch was a paid campaign on X; commenters asked whether its HN attention was organic."], [50772169, 50772323, 50772581], "spot-checked"
+    elif any(i in HAND_CHECKED for i in ids_):
+        check = "spot-checked"
+    return f, ids_, check
+
+
 def publish() -> dict:
-    """Write site/data/newtech.json (Savant's lines with their cited ids and dates) — no usernames, no comment text."""
+    """Write site/data/newtech.json: every deep dive (Savant's lines with cited ids and dates, its closed-book answer
+    and our verdict on it), plus the closed-book check of the discovery list. No usernames, no comment text."""
+    from hns.guards import is_political
     from hns.l1_report import _lookup
 
-    obj = json.loads((OUT / "jev.json").read_text())
-    ids = {i for r in obj["rows"] for i in r["ids"]}
+    sids = [sid for sid in SUBJECTS if (OUT / f"{sid}.json").exists()]
+    objs = {sid: json.loads((OUT / f"{sid}.json").read_text()) for sid in sids}
+    ids = {i for o in objs.values() for r in o["rows"] for i in r["ids"]} | {50772169, 50772323, 50772581}
     times, _, _ = _lookup(ids)
-    ym = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d")
-    meta = json.loads((DOSSIER / "jev.json").read_text())
-    weekly = [l.split(" | ") for l in (DOSSIER / "jev.txt").read_text().split("## Threads")[0].splitlines() if re.match(r"^\d{4}-\d{2}-\d{2} \| ", l)]
-    rows = []
-    for r in obj["rows"]:
-        f, ids_, check = list(r["f"]), list(r["ids"]), None
-        joined = " ".join(f)
-        if r["k"] == "WHO":   # our rules: no individual people; and one citation was unrelated (checked by hand)
-            f, ids_, check = ["TypeSafe AI, a startup; Jev launched publicly on Hacker News on 2026-09-15."], [49717558], "corrected"
-        elif r["k"] == "HOW" and "noul" in joined:
-            check = "inference: the cited thread asks what 'noul' means; reading it as Bernoulli is Savant's guess"
-        elif r["k"] == "DOUBT" and "paid promotion" in joined:
-            f, ids_, check = ["A December thread on a marketing agency's case study said Jev's launch was a paid campaign on X; commenters asked whether its HN attention was organic."], [50772169, 50772323, 50772581], "spot-checked"
-        elif any(i in HAND_CHECKED for i in ids_):
-            check = "spot-checked"
-        rows.append({"k": r["k"], "f": f, "check": check, "ev": [[i, ym(times[i])] for i in ids_ if i in times]})
-    extra = {50772323, 50772581} - set(times)
-    if extra:
-        t2, _, _ = _lookup(extra)
-        times |= t2
-        for row in rows:
-            row["ev"] = row["ev"] or []
-        rows = [row | {"ev": [[i, ym(times[i])] for i in [e[0] for e in row["ev"]] + ([50772323, 50772581] if row["check"] == "spot-checked" and row["k"] == "DOUBT" and "marketing agency" in row["f"][0] else []) if i in times]} for row in rows]
-    out = {"subject": "Jev", "launch": "2026-09-15", "dossier": meta, "usage": obj["usage"], "bad_ids": obj["bad_ids"],
-           "weekly": [[w, int(a), int(b)] for w, a, b in weekly], "rows": rows}
-    cb = OUT / "closedbook.json"
-    if cb.exists():   # the control: same model, same question, no HN text (see closedbook())
-        c = json.loads(cb.read_text())
-        jev_q1 = re.split(r"\n\s*2\.", c["jev_answer"] or "")[0].strip()
-        jev_q1 = re.sub(r"^1\.\s*", "", jev_q1)
+    ymd = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d")
+    cbs = json.loads((OUT / "closedbook_subjects.json").read_text()) if (OUT / "closedbook_subjects.json").exists() else {}
+    cb = json.loads((OUT / "closedbook.json").read_text()) if (OUT / "closedbook.json").exists() else None
+    subjects = []
+    for sid in sids:
+        S, o = SUBJECTS[sid], objs[sid]
+        meta = json.loads((DOSSIER / f"{sid}.json").read_text())
+        rows = []
+        for r in o["rows"]:
+            if sid == "jev":
+                f, ids_, check = _jev_row(r)
+            else:
+                f, ids_, check = list(r["f"]), list(r["ids"]), None
+                if is_political(" ".join(f)):     # politics is count-only, enforced here too
+                    continue
+                for (csid, kind, sub), fix in CORRECTIONS.items():
+                    if csid == sid and kind == r["k"] and sub in " ".join(r["f"]):
+                        f, ids_, check = fix["f"], fix["ids"], fix.get("check", "corrected")
+                if check is None and any(c == sid and k == r["k"] and " ".join(r["f"]).startswith(pre) for c, k, pre in SPOT_LINES):
+                    check = "spot-checked"
+            rows.append({"k": r["k"], "f": f, "check": check, "ev": [[i, ymd(times[i])] for i in ids_ if i in times]})
+        text = (DOSSIER / f"{sid}.txt").read_text()
+        weekly = [[w, int(a), int(c)] for w, a, c in (l.split(" | ") for l in text.split("## Threads")[0].splitlines()
+                                                      if re.match(r"^\d{4}-\d{2}-\d{2} \| ", l))]
+        while weekly and weekly[0][1] + weekly[0][2] == 0:
+            weekly.pop(0)
+        if sid == "jev":
+            answer = re.sub(r"^1\.\s*", "", re.split(r"\n\s*2\.", (cb or {}).get("jev_answer") or "")[0].strip()) if cb else None
+        else:
+            answer = cbs.get(sid, {}).get("answer")
+        v = CLOSED_VERDICT.get(sid)
+        subjects.append({"id": sid, "name": S["name"], "family": S["family"], "ask": S["ask"], "dossier": meta,
+                         "usage": o["usage"], "bad_ids": o["bad_ids"],
+                         "cited": o["bad_ids"] + sum(len(r["ids"]) for r in o["rows"]), "weekly": weekly, "rows": rows,
+                         "closed": {"answer": answer, "verdict": v[0] if v else None, "note": v[1] if v else None}})
+    out = {"subjects": subjects}
+    if cb:
         known = [{"name": n, "month": r["month"], "first_hn": r["first_hn"], "month_ok": r["month_ok"]}
-                 for n, r in c["rows"].items() if r["said"] == "KNOWN"]
-        out["closed_book"] = {"jev": jev_q1, "asked": c["asked"], "answered": c["answered"],
-                              "unknown": sum(r["said"] == "UNKNOWN" for r in c["rows"].values()), "known": known,
-                              "cost": round(sum(u.get("list_cost") or 0 for u in c["usage"]), 4)}
+                 for n, r in cb["rows"].items() if r["said"] == "KNOWN"]
+        cost = sum(u.get("list_cost") or 0 for u in cb["usage"]) + sum((c["usage"].get("list_cost") or 0) for c in cbs.values())
+        out["closed_book"] = {"asked": cb["asked"], "answered": cb["answered"],
+                              "unknown": sum(r["said"] == "UNKNOWN" for r in cb["rows"].values()), "known": known,
+                              "cost": round(cost, 4)}
     (ROOT / "site" / "data" / "newtech.json").write_text(json.dumps(out))
     return out
 
@@ -297,3 +420,82 @@ async def closedbook(http) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     _write_atomic(OUT / "closedbook.json", obj)
     return obj
+
+
+CLOSED_SUBJECT = """From your own knowledge only (no documents are provided): what is {ask}? If you do not know, write UNKNOWN rather than guessing. At most 80 words."""
+
+
+async def closedbook_subjects(http) -> dict:
+    """The control for each deep dive: the same subject, asked with no HN text."""
+    import asyncio
+
+    from hns.client import chat
+    from hns.passes.p1_discover import _usage, _write_atomic
+
+    async def one(sid):
+        r = await chat(http, [{"role": "system", "content": CLOSED_SYSTEM},
+                              {"role": "user", "content": CLOSED_SUBJECT.format(ask=SUBJECTS[sid]["ask"])}],
+                       max_tokens=20_000, reasoning_effort="high", meta={"pass": "newtech", "window": f"closedbook-{sid}", "label": None})
+        return sid, {"answer": (r.content or "").strip(), "usage": _usage(r)}
+
+    res = dict(await asyncio.gather(*(one(sid) for sid in SUBJECTS if sid != "jev")))
+    OUT.mkdir(parents=True, exist_ok=True)
+    _write_atomic(OUT / "closedbook_subjects.json", res)
+    return res
+
+
+async def run_subjects(http, sids: list[str]) -> list[dict]:
+    """All deep dives at once (their dossiers total < 5M est tokens, the in-flight limit)."""
+    import asyncio
+
+    total = sum(json.loads((DOSSIER / f"{s}.json").read_text())["est_tokens"] for s in sids)
+    if total > 4_500_000:
+        raise ValueError(f"{total} est tokens in flight; run fewer subjects at once")
+    return await asyncio.gather(*(run(http, "high", s) for s in sids))
+
+
+def write_report() -> str:
+    """reports/new_to_the_model.md from site/data/newtech.json (run publish() first)."""
+    nt = json.loads((ROOT / "site" / "data" / "newtech.json").read_text())
+    subs = sorted(nt["subjects"], key=lambda s: -s["dossier"]["hit_items"])
+    V = {"unknown": "said UNKNOWN", "wrong": "made up an answer", "vague": "vague guess", "knew": "knew it"}
+    L = ["# New to the model: ten AI launches, worked out from Hacker News alone", "",
+         "Generated by `hns.newtech.write_report()` from `site/data/newtech.json`.", "",
+         "**Selection.** Jev first (Gio's pick). The other nine: from the discovery list (200 new AI things in 21 families, "
+         "found from Jun–Dec 2026 headlines with no name list), the most-discussed item in each of the ten families whose top "
+         "item is most discussed (HN items naming it since 2026-06, case-sensitive), skipping generic words. Where the item is "
+         "one release of a line, the subject is the line.", "",
+         "**Method.** For each: every HN thread in 2026 whose story mentions it (20+ points, full thread) and every other comment "
+         "naming it, raw, in time order, capped at ~800K tokens (Jev: all 421K). One Savant call per subject; every line must cite ids. "
+         "**Control:** the same model, asked about each with no documents and told to answer UNKNOWN unless it had specific knowledge.", "",
+         "| Subject | Family | HN items read | Tokens in | Lines | Bad ids / cited | Spot-checked | Corrected | Closed book |",
+         "|---|---|---:|---:|---:|---:|---:|---:|---|"]
+    for s in subs:
+        n = lambda c: sum(r["check"] == c for r in s["rows"])
+        L.append(f"| {s['name']} | {s['family']} | {s['dossier']['items']:,} | {round(s['usage']['prompt_tokens'] / 1000)}K | {len(s['rows'])} | "
+                 f"{s['bad_ids']} / {s['cited']} | {n('spot-checked')} | {n('corrected')} | {V.get(s['closed']['verdict'], '–')} |")
+    cost = sum(s["usage"].get("list_cost") or 0 for s in subs)
+    L += ["", f"Ten calls, {sum(s['usage']['prompt_tokens'] for s in subs) / 1e6:.1f}M tokens in, ${cost:.2f} at list price. "
+          f"Closed-book questions: ${nt.get('closed_book', {}).get('cost', 0):.3f}.", "",
+          "## What it worked out, and what it said with no documents", ""]
+    for s in subs:
+        what = next((r for r in s["rows"] if r["k"] == "WHAT"), None)
+        who = next((r for r in s["rows"] if r["k"] == "WHO"), None)
+        L += [f"### {s['name']}", "",
+              f"- **From HN:** {what['f'][0] if what else '–'}" + (f" *({what['check']})*" if what and what["check"] else ""),
+              f"- **Who:** {who['f'][0] if who else '–'}" + (f" *({who['check']})*" if who and who["check"] else ""),
+              f"- **Family:** " + "; ".join(f"{r['f'][0]} ({r['f'][1] if len(r['f']) > 1 else ''})" for r in s["rows"] if r["k"] == "FAMILY"),
+              f"- **No documents:** \"{(s['closed']['answer'] or '').strip()}\" → {V.get(s['closed']['verdict'], '–')}", ""]
+    cb = nt.get("closed_book")
+    if cb:
+        L += ["## The discovery list, closed book", "",
+              f"Asked about all {cb['asked']} discovered names with no documents, it answered UNKNOWN to {cb['unknown']}. "
+              + "".join(f"It claimed {k['name']}, dating it {k['month']} (first big HN story in our window {k['first_hn'][:7]}), so that entry is probably not new. " for k in cb["known"]), ""]
+    L += ["## Checks", "",
+          "- Spot-checked lines: we read the cited stories and comments and they support the line. Line-level, not id-level: launch stories are cited by many lines.",
+          "- Corrected: Jev's WHO (a person's name; an unrelated citation), Claude Cowork's WHO (an unrelated citation; an unsupported Windows claim), Gemini 4's WHO (Carbon's launch is 2026-10-28, not November).",
+          "- Two Claude Fable 5 lines about export controls were dropped by the politics guard (count-only rule).",
+          "- Unmarked lines haven't been checked by hand.", ""]
+    text = "\n".join(L)
+    (ROOT / "reports" / "new_to_the_model.md").write_text(text)
+    return text

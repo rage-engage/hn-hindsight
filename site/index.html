@@ -194,6 +194,14 @@ ul.list.single li { grid-template-columns: minmax(0, 1fr); }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; }
 footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--muted); font-size: 13px; display: grid; gap: 6px; }
 @media (prefers-reduced-motion: no-preference) { .rail button, .chip, .btn { transition: background-color .12s, border-color .12s; } }
+@media (max-width: 640px) {
+  #nt-overview thead { display: none }
+  #nt-overview tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule) }
+  #nt-overview td { display: block; border: 0; padding: 0 }
+  #nt-overview td:nth-child(2) { grid-column: 1 / -1; grid-row: 2 }
+  #nt-overview td:nth-child(3) { grid-column: 2; grid-row: 1; align-self: start }
+  #nt-overview td:nth-child(4) { display: none }
+}
 </style>
 
 <div class="wrap">
@@ -316,18 +324,21 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
 
     <div id="v-new-to-the-model" hidden>
       <section>
-        <div class="section-head"><h2>Jev: what Savant worked out from Hacker News alone</h2><span class="note" id="nt-count"></span></div>
+        <div class="section-head"><h2>New AI things Savant worked out from Hacker News alone</h2><span class="note" id="nt-count"></span></div>
         <p class="note" id="nt-intro"></p>
-        <div class="card" style="display:grid;gap:8px"><h3>Weekly mentions on HN</h3><div id="nt-weekly"></div></div>
-      </section>
-      <section id="nt-closed-wrap" hidden>
-        <div class="section-head"><h2>The control: same model, same question, no Hacker News text</h2><span class="note" id="nt-closed-count"></span></div>
-        <div class="two" id="nt-closed"></div>
+        <div class="card table-wrap" id="nt-overview"></div>
         <p class="note" id="nt-closed-note"></p>
       </section>
-      <section><div class="two" id="nt-what"></div></section>
       <section>
-        <div class="section-head"><h2>The family it grouped</h2><span class="note">projects and models HN tied to Jev, by relation</span></div>
+        <div class="section-head"><h2>One at a time</h2><span class="note">pick one; every line links to the comments behind it</span></div>
+        <div class="controls" id="nt-subjects"></div>
+        <div class="section-head"><h3 id="nt-title"></h3><span class="note" id="nt-sub-count"></span></div>
+        <div class="card" style="display:grid;gap:8px"><h3>Weekly mentions on HN</h3><div id="nt-weekly"></div></div>
+      </section>
+      <section><div class="two" id="nt-closed"></div></section>
+      <section id="nt-what"></section>
+      <section>
+        <div class="section-head"><h2>The family it grouped</h2><span class="note">related projects and models HN tied to it, by relation</span></div>
         <div class="card table-wrap" id="nt-family"></div>
       </section>
       <section><div class="two" id="nt-lists"></div></section>
@@ -729,50 +740,64 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
       AP.lock.sort((a, b) => b.authors - a.authors).map(r => `<tr><td class="mono">${r.t}</td><td>${esc(PNAME(r.p))}</td><td>${esc(r.lock.replace(/_/g, " "))}</td><td class="n">${r.authors}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">No cell reached 20 people.</p>`;
   }
 
-  // ---------------------------------------------------------------- New to the model (Jev)
-  let NT = null;
+  // ---------------------------------------------------------------- New to the model (deep dives on new things)
+  let NT = null; const ntSt = { s: null };
+  const VERDICT = { unknown: ["said UNKNOWN", "var(--st-fixed)"], wrong: ["made it up", "var(--v-false)"],
+    vague: ["vague guess from the name", "var(--st-faded)"], knew: ["knew it", "var(--accent)"] };
   function newTech() {
-    if (!NT) { $("v-new-to-the-model").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns newtech run</span>.</p>`; return; }
-    const by = k => NT.rows.filter(r => r.k === k);
+    if (!NT || !NT.subjects) { $("v-new-to-the-model").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns newtech subjects</span>.</p>`; return; }
+    const SUBS = [...NT.subjects].sort((a, b) => b.dossier.hit_items - a.dossier.hit_items);
+    if (!ntSt.s) ntSt.s = SUBS[0].id;
     const ev = r => r.ev.length ? `<span>${r.ev.slice(0, 6).map(e => `<a href="${item(e[0])}" target="_blank" rel="noopener">${ym(e[1].slice(0, 7))}</a>`).join(" ")}</span>` : "";
     const badge = r => !r.check ? "" : r.check === "spot-checked" ? `<span class="pill" title="We opened the cited story or comment and it is about this point."><i style="background:var(--st-fixed)"></i>spot-checked</span>`
-      : r.check === "corrected" ? `<span class="pill" title="Corrected by us: a person's name removed (our rules) and an unrelated citation dropped."><i style="background:var(--st-recur)"></i>corrected</span>`
+      : r.check === "corrected" ? `<span class="pill" title="Corrected by us after reading the cited items."><i style="background:var(--st-recur)"></i>corrected</span>`
       : `<span class="pill" title="${esc(r.check)}"><i style="background:var(--st-recur)"></i>inference</span>`;
+    const vpill = c => { const v = VERDICT[c.verdict]; return v ? `<span class="pill" title="${esc(c.note || "")}"><i style="background:${v[1]}"></i>${v[0]}</span>` : `<span class="pill">not judged yet</span>`; };
+    const calls = SUBS.length, cost = SUBS.reduce((a, s) => a + (s.usage.list_cost || 0), 0);
+    const tok = SUBS.reduce((a, s) => a + s.usage.prompt_tokens, 0);
+    $("nt-count").textContent = `${calls} subjects · one call each · ${(tok / 1e6).toFixed(1)}M tokens in · $${cost.toFixed(2)}`;
+    $("nt-intro").innerHTML = `These are new to Savant: asked about them with no documents, it didn't know any of them (the control is under the table). For each one we gave it everything Hacker News said about it in 2026, in one context, and asked what it is, how it works, what it's related to and what HN made of it, with every line citing the comments behind it. There was no web search and no list of names. The subjects are the most-discussed item in each of the ten biggest families from the discovery list further down. Separately, we asked the same model about each one with no documents at all.`;
+    const whatOf = s => (s.rows.find(r => r.k === "WHAT") || { f: [""] }).f[0];
+    $("nt-overview").innerHTML = `<table><thead><tr><th>New thing</th><th>What Savant worked out from HN</th><th>Asked with no documents</th><th class="n">HN items read</th></tr></thead><tbody>${
+      SUBS.map(s => `<tr data-s="${s.id}" style="cursor:pointer"><td><b>${esc(s.name)}</b><div class="meta">${esc(s.family)}</div></td><td>${esc(whatOf(s))}</td><td>${vpill(s.closed)}</td><td class="n">${s.dossier.items.toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
+    $("nt-overview").querySelectorAll("tr[data-s]").forEach(tr => tr.onclick = () => { ntSt.s = tr.dataset.s; newTech(); $("nt-subjects").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    const vc = k => SUBS.filter(s => s.closed.verdict === k).length;
+    const CB = NT.closed_book;
+    $("nt-closed-note").innerHTML = `<b>The control.</b> Asked with no documents and told to answer UNKNOWN unless it had specific knowledge, Savant ${[[vc("unknown"), "said UNKNOWN for"], [vc("wrong"), "made up an answer for"], [vc("vague"), "gave a vague guess from the name for"], [vc("knew"), "knew"]].filter(x => x[0]).map((x, i) => `${x[1]} ${x[0]}${i ? "" : ` of these ${calls}`}`).join(" and ")}. Hover a verdict for our note.${CB ? ` Across all ${CB.asked} names in the discovery list, it answered UNKNOWN to <b>${CB.unknown}</b>.${CB.known.length ? ` The one it claimed, ${CB.known.map(x => esc(x.name)).join(", ")}, it dated before June 2026, so that entry is probably not new.` : ""}` : ""} So what's in the middle column came from the context, not from memory.`;
+    $("nt-subjects").innerHTML = SUBS.map(s => `<button type="button" class="chip" data-s="${s.id}" aria-pressed="${s.id === ntSt.s}">${esc(s.name)}</button>`).join("");
+    $("nt-subjects").querySelectorAll(".chip").forEach(b => b.onclick = () => { ntSt.s = b.dataset.s; newTech(); });
+
+    const S = SUBS.find(s => s.id === ntSt.s), d = S.dossier, u = S.usage;
+    const by = k => S.rows.filter(r => r.k === k);
     const li = (r, text) => `<li><div><p class="claim">${esc(text)}</p><div class="meta">${badge(r)}${ev(r)}</div></div></li>`;
-    const d = NT.dossier, u = NT.usage;
-    $("nt-count").textContent = `one call · ${Math.round(u.prompt_tokens / 1000)}K tokens in · ${Math.round(u.latency_s)} s`;
-    $("nt-intro").innerHTML = `Jev launched on Hacker News on 15 Sep 2026, after the training data of both SubQ Savant and the model that built this harness ends. Asked with no documents, Savant got it wrong (the control is below). We gave Savant everything HN said about it, in one context: ${d.threads} threads and ${d.items.toLocaleString()} stories and comments, about ${Math.round(d.est_tokens / 1000)}K tokens. We asked what Jev is, how it works, what grew around it and what HN made of it, with every line citing the comments behind it. There was no web search, and no list of names to look for.`;
-    const wk = NT.weekly.filter(w => w[0] >= "2026-09-01");
-    const W = 1000, H = 200, l = 46, r = 12, t = 10, b = 28, n = wk.length, mx = Math.max(...wk.map(w => w[1] + w[2]));
-    const bw = (W - l - r) / n;
+    $("nt-title").textContent = S.name;
+    $("nt-sub-count").textContent = `${d.threads} threads · ${d.items.toLocaleString()} stories and comments · ${Math.round(u.prompt_tokens / 1000)}K tokens · ${Math.round(u.latency_s)} s`;
+    const wk = S.weekly, W = 1000, H = 200, l = 46, r = 12, t = 10, b = 28, n = wk.length, mx = Math.max(1, ...wk.map(w => w[1] + w[2]));
+    const bw = (W - l - r) / Math.max(1, n);
     let g = "";
     for (const v of [0, 0.5, 1]) { const y = t + (1 - v) * (H - t - b); g += `<line class="gl" x1="${l}" x2="${W - r}" y1="${y}" y2="${y}"/><text x="${l - 8}" y="${y + 4}" text-anchor="end">${Math.round(v * mx)}</text>`; }
-    wk.forEach((w, i) => { const v = w[1] + w[2], hgt = v / mx * (H - t - b), x = l + i * bw + 2;
-      g += `<rect x="${x.toFixed(1)}" y="${(H - b - hgt).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${hgt.toFixed(1)}" rx="3" style="fill:var(--accent)" data-tip="Week of ${w[0]}: ${w[1]} stories, ${w[2]} comments"/>`;
-      if (i % 2 === 0) g += `<text x="${(x + bw / 2 - 2).toFixed(1)}" y="${H - 8}" text-anchor="middle">${w[0].slice(5)}</text>`; });
-    $("nt-weekly").innerHTML = `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly Hacker News items mentioning Jev">${g}</svg>`;
-    const CB = NT.closed_book;
-    if (CB) {
-      $("nt-closed-wrap").hidden = false;
-      const what = by("WHAT")[0];
-      $("nt-closed-count").textContent = `${CB.asked + 1} closed-book questions · $${CB.cost.toFixed(3)}`;
-      $("nt-closed").innerHTML = `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>Asked with no documents</h3><p class="claim">“${esc(CB.jev)}”</p><div class="meta"><span class="pill"><i style="background:var(--st-recur)"></i>wrong, though it was told to say UNKNOWN if unsure</span></div></div>`
-        + `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>Asked with everything HN said</h3><p class="claim">${esc(what ? what.f[0] : "")}</p><div class="meta">${what ? badge(what) + ev(what) : ""}</div></div>`;
-      const k = CB.known.map(x => `${esc(x.name)} (it said ${esc(x.month || "?")}; first big HN story in our window ${esc((x.first_hn || "").slice(0, 7))})`).join(", ");
-      $("nt-closed-note").innerHTML = `We asked the same model, with no Hacker News text, about Jev and about all ${CB.asked} names in the list further down this page, and told it to answer UNKNOWN unless it had specific knowledge. It answered UNKNOWN to <b>${CB.unknown} of ${CB.asked}</b>.${CB.known.length ? ` The only one it claimed to know was ${k}. It dates that one before June 2026, so that entry is probably not new.` : ""} On Jev it didn't say UNKNOWN: it made up a plausible, wrong answer. So the description on the right came from the context, not from memory.`;
-    }
+    wk.forEach((w, i) => { const v = w[1] + w[2], hgt = v / mx * (H - t - b), x = l + i * bw + 1;
+      g += `<rect x="${x.toFixed(1)}" y="${(H - b - hgt).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${hgt.toFixed(1)}" rx="${bw > 8 ? 3 : 1}" style="fill:var(--accent)" data-tip="Week of ${w[0]}: ${w[1]} stories, ${w[2]} comments"/>`;
+      if (i === 0 || wk[i - 1][0].slice(5, 7) !== w[0].slice(5, 7)) g += `<text x="${(x + bw / 2 - 1).toFixed(1)}" y="${H - 8}" text-anchor="middle">${ym(w[0].slice(0, 7)).split(" ")[0]}</text>`; });
+    $("nt-weekly").innerHTML = `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly Hacker News items mentioning ${esc(S.name)}">${g}</svg>`;
+    const what = by("WHAT")[0];
+    $("nt-closed").innerHTML = `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>Asked with no documents</h3><p class="claim">${S.closed.answer ? "“" + esc(S.closed.answer) + "”" : "–"}</p><div class="meta">${vpill(S.closed)}${S.closed.note ? `<span>${esc(S.closed.note)}</span>` : ""}</div></div>`
+      + `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>Asked with everything HN said</h3><p class="claim">${esc(what ? what.f[0] : "")}</p><div class="meta">${what ? badge(what) + ev(what) : ""}</div>${
+        by("WHO").map(r => `<p class="claim" style="margin-top:6px">${esc(r.f[0])}</p><div class="meta">${badge(r)}${ev(r)}</div>`).join("")}</div>`;
     const card = (title, rows, fmt) => `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>${title}</h3><ul class="list single">${rows.map(r => li(r, fmt(r))).join("") || `<li class="empty" style="display:block">–</li>`}</ul></div>`;
-    $("nt-what").innerHTML = card("What it is", [...by("WHAT"), ...by("WHO")], r => r.f[0]) + card("How it works", by("HOW"), r => r.f[0]);
+    $("nt-what").innerHTML = card("How it works", by("HOW"), r => r.f[0]);
     const REL = ["clone", "derivative", "compatible", "tool", "competitor"];
     const fam = by("FAMILY").sort((a, b2) => REL.indexOf(a.f[1]) - REL.indexOf(b2.f[1]));
-    $("nt-family").innerHTML = `<table><thead><tr><th>Project</th><th>Relation</th><th>How it relates</th><th>Evidence</th></tr></thead><tbody>${
-      fam.map(r => `<tr><td><b>${esc(r.f[0])}</b></td><td><span class="pill">${esc(r.f[1])}</span></td><td>${esc(r.f[2] || "")} ${badge(r)}</td><td class="meta">${ev(r)}</td></tr>`).join("")}</tbody></table>`;
+    $("nt-family").innerHTML = fam.length ? `<table><thead><tr><th>Project</th><th>Relation</th><th>How it relates</th><th>Evidence</th></tr></thead><tbody>${
+      fam.map(r => `<tr><td><b>${esc(r.f[0])}</b></td><td><span class="pill">${esc(r.f[1] || "")}</span></td><td>${esc(r.f[2] || "")} ${badge(r)}</td><td class="meta">${ev(r)}</td></tr>`).join("")}</tbody></table>` : `<p class="empty">None listed.</p>`;
     $("nt-lists").innerHTML = card("What HN compared it to", by("COMPARE"), r => r.f[0] + (r.f[1] ? ": " + r.f[1] : ""))
       + card("What people used it for", by("USE"), r => r.f[0])
       + card("Doubts", by("DOUBT"), r => r.f[0])
       + card("What the context doesn't settle", [...by("PHASE").map(r => ({ ...r, f: [`Reception ${r.f[0]} to ${r.f[1]}: ${r.f[2]}. ${r.f[3] || ""}`] })), ...by("UNSURE")], r => r.f[0]);
-    const sc = NT.rows.filter(r => r.check === "spot-checked").length;
-    $("nt-check").innerHTML = `<b>How we checked it.</b> ${NT.bad_ids} of the ids Savant cited weren't in the context. We opened the cited items for ${sc} lines; each was on the point it supports (marked spot-checked). We corrected one line: it named a person, which our rules leave out, and cited an unrelated comment. One line is Savant's guess and is marked as an inference. <b>Our own miss:</b> the AI Pulse tab never saw Jev, because its comment selection used a fixed list of known AI names, and "System One models" matched none of them. The Judge, reading every 200+ point story in one context, did catalogue Jev, as "the small decision-model family".`;
+    const bad = SUBS.reduce((a, s) => a + s.bad_ids, 0), cited = SUBS.reduce((a, s) => a + s.cited, 0);
+    const sc = SUBS.reduce((a, s) => a + s.rows.filter(r => r.check === "spot-checked").length, 0);
+    const cor = SUBS.reduce((a, s) => a + s.rows.filter(r => r.check === "corrected").length, 0);
+    $("nt-check").innerHTML = `<b>How we checked it.</b> ${bad} of the ${cited.toLocaleString()} ids Savant cited across the ${calls} subjects weren't in the context, and are dropped. We opened the cited items for ${sc} lines; each was on the point it supports (marked spot-checked). We corrected ${cor} line${cor === 1 ? "" : "s"} (marked corrected), and lines that are Savant's guess are marked as inferences. Unmarked lines haven't been checked by hand. People's names are left out by our rules, and politics is filtered in code. <b>Our own miss:</b> the AI Pulse tab never saw Jev, because its comment selection used a fixed list of known AI names. Reading whole histories instead of searching for names you already know is the point of this tab.`;
   }
 
   let ND = null; const ndSt = { g: null };

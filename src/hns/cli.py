@@ -794,6 +794,28 @@ def newtech_run(effort: str = typer.Option("high")) -> None:
     print(o["raw"])
 
 
+@nt_app.command("subjects")
+def newtech_subjects(only: str = typer.Option("", help="comma-separated subject ids; default all but jev")) -> None:
+    """Deep dives on the other new things (one Savant call each, run together) plus a closed-book question per subject."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.newtech import SUBJECTS, closedbook_subjects, run_subjects
+
+    sids = [s for s in (only.split(",") if only else SUBJECTS) if s != "jev"]
+
+    async def main():
+        async with new_http(timeout_s=3600) as http:
+            return await asyncio.gather(run_subjects(http, sids), closedbook_subjects(http))
+
+    outs, cb = asyncio.run(main())
+    for sid, o in zip(sids, outs):
+        print(sid, json.dumps({"usage": o["usage"], "bad_ids": o["bad_ids"], "lines": len(o["rows"])}))
+    for sid, c in cb.items():
+        print("CLOSED", sid, "|", c["answer"].replace("\n", " ")[:300])
+
+
 @nt_app.command("closedbook")
 def newtech_closedbook() -> None:
     """Control: ask Savant about Jev and the 200 discovered names with no HN text (a few cents)."""

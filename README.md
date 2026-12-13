@@ -14,7 +14,7 @@ It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/c
 > - **180** opinion flips across 39 subjects;
 > - **AI Pulse:** 611K AI comments by ~80K people, Nov 2022 → Dec 2026 ([report](reports/ai_pulse.md), [hand check](reports/ai_pulse_audit.md)). Per-person journeys for 2,073 people ([L4](reports/l4_journeys.md)): only 16% of people who said they were considering leaving a provider later said they left.
 >
-> - **New to the model:** from ~421K tokens of HN alone, Savant worked out what **Jev**, a model family launched after its training data ends, is, how it works, and the clones and competitors that grew around it ([report](reports/jev.md)). Asked with no documents, it got Jev wrong and answered UNKNOWN to 199 of the 200 new names below, so this came from the context. From Jun–Dec 2026 headlines alone, with no name list, it found 200 new AI things in 21 families. 130 of them our own keyword list would have missed.
+> - **New to the model:** ten 2026 AI launches Savant didn't know: GPT-6, Gemini 4, Claude Fable 5, Kimi K3, Meta Muse, Jev and more. Asked with no documents, it said UNKNOWN to 9 and made up an answer for the tenth. Given everything HN said about each, one call apiece, it worked out what each is, how it works and what it competes with, citing the comments ([report](reports/new_to_the_model.md)). From Jun–Dec 2026 headlines alone, with no name list, it found 200 new AI things in 21 families. 130 of them our own keyword list would have missed.
 >
 > To browse it all, build `site/` with `uv run hns site` and serve the folder. Once the repo is public, GitHub Pages serves it at https://rage-engage.github.io/hn-hindsight/.
 >
@@ -37,7 +37,7 @@ Browse everything in `site/` (`uv run hns site`, then serve the folder). Every c
 | **What never got fixed?** (L2) | It reads every complaint and feature request about a subject across all years, merges them into canonical issues and dates each one. | 1,147 issues: still open, recurring, faded, or fixed (with the comment that says so) |
 | **When did HN change its mind?** (L3) | It reads a subject's top threads from every quarter of its history in one context. | 180 flips across 39 subjects: consensus phases, the flips between them, and the thread that triggered each flip |
 | **AI Pulse** | Per comment: which AI provider the writer uses, how they feel, and any switch. Then per person (L4): their whole 2022–2026 AI history, under a pseudonym. | Who HN commenters say they use, month by month; who left whom; and talk vs. walk: only 16% of "thinking of leaving" turned into "left" ([report](reports/ai_pulse.md), [L4](reports/l4_journeys.md), [hand check](reports/ai_pulse_audit.md)) |
-| **New to the model** | Everything HN said about **Jev**, a model family launched after Savant's training data ends, in one call. Then every Jun–Dec 2026 headline, with no list of names. | What Jev is, how it works, and its clones and competitors, all cited. Plus 200 new AI things in 21 families, 130 of which our own keyword list would have missed ([report](reports/jev.md)) |
+| **New to the model** | Every Jun–Dec 2026 headline with no list of names, to find what's new. Then, for ten of those launches, everything HN said about each, one call apiece. Plus the same questions with no documents, as a control. | 200 new AI things in 21 families (130 our own keyword list would have missed). For ten of them (GPT-6, Gemini 4, Claude Fable 5, Kimi K3, Jev…): what it is, how it works, its family, all cited. Closed book it said UNKNOWN to 9 of 10 ([report](reports/new_to_the_model.md)) |
 | **What is HN about?** | It labels 534K stories into 25 topic buckets. | The hacking / curiosity / off-topic mix, year by year ([report](reports/topic_mix.md)) |
 | **The Judge** | It reads **every story with ≥200 points from 2006 to today** in one context (78K stories, 2.65M tokens), with deterministic mention counts. | A canonical entity catalog with aliases, races and the subjects for L1–L3. Its eras came out as calendar blocks, a weak spot. |
 
@@ -51,7 +51,7 @@ Savant does all the reading and reasoning. Claude Code (Opus 5.5) wrote and ran 
 |---|---|---|
 | **Judge** | 2.65M tokens: every 200+ point story, 2006 → 2026, raw, plus a deterministic count table | The whole history of HN in one context. It catalogued new things such as Jev from titles alone. |
 | **L1 / L2 / L3** | 0.5–3.3M tokens per subject: all of its candidate comments from all years, raw, time-ordered, each with its thread title and parent | One read of a subject's whole history. The ablations below show where that matters. |
-| **New to the model** | ~421K tokens on Jev; ~152K tokens of headlines | Understanding something it was never trained on, from context alone |
+| **New to the model** | 35K–826K tokens per launch (ten launches, 3.2M in all); ~152K tokens of headlines | Understanding things it was never trained on, from context alone (checked by asking it closed book) |
 | **L4 (AI journeys)** | ~300K tokens: the full 2022 → 2026 AI history of up to 40 pseudonymous people | Per-person tracking, including implied references. A pipeline could do it one person at a time, so we don't count it as long-context evidence. |
 | **AI Ledger** | ~150K tokens of AI-related threads | Local tagging. Threads are kept whole so that sarcasm and "it" resolve. |
 | **Story labels** | 2,000 title lines per call | Local tagging, for the topic mix |
@@ -87,7 +87,8 @@ HF dataset (2006 → 2026-08-21) + official HN API backfill (→ 2026-12-10)
         ├─ hns l4 build / run / report      per-person AI journeys (pseudonyms, batches of ≤40) → talk vs. walk, k ≥ 20
         ├─ hns aipulse / aipulse-launches   AI Pulse aggregates (hashed authors, k ≥ 20) and launch markers
         ├─ hns newtech build / run / discover   Jev from HN alone; new AI things from headlines, no name list
-        ├─ hns newtech closedbook           control: the same questions with no HN text (did it already know?)
+        ├─ hns newtech subjects             nine more deep dives (GPT-6, Gemini 4, …) + a closed-book question each
+        ├─ hns newtech closedbook           control: Jev and all 200 discovered names with no HN text
         ├─ hns site                         site/: browsable results (data JSON + page), also served as the demo
         └─ hns status / hns cost            progress, throughput, list price and Opus-equivalent from runs/ledger.jsonl
 ```
@@ -134,9 +135,9 @@ uv run pytest
 | `src/hns/guards.py` | Politics and username rules |
 | `src/hns/aipulse.py`, `topicmix.py` | AI Pulse and topic-mix aggregates, launch markers |
 | `src/hns/ablation.py`, `ablation_l2.py`, `ablation_l3.py` | The chunked and RAG comparison arms, and their scoring |
-| `src/hns/l4.py`, `newtech.py` | Per-person AI journeys; Jev and new-thing discovery |
+| `src/hns/l4.py`, `newtech.py` | Per-person AI journeys; new-thing discovery, ten deep dives and the closed-book control |
 | `site/` | The results page (`page.html` + `data/*.json`) and its link-preview image `og.png` |
-| `scripts/race_ai.py`, `scripts/cards.py` | The AI race video and the share images (numbers read from `site/data`) |
+| `scripts/race_ai.py`, `scripts/cards.py`, `scripts/walkthrough.py` | The AI race video, the share images and a scrolling walkthrough of the site (numbers read from `site/data`) |
 | `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages; skipped while the repo is private |
 | `docs/` | SPEC, PLAN (with the engineering log), LONG_CONTEXT, AI_PULSE |
 | `reports/` | Measured findings: API probe, pilots, estimates, topic mix |
