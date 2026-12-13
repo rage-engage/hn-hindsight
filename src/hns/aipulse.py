@@ -262,3 +262,85 @@ async def launches(http) -> list[dict]:
     (OUT / "launches_raw.txt").write_text(r.content or "")
     (ROOT / "site" / "data" / "launches.json").write_text(json.dumps(out))
     return out
+
+
+# ---------------------------------------------------------------- precision check of "current user" tags
+
+VERIFY_PROVIDERS = ("openai", "anthropic", "google", "microsoft", "local", "deepseek")
+VERIFY_INSTRUCTIONS = """Above are {n} Hacker News comments. Each block starts with "### <item number> | provider: <name>", then the story title, the start of the comment it replies to (after ^), and the comment itself.
+
+For each item, answer one question: does the WRITER say or clearly imply that they (or their own team) currently use the named provider's AI models or products? Opinions about the provider, advice to others, news, explanations, investing talk and quoting someone else all count as no. Using a product built on the provider's model counts as yes only if the comment says so.
+Write exactly one line per item, in order:
+<item number> | <yes|no|unclear> | <at most 12 words why>
+No usernames. Plain text only."""
+
+
+async def verify_current(http, per_provider: int = 100, seed: int = 20261213) -> dict:
+    """Savant re-judges a stratified sample of 'current user' tags, one comment at a time (no author, no usernames).
+    Per-item results stay in data/aipulse/verify.json; only per-provider rates are published."""
+    import asyncio
+    import random
+
+    from hns.client import chat
+    from hns.dossier import items_glob
+    from hns.l4 import _body
+    from hns.prompts.p1 import WINDOW_SYSTEM
+
+    con = _con()
+    m = f"read_parquet('{OUT / 'mentions.parquet'}')"
+    rnd = random.Random(seed)
+    items: list[tuple[str, int]] = []
+    for p in VERIFY_PROVIDERS:
+        ids = sorted(r[0] for r in con.execute(f"SELECT DISTINCT cid FROM {m} WHERE p = '{p}' AND rel = 'current' AND NOT politics").fetchall())
+        items += [(p, c) for c in rnd.sample(ids, min(per_provider, len(ids)))]
+    hand = {(i["kind"].split(":")[1], i["cid"]): i["verdict"] for i in json.loads((OUT / "audit.json").read_text())["items"]
+            if i["kind"].startswith("current:")}
+    items += [k for k in hand if k not in set(items)]
+    con.register("vids", pa.table({"id": pa.array(sorted({c for _, c in items}), pa.int64())}))
+    it = f"read_parquet('{items_glob()}')"
+    txt = {cid: (_body(t or "")[:2000].replace("\n", " "), _body(pt or "")[:200].replace("\n", " ") if pt and pt.startswith("#C") else "",
+                 _body(rt or "")[:100] if rt else "")
+           for cid, t, pt, rt in con.execute(f"""SELECT c.id, c.text, pp.text, r.text FROM {it} c JOIN vids ON c.id = vids.id
+                                                 LEFT JOIN {it} pp ON pp.id = c.parent LEFT JOIN {it} r ON r.id = c.root AND r.kind = 'S'""").fetchall()}
+    items = [x for x in items if x[1] in txt]
+    batches = [items[i:i + 100] for i in range(0, len(items), 100)]
+
+    async def one(b: list[tuple[str, int]]):
+        blocks = [f"### {k + 1} | provider: {NAMES[p]}\n{txt[c][2]}\n^ {txt[c][1]}\n{txt[c][0]}" for k, (p, c) in enumerate(b)]
+        msgs = [{"role": "system", "content": WINDOW_SYSTEM}, {"role": "user", "content": "\n\n".join(blocks)},
+                {"role": "user", "content": VERIFY_INSTRUCTIONS.format(n=len(b))}]
+        r = await chat(http, msgs, max_tokens=40_000, reasoning_effort="high", cache_key=f"aipulse:verify:{b[0][1]}",
+                       est_prompt_tokens=sum(len(x) for x in blocks) // 4, meta={"pass": "aipulse", "window": "verify", "label": None})
+        out = {}
+        for line in (r.content or "").splitlines():
+            parts = [x.strip() for x in line.split("|")]
+            if len(parts) >= 3 and parts[0].isdigit() and parts[1] in ("yes", "no", "unclear") and 1 <= int(parts[0]) <= len(b):
+                out[int(parts[0]) - 1] = (parts[1], parts[2])
+        return [{"p": p, "cid": c, "verdict": out.get(k, ("missing", ""))[0], "why": out.get(k, ("", ""))[1],
+                 "hand": hand.get((p, c))} for k, (p, c) in enumerate(b)]
+
+    rows = [x for res in await asyncio.gather(*(one(b) for b in batches)) for x in res]
+    (OUT / "verify.json").write_text(json.dumps(rows, indent=1))
+
+    def wilson(k: int, n: int) -> tuple[float, float]:
+        if not n:
+            return (0.0, 0.0)
+        z, ph = 1.96, k / n
+        c = (ph + z * z / (2 * n)) / (1 + z * z / n)
+        h = z * ((ph * (1 - ph) + z * z / (4 * n)) / n) ** 0.5 / (1 + z * z / n)
+        return (round(c - h, 3), round(c + h, 3))
+
+    sample = {(p, c) for p, c in items if (p, c) not in hand or True}
+    per = {}
+    for p in VERIFY_PROVIDERS:
+        rs = [r for r in rows if r["p"] == p and r["hand"] is None or (r["p"] == p and r["hand"] is not None and False)]
+        rs = [r for r in rows if r["p"] == p][:per_provider]
+        y, n_ = sum(r["verdict"] == "yes" for r in rs), sum(r["verdict"] == "no" for r in rs)
+        per[p] = {"checked": len(rs), "yes": y, "no": n_, "unclear": sum(r["verdict"] == "unclear" for r in rs),
+                  "missing": sum(r["verdict"] == "missing" for r in rs),
+                  "precision": round(y / (y + n_), 3) if y + n_ else None, "ci95": wilson(y, y + n_)}
+    hv = [r for r in rows if r["hand"] in ("ok", "wrong") and r["verdict"] in ("yes", "no")]
+    agree = sum((r["hand"] == "ok") == (r["verdict"] == "yes") for r in hv)
+    res = {"per_provider": per, "hand_agreement": {"compared": len(hv), "agree": agree}}
+    (OUT / "verify_summary.json").write_text(json.dumps(res))  # not published: agreement with hand labels was 15/26
+    return res

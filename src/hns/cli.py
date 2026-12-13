@@ -745,6 +745,55 @@ def aipulse_launches_cmd() -> None:
         print(f"  {e['date']} {e['p']:10s} {e['kind']:8s} {e['what']}")
 
 
+@app.command("aipulse-verify")
+def aipulse_verify_cmd(per_provider: int = typer.Option(100)) -> None:
+    """Savant re-judges a stratified sample of 'current user' tags -> per-provider precision (no authors involved)."""
+    import asyncio
+    import json
+
+    from hns.aipulse import verify_current
+    from hns.client import new_http
+
+    async def main():
+        async with new_http() as http:
+            return await verify_current(http, per_provider)
+
+    print(json.dumps(asyncio.run(main()), indent=1))
+
+
+nt_app = typer.Typer(no_args_is_help=True, help="New since training: what Savant works out about Jev from HN alone.")
+app.add_typer(nt_app, name="newtech")
+
+
+@nt_app.command("build")
+def newtech_build() -> None:
+    """Build the Jev dossier (no model call)."""
+    import json
+
+    from hns.newtech import build
+
+    print(json.dumps(build()))
+
+
+@nt_app.command("run")
+def newtech_run(effort: str = typer.Option("high")) -> None:
+    """One Savant call over the Jev dossier, then write site/data/newtech.json."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.newtech import publish, run
+
+    async def main():
+        async with new_http(timeout_s=3600) as http:
+            return await run(http, effort)
+
+    o = asyncio.run(main())
+    print(json.dumps({"usage": o["usage"], "bad_ids": o["bad_ids"], "lines": len(o["rows"])}))
+    publish()
+    print(o["raw"])
+
+
 @app.command("ai-select")
 def ai_select_cmd(
     first: str = typer.Option(..., "--from"),

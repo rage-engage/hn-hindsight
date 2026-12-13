@@ -14,6 +14,8 @@ It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/c
 > - **180** opinion flips across 39 subjects;
 > - **AI Pulse:** 611K AI comments by ~80K people, Nov 2022 → Dec 2026 ([report](reports/ai_pulse.md), [hand check](reports/ai_pulse_audit.md)). Per-person journeys for 2,073 people ([L4](reports/l4_journeys.md)): only 16% of people who said they were considering leaving a provider later said they left.
 >
+> - **New to the model:** from ~421K tokens of HN alone, Savant worked out what **Jev**, a model family launched after its training data ends, is, how it works, and the clones and competitors that grew around it ([report](reports/jev.md)).
+>
 > To browse it all, build `site/` with `uv run hns site` and serve the folder.
 >
 > **Ablations** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md)):

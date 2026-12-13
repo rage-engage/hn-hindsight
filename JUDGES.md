@@ -74,6 +74,16 @@ What it shows:
 
 Caveat: full context isn't ground truth, and its phases are coarse by design. What the chunked pipeline can't produce is that coarse 20-year view itself.
 
+**New to the model: Jev** ([reports/jev.md](reports/jev.md), and the site's "New to the model" tab). Jev launched on HN on 2026-09-15, after Savant's training data ends. We gave Savant everything HN said about it: ~421K tokens, 975 threads, in one call. With no web search and no list of names, it worked out:
+- what Jev is: a "decision model" that returns calibrated probabilities over typed options instead of text;
+- how it works: many questions in one forward pass, and a training method called RLCD;
+- the family that grew around it in weeks. It sorted clones (OpenJev, Kev), derivatives (Djev, Jeff) and competitors from Cloudflare, OpenAI, Microsoft and Google;
+- what HN compared it to, what people used it for, and what they doubted.
+
+2 of ~80 cited ids weren't in the context. We spot-checked 12 lines against their citations, corrected one (it named a person and cited an unrelated comment), and marked one as Savant's inference. We haven't ablated this one, so it's a demonstration of reading past the training data, not a measurement.
+
+It also exposed a flaw in our own pipeline. AI Pulse selected comments with a fixed list of known AI names, so it never saw Jev, while the Judge, reading everything in one context, did. That's the case for reading whole histories instead of searching for what you already know.
+
 **What we claim, then.** Our first pitch was "a short-context model can't do this." Our ablations show that's not true across the board, so we don't claim it. What they do support:
 1. Full context beats time-chunking on every measure we tried.
 2. One long call per subject replaces a multi-stage pipeline (chunk, merge, then retrieve per item) with a single read, and it's better at judgment (L1: picking real forecasts and spotting failures).
