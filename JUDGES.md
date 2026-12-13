@@ -80,9 +80,16 @@ Caveat: full context isn't ground truth, and its phases are coarse by design. Wh
 - the family that grew around it in weeks. It sorted clones (OpenJev, Kev), derivatives (Djev, Jeff) and competitors from Cloudflare, OpenAI, Microsoft and Google;
 - what HN compared it to, what people used it for, and what they doubted.
 
-2 of ~80 cited ids weren't in the context. We spot-checked 12 lines against their citations, corrected one (it named a person and cited an unrelated comment), and marked one as Savant's inference. We haven't ablated this one, so it's a demonstration of reading past the training data, not a measurement.
+2 of ~80 cited ids weren't in the context. We spot-checked 12 lines against their citations, corrected one (it named a person and cited an unrelated comment), and marked one as Savant's inference. We haven't run this one against chunking or RAG. The closed-book control below shows the knowledge came from the context.
 
 We then went wider. We gave Savant every 100+ point story from Jun–Dec 2026, about 4,900 headlines on every topic with no list of names, and asked what in AI was new. It returned **200 new things in 21 families**: decision models, Meta's Muse line, the GPT-6 series, harness engineering, new open-weight families, benchmarks and more. 1 cited id was invalid. **130 of the 200 have names and headlines our fixed AI keyword list doesn't match.**
+
+**The closed-book control** (`hns newtech closedbook`, 5 calls, $0.005). We asked the same model the same questions with no documents, and told it to answer UNKNOWN unless it had specific knowledge.
+- **Jev:** it didn't say UNKNOWN. It called Jev "an AI agent made by TypeSafe AI for tax and accounting work", with a made-up model lineup. That's wrong.
+- **The 200 discovered names:** it answered UNKNOWN to 199. The one it claimed, Google Antigravity, it dated to Nov 2025, before our window, so that entry probably isn't new.
+- **Its own cutoff:** it said "around March 2025", which conflicts with dating a Nov 2025 launch. We don't rely on the self-report.
+
+So the Jev description above came from the 421K tokens of HN, not from memory.
 
 It also exposed a flaw in our own pipeline. AI Pulse selected comments with a fixed list of known AI names, so it never saw Jev, while the Judge, reading everything in one context, did. That's the case for reading whole histories instead of searching for what you already know.
 

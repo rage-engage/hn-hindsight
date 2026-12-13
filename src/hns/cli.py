@@ -794,6 +794,29 @@ def newtech_run(effort: str = typer.Option("high")) -> None:
     print(o["raw"])
 
 
+@nt_app.command("closedbook")
+def newtech_closedbook() -> None:
+    """Control: ask Savant about Jev and the 200 discovered names with no HN text (a few cents)."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.newtech import closedbook
+
+    async def main():
+        async with new_http(timeout_s=3600) as http:
+            return await closedbook(http)
+
+    o = asyncio.run(main())
+    known = [n for n, r in o["rows"].items() if r["said"] == "KNOWN"]
+    print(json.dumps({"asked": o["asked"], "answered": o["answered"], "known": len(known),
+                      "known_month_ok": sum(o["rows"][n]["month_ok"] for n in known)}))
+    print(o["jev_answer"])
+    for n in known:
+        r = o["rows"][n]
+        print("OK " if r["month_ok"] else "-- ", n, "|", r["month"], "| first HN", r["first_hn"], "|", r["what"])
+
+
 @nt_app.command("discover")
 def newtech_discover() -> None:
     """One Savant call over every 100+ point story of Jun-Dec 2026: what AI things are new, grouped (no name list)."""

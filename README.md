@@ -14,9 +14,9 @@ It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/c
 > - **180** opinion flips across 39 subjects;
 > - **AI Pulse:** 611K AI comments by ~80K people, Nov 2022 → Dec 2026 ([report](reports/ai_pulse.md), [hand check](reports/ai_pulse_audit.md)). Per-person journeys for 2,073 people ([L4](reports/l4_journeys.md)): only 16% of people who said they were considering leaving a provider later said they left.
 >
-> - **New to the model:** from ~421K tokens of HN alone, Savant worked out what **Jev**, a model family launched after its training data ends, is, how it works, and the clones and competitors that grew around it ([report](reports/jev.md)). From Jun–Dec 2026 headlines alone, with no name list, it found 200 new AI things in 21 families. 130 of them our own keyword list would have missed.
+> - **New to the model:** from ~421K tokens of HN alone, Savant worked out what **Jev**, a model family launched after its training data ends, is, how it works, and the clones and competitors that grew around it ([report](reports/jev.md)). Asked with no documents, it got Jev wrong and answered UNKNOWN to 199 of the 200 new names below, so this came from the context. From Jun–Dec 2026 headlines alone, with no name list, it found 200 new AI things in 21 families. 130 of them our own keyword list would have missed.
 >
-> To browse it all, build `site/` with `uv run hns site` and serve the folder.
+> To browse it all, build `site/` with `uv run hns site` and serve the folder. Once the repo is public, GitHub Pages serves it at https://rage-engage.github.io/hn-hindsight/.
 >
 > **Ablations** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md)):
 > - Full context beats time-chunking on everything we measured.
@@ -87,6 +87,7 @@ HF dataset (2006 → 2026-08-21) + official HN API backfill (→ 2026-12-10)
         ├─ hns l4 build / run / report      per-person AI journeys (pseudonyms, batches of ≤40) → talk vs. walk, k ≥ 20
         ├─ hns aipulse / aipulse-launches   AI Pulse aggregates (hashed authors, k ≥ 20) and launch markers
         ├─ hns newtech build / run / discover   Jev from HN alone; new AI things from headlines, no name list
+        ├─ hns newtech closedbook           control: the same questions with no HN text (did it already know?)
         ├─ hns site                         site/: browsable results (data JSON + page), also served as the demo
         └─ hns status / hns cost            progress, throughput, list price and Opus-equivalent from runs/ledger.jsonl
 ```
@@ -134,7 +135,9 @@ uv run pytest
 | `src/hns/aipulse.py`, `topicmix.py` | AI Pulse and topic-mix aggregates, launch markers |
 | `src/hns/ablation.py`, `ablation_l2.py`, `ablation_l3.py` | The chunked and RAG comparison arms, and their scoring |
 | `src/hns/l4.py`, `newtech.py` | Per-person AI journeys; Jev and new-thing discovery |
-| `site/` | The results page (`page.html` + `data/*.json`) |
+| `site/` | The results page (`page.html` + `data/*.json`) and its link-preview image `og.png` |
+| `scripts/race_ai.py`, `scripts/cards.py` | The AI race video and the share images (numbers read from `site/data`) |
+| `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages; skipped while the repo is private |
 | `docs/` | SPEC, PLAN (with the engineering log), LONG_CONTEXT, AI_PULSE |
 | `reports/` | Measured findings: API probe, pilots, estimates, topic mix |
 | `JOURNAL.md` | The story of the build, with every correction |

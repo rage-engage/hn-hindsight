@@ -189,13 +189,30 @@ def build(catalog: Path, name: str) -> dict:
     (data / "l1.json").write_text(json.dumps({"subjects": l1_subs, "preds": preds}, separators=(",", ":")))
     (data / "l2.json").write_text(json.dumps(l2, separators=(",", ":")))
     (data / "l3.json").write_text(json.dumps(l3, separators=(",", ":")))
-    page = (SITE / "page.html").read_text()
-    (SITE / "index.html").write_text(
-        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-        "<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
-        "body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>\n"
-        "</head>\n<body>\n" + page + "\n</body>\n</html>\n")
+    write_index()
     return {"l1_subjects": len(l1_subs), "preds": len(preds), "l2_subjects": len(l2["subjects"]),
             "l2_issues": len(l2["issues"]), "dropped_l2": l2["dropped"], "l3": meta["l3"], "dropped_l3": l3["dropped"],
             **meta["l1"]}
+
+
+# Where the static site is served. GitHub Pages for this repo by default; link previews need an absolute image URL.
+SITE_URL = "https://rage-engage.github.io/hn-hindsight/"
+DESCRIPTION = ("SubQ Savant read 20 years of Hacker News, one whole subject history per call. Predictions judged against "
+               "what HN said later, problems that never got fixed, when HN changed its mind, and which AI tools commenters use and leave.")
+
+
+def write_index(site_url: str = SITE_URL) -> None:
+    """site/index.html: page.html wrapped in a full document, with link-preview tags (og.png is made by scripts/cards.py)."""
+    page = (SITE / "page.html").read_text()
+    og = (f'<meta name="description" content="{DESCRIPTION}">\n'
+          f'<meta property="og:type" content="website">\n<meta property="og:title" content="HN Hindsight">\n'
+          f'<meta property="og:description" content="{DESCRIPTION}">\n<meta property="og:url" content="{site_url}">\n'
+          f'<meta property="og:image" content="{site_url}og.png">\n<meta property="og:image:width" content="1200">\n'
+          f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
+          f'<meta name="twitter:image" content="{site_url}og.png">\n')
+    (SITE / "index.html").write_text(
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + og +
+        "<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
+        "body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>\n"
+        "</head>\n<body>\n" + page + "\n</body>\n</html>\n")

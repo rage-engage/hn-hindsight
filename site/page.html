@@ -302,6 +302,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
         <p class="note" id="nt-intro"></p>
         <div class="card" style="display:grid;gap:8px"><h3>Weekly mentions on HN</h3><div id="nt-weekly"></div></div>
       </section>
+      <section id="nt-closed-wrap" hidden>
+        <div class="section-head"><h2>The control: same model, same question, no Hacker News text</h2><span class="note" id="nt-closed-count"></span></div>
+        <div class="two" id="nt-closed"></div>
+        <p class="note" id="nt-closed-note"></p>
+      </section>
       <section><div class="two" id="nt-what"></div></section>
       <section>
         <div class="section-head"><h2>The family it grouped</h2><span class="note">projects and models HN tied to Jev, by relation</span></div>
@@ -718,7 +723,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
     const li = (r, text) => `<li><div><p class="claim">${esc(text)}</p><div class="meta">${badge(r)}${ev(r)}</div></div></li>`;
     const d = NT.dossier, u = NT.usage;
     $("nt-count").textContent = `one call · ${Math.round(u.prompt_tokens / 1000)}K tokens in · ${Math.round(u.latency_s)} s`;
-    $("nt-intro").innerHTML = `Jev launched on Hacker News on 15 Sep 2026, after the training data of both SubQ Savant and the model that built this harness ends. Neither had heard of it. We gave Savant everything HN said about it, in one context: ${d.threads} threads and ${d.items.toLocaleString()} stories and comments, about ${Math.round(d.est_tokens / 1000)}K tokens. We asked what Jev is, how it works, what grew around it and what HN made of it, with every line citing the comments behind it. There was no web search, and no list of names to look for.`;
+    $("nt-intro").innerHTML = `Jev launched on Hacker News on 15 Sep 2026, after the training data of both SubQ Savant and the model that built this harness ends. Asked with no documents, Savant got it wrong (the control is below). We gave Savant everything HN said about it, in one context: ${d.threads} threads and ${d.items.toLocaleString()} stories and comments, about ${Math.round(d.est_tokens / 1000)}K tokens. We asked what Jev is, how it works, what grew around it and what HN made of it, with every line citing the comments behind it. There was no web search, and no list of names to look for.`;
     const wk = NT.weekly.filter(w => w[0] >= "2026-09-01");
     const W = 1000, H = 200, l = 46, r = 12, t = 10, b = 28, n = wk.length, mx = Math.max(...wk.map(w => w[1] + w[2]));
     const bw = (W - l - r) / n;
@@ -728,6 +733,16 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
       g += `<rect x="${x.toFixed(1)}" y="${(H - b - hgt).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${hgt.toFixed(1)}" rx="3" style="fill:var(--accent)" data-tip="Week of ${w[0]}: ${w[1]} stories, ${w[2]} comments"/>`;
       if (i % 2 === 0) g += `<text x="${(x + bw / 2 - 2).toFixed(1)}" y="${H - 8}" text-anchor="middle">${w[0].slice(5)}</text>`; });
     $("nt-weekly").innerHTML = `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly Hacker News items mentioning Jev">${g}</svg>`;
+    const CB = NT.closed_book;
+    if (CB) {
+      $("nt-closed-wrap").hidden = false;
+      const what = by("WHAT")[0];
+      $("nt-closed-count").textContent = `${CB.asked + 1} closed-book questions · $${CB.cost.toFixed(3)}`;
+      $("nt-closed").innerHTML = `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>Asked with no documents</h3><p class="claim">“${esc(CB.jev)}”</p><div class="meta"><span class="pill"><i style="background:var(--st-recur)"></i>wrong, though it was told to say UNKNOWN if unsure</span></div></div>`
+        + `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>Asked with everything HN said</h3><p class="claim">${esc(what ? what.f[0] : "")}</p><div class="meta">${what ? badge(what) + ev(what) : ""}</div></div>`;
+      const k = CB.known.map(x => `${esc(x.name)} (it said ${esc(x.month || "?")}; first big HN story in our window ${esc((x.first_hn || "").slice(0, 7))})`).join(", ");
+      $("nt-closed-note").innerHTML = `We asked the same model, with no Hacker News text, about Jev and about all ${CB.asked} names in the list further down this page, and told it to answer UNKNOWN unless it had specific knowledge. It answered UNKNOWN to <b>${CB.unknown} of ${CB.asked}</b>.${CB.known.length ? ` The only one it claimed to know was ${k}. It dates that one before June 2026, so that entry is probably not new.` : ""} On Jev it didn't say UNKNOWN: it made up a plausible, wrong answer. So the description on the right came from the context, not from memory.`;
+    }
     const card = (title, rows, fmt) => `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>${title}</h3><ul class="list single">${rows.map(r => li(r, fmt(r))).join("") || `<li class="empty" style="display:block">–</li>`}</ul></div>`;
     $("nt-what").innerHTML = card("What it is", [...by("WHAT"), ...by("WHO")], r => r.f[0]) + card("How it works", by("HOW"), r => r.f[0]);
     const REL = ["clone", "derivative", "compatible", "tool", "competitor"];

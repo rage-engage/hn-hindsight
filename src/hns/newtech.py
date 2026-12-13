@@ -166,6 +166,16 @@ def publish() -> dict:
         rows = [row | {"ev": [[i, ym(times[i])] for i in [e[0] for e in row["ev"]] + ([50772323, 50772581] if row["check"] == "spot-checked" and row["k"] == "DOUBT" and "marketing agency" in row["f"][0] else []) if i in times]} for row in rows]
     out = {"subject": "Jev", "launch": "2026-09-15", "dossier": meta, "usage": obj["usage"], "bad_ids": obj["bad_ids"],
            "weekly": [[w, int(a), int(b)] for w, a, b in weekly], "rows": rows}
+    cb = OUT / "closedbook.json"
+    if cb.exists():   # the control: same model, same question, no HN text (see closedbook())
+        c = json.loads(cb.read_text())
+        jev_q1 = re.split(r"\n\s*2\.", c["jev_answer"] or "")[0].strip()
+        jev_q1 = re.sub(r"^1\.\s*", "", jev_q1)
+        known = [{"name": n, "month": r["month"], "first_hn": r["first_hn"], "month_ok": r["month_ok"]}
+                 for n, r in c["rows"].items() if r["said"] == "KNOWN"]
+        out["closed_book"] = {"jev": jev_q1, "asked": c["asked"], "answered": c["answered"],
+                              "unknown": sum(r["said"] == "UNKNOWN" for r in c["rows"].values()), "known": known,
+                              "cost": round(sum(u.get("list_cost") or 0 for u in c["usage"]), 4)}
     (ROOT / "site" / "data" / "newtech.json").write_text(json.dumps(out))
     return out
 
@@ -231,3 +241,59 @@ def publish_discover() -> dict:
            "missed_by_keywords": sum(not n["kw"] for n in new)}
     (ROOT / "site" / "data" / "newtech_discover.json").write_text(json.dumps(out))
     return out
+
+
+# --- closed-book control: does Savant know these things without the HN text? ---------------------------------------
+CLOSED_SYSTEM = "Answer from your own training knowledge only. You have no tools, no web access and no documents."
+CLOSED_JEV = """From your own knowledge only (no documents are provided):
+1. What is "Jev" from the company TypeSafe AI, and what are TypeSafe's "System One" models? If you do not know, write UNKNOWN rather than guessing.
+2. What is the most recent month and year you have reliable knowledge of (your training data cutoff)?
+Answer in at most 120 words."""
+CLOSED_LIST = """From your own knowledge only (no documents are provided), go through every name below. Each is an AI model, product, tool or announcement.
+For each one write exactly one line, either
+KNOWN | <name> | <release month YYYY-MM> | <what it is, 12 words max>
+or
+UNKNOWN | <name>
+Write KNOWN only if you have specific knowledge of this exact thing from your training. Do not infer from the name. One line per name, every name, in the order given.
+
+Names:
+"""
+CLOSED_BATCH = 50
+
+
+def _month_gap(a: str, b: str) -> int:
+    return abs((int(a[:4]) * 12 + int(a[5:7])) - (int(b[:4]) * 12 + int(b[5:7])))
+
+
+async def closedbook(http) -> dict:
+    """Ask Savant about Jev and every discovered name with NO Hacker News text. A KNOWN answer counts as real knowledge
+    only if its release month is within one month of the first HN story about it."""
+    from hns.client import chat
+    from hns.passes.p1_discover import _usage, _write_atomic
+
+    sys_ = {"role": "system", "content": CLOSED_SYSTEM}
+    jev = await chat(http, [sys_, {"role": "user", "content": CLOSED_JEV}], max_tokens=20_000, reasoning_effort="high",
+                     meta={"pass": "newtech", "window": "closedbook-jev", "label": None})
+    new = json.loads((ROOT / "site" / "data" / "newtech_discover.json").read_text())["new"]
+    first = {n["name"]: min(d for _, d in n["ev"]) for n in new if n["ev"]}
+    names = [n["name"] for n in new]
+    rows, usage = {}, [_usage(jev)]
+    for b in range(0, len(names), CLOSED_BATCH):
+        chunk = names[b:b + CLOSED_BATCH]
+        r = await chat(http, [sys_, {"role": "user", "content": CLOSED_LIST + "\n".join(chunk)}], max_tokens=40_000,
+                       reasoning_effort="high", meta={"pass": "newtech", "window": f"closedbook-list-{b // CLOSED_BATCH}", "label": None})
+        usage.append(_usage(r))
+        for line in (r.content or "").splitlines():
+            p = [x.strip() for x in line.strip().split("|")]
+            if len(p) >= 2 and p[0] in ("KNOWN", "UNKNOWN") and p[1] in chunk:
+                rows[p[1]] = {"said": p[0], "month": p[2] if p[0] == "KNOWN" and len(p) > 2 else None,
+                              "what": p[3] if p[0] == "KNOWN" and len(p) > 3 else None}
+    for name, r in rows.items():
+        m, f = r["month"], first.get(name)
+        r["first_hn"] = f
+        r["month_ok"] = bool(m and f and re.fullmatch(r"\d{4}-\d{2}", m) and _month_gap(m, f[:7]) <= 1)
+    obj = {"jev_answer": jev.content, "rows": rows, "asked": len(names), "answered": len(rows), "usage": usage,
+           "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    OUT.mkdir(parents=True, exist_ok=True)
+    _write_atomic(OUT / "closedbook.json", obj)
+    return obj

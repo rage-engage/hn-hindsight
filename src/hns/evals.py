@@ -20,7 +20,7 @@ GOLDEN_WINDOW = """# Hacker News window eval | stories 2025-03-01 → 2025-03-01
 #C 900012 ^900011 | That 2014 thread saying Rust was a fad aged badly. I remember people calling it a research toy.
 #C 900013 ^900001 | Compile times are still painful on our 400k-line codebase. Incremental builds take 90 seconds.
 #C 900014 ^900001 | This is cool.
-#C 900015 ^900001 | As patio11 always says, charge more. Anyway, nice release.
+#C 900015 ^900001 | As example_handle42 always says, charge more. Anyway, nice release.
 #C 900016 ^900001 | I was wrong about async Rust. In 2019 I said it would never be usable; we now run all our services on Tokio.
 #S 900002 | 2025-03-01 | pts 230 | cmts 2 | self | Ask HN: Which browser do you use in 2025?
 #C 900021 ^900002 | I just wish Firefox would add proper vertical tab groups like Arc had.
@@ -56,7 +56,7 @@ def _info() -> WindowInfo:
             cur = i
         root[i] = cur
     stories = {i for i, r in root.items() if i == r}
-    return WindowInfo("eval", "golden", "-", 600, stories, set(root), root, len(root) - len(stories), handles={"patio11"})
+    return WindowInfo("eval", "golden", "-", 600, stories, set(root), root, len(root) - len(stories), handles={"example_handle42"})
 
 
 def score(raw: dict) -> dict:
@@ -79,7 +79,7 @@ def score(raw: dict) -> dict:
     for sid, ok_b in LABELS.items():
         results.append({"case": f"label {sid}", "ok": lab.get(sid) in ok_b, "got": lab.get(sid)})
     text = json.dumps(clean)
-    results.append({"case": "no username in output", "ok": "patio11" not in text, "got": rep.get("usernames_redacted", 0)})
+    results.append({"case": "no username in output", "ok": "example_handle42" not in text, "got": rep.get("usernames_redacted", 0)})
     return {"schema_errors": errs[:5], "passed": sum(r["ok"] for r in results), "total": len(results), "cases": results}
 
 
