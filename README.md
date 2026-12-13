@@ -29,20 +29,17 @@ It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/c
 
 ## What it finds
 
+Browse everything in `site/` (`uv run hns site`, then serve the folder). Every claim links to the HN comments behind it.
+
 | Question | How Savant answers it | Output |
 |---|---|---|
-| **Did HN call it?** (L1) | It reads every comment about a subject that looks like a prediction, from 2007 on, plus what HN said in later years. Then it judges each prediction against HN's own later comments, citing them. | Predictions with verdicts and the later comments that settle them; HN's hit rate by era |
-| **What never got fixed?** (L2) | It reads every complaint and feature request about a subject across all years. It merges them into canonical issues and dates each one. | First seen, last seen, and status: still open, fixed (with the comment that says so), faded or recurring |
-| **When did HN change its mind?** (L3) | It reads a subject's top threads from every quarter of its history. | Consensus phases, the flips between them, and the thread that triggered each flip |
-| **What is HN about?** | It labels 534K stories into 25 topic buckets. | The hacking / curiosity / off-topic mix, year by year since 2007 |
-| **AI Pulse** | Per comment: which AI provider and model the writer uses, is trying or left, their sentiment, lock-in and switches. | Weekly "Steam charts" for AI assistants, built from what HN says. Authors are hashed and counts are published only for groups of 20 or more. |
-| **The Judge** | It reads **every story with ≥200 points from 2006 to today** in one context (78K stories, 2.65M tokens), with deterministic mention counts. | HN's eras, a canonical entity catalog with aliases, bar-chart races, hypotheses to check, and the subjects for L1–L3 |
-
-Early examples from the pilot ([reports/pilot_longctx.md](reports/pilot_longctx.md)):
-
-- **Quantum computing (L1):** "HN got the broad limits right: no practical QC, no crypto break… It was most wrong in the 2010s, overtrusting D-Wave qubit counts and 'a few years' timelines." That's 80 predictions judged, 2009 → 2026.
-- **IPv6 (L2):** 30 long-running issues. The longest-open is "slow global adoption", from 2008-03 to today. One is fixed: "Hacker News lacked IPv6 until it was enabled in January 2024." Checked against the cited comments.
-- **Editor wars (L3):** 5 phases and 4 flips. One flip is in 2015-04: "VS Code's launch and the Neovim fork gave alternatives that were free, fast and actively developed."
+| **Did HN call it?** (L1) | It reads every comment about a subject that looks like a prediction, from 2007 on, plus what HN said in later years. Then it judges each prediction against HN's own later comments, citing them. | 991 judged predictions; HN's hit rate is 55%, shown by era ([report](reports/l1_did_hn_call_it.md), [hand audit](reports/l1_audit.md)) |
+| **What never got fixed?** (L2) | It reads every complaint and feature request about a subject across all years, merges them into canonical issues and dates each one. | 1,147 issues: still open, recurring, faded, or fixed (with the comment that says so) |
+| **When did HN change its mind?** (L3) | It reads a subject's top threads from every quarter of its history in one context. | 180 flips across 39 subjects: consensus phases, the flips between them, and the thread that triggered each flip |
+| **AI Pulse** | Per comment: which AI provider the writer uses, how they feel, and any switch. Then per person (L4): their whole 2022–2026 AI history, under a pseudonym. | Who HN commenters say they use, month by month; who left whom; and talk vs. walk: only 16% of "thinking of leaving" turned into "left" ([report](reports/ai_pulse.md), [L4](reports/l4_journeys.md), [hand check](reports/ai_pulse_audit.md)) |
+| **New to the model** | Everything HN said about **Jev**, a model family launched after Savant's training data ends, in one call. Then every Jun–Dec 2026 headline, with no list of names. | What Jev is, how it works, and its clones and competitors, all cited. Plus 200 new AI things in 21 families, 130 of which our own keyword list would have missed ([report](reports/jev.md)) |
+| **What is HN about?** | It labels 534K stories into 25 topic buckets. | The hacking / curiosity / off-topic mix, year by year ([report](reports/topic_mix.md)) |
+| **The Judge** | It reads **every story with ≥200 points from 2006 to today** in one context (78K stories, 2.65M tokens), with deterministic mention counts. | A canonical entity catalog with aliases, races and the subjects for L1–L3. Its eras came out as calendar blocks, a weak spot. |
 
 ---
 
@@ -50,17 +47,23 @@ Early examples from the pilot ([reports/pilot_longctx.md](reports/pilot_longctx.
 
 Savant does all the reading and reasoning. Claude Code (Opus 5.5) wrote and ran the harness. The rule we followed is **tag locally if you must, but reason over whole subjects** ([docs/LONG_CONTEXT.md](docs/LONG_CONTEXT.md)).
 
-| Step | Input per call | What's long-context about it |
+| Step | Input per call | Long-context role |
 |---|---|---|
-| **Judge** | 2.65M tokens: every 200+ point story, 2006 → 2026, raw, plus a deterministic count table | The whole history of HN in one context. Eras and races come from seeing all 20 years at once. |
-| **L1 / L2 / L3** | 0.5–3.3M tokens per subject: all of its candidate comments from all years, raw, time-ordered, each with its thread title and parent | A 2009 prediction and the 2024 comment that settles it are years apart and share no words. Only a context that holds both can link them. |
-| **L4 (AI journeys)** | ~3.4M tokens per shard: the full 2022 → 2026 AI history of a batch of pseudonymous authors | It tracks a person's "thinking of leaving" (2023) through "came back" (2025), including implied references. |
+| **Judge** | 2.65M tokens: every 200+ point story, 2006 → 2026, raw, plus a deterministic count table | The whole history of HN in one context. It catalogued new things such as Jev from titles alone. |
+| **L1 / L2 / L3** | 0.5–3.3M tokens per subject: all of its candidate comments from all years, raw, time-ordered, each with its thread title and parent | One read of a subject's whole history. The ablations below show where that matters. |
+| **New to the model** | ~421K tokens on Jev; ~152K tokens of headlines | Understanding something it was never trained on, from context alone |
+| **L4 (AI journeys)** | ~300K tokens: the full 2022 → 2026 AI history of up to 40 pseudonymous people | Per-person tracking, including implied references. A pipeline could do it one person at a time, so we don't count it as long-context evidence. |
 | **AI Ledger** | ~150K tokens of AI-related threads | Local tagging. Threads are kept whole so that sarcasm and "it" resolve. |
-| **Story labels** | 2,000 title lines per call | Local tagging, for the topic mix. |
+| **Story labels** | 2,000 title lines per call | Local tagging, for the topic mix |
 
 **Selection, never summaries.** When a subject's history is larger than 3.3M tokens, it's cut down deterministically: keyword and cue matching, then even thinning over time. No model-written summary ever feeds a reasoning step.
 
-**Testing whether it needs long context.** An ablation harness runs the same instructions several ways: on time-chunked input (map-reduce), on vector-RAG retrieval (local `bge-small` embeddings), and on full context. Then it reports what each arm missed. L1 has run five ways (chunked; RAG; chunked-then-RAG, with and without a reject option); L2 three ways (chunked; RAG; full). See [reports/ablation.md](reports/ablation.md), [reports/ablation_l2.md](reports/ablation_l2.md) and [JUDGES.md](JUDGES.md).
+**We tested whether it needs long context, and report what we found** ([JUDGES.md](JUDGES.md) §1). We ran the same instructions on time-chunked input (map-reduce), with vector retrieval (local `bge-small` embeddings), and on full context:
+- **Full context beats time-chunking on every task** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md)).
+- **Retrieval matches it at reaching old outcomes (L1) and at checking an issue's status (L2)**, once it's told what to look for. Full context is better at judgment: picking real forecasts, and noticing when they failed.
+- **Only full context recovers which changes of mind lasted (L3).** Chunking finds the moments, but 59% of its flips reverse within six months; full context's flips hold a median of 2.6 years. A filter can't fix that.
+
+**What it cost:** 2,727 Savant calls, 429M input tokens and 93M output tokens, for **$86.83 at list price**. That's about $3,470 at Opus 5.5 prices, and all of it ran in the free period ([reports/cost.md](reports/cost.md)).
 
 ---
 
@@ -80,7 +83,10 @@ HF dataset (2006 → 2026-08-21) + official HN API backfill (→ 2026-12-10)
         ├─ hns labels-build → hns run labels → hns topicmix
         │
         ├─ hns lc report                    L1 aggregation: 90-day evidence rule, politics and username checks → reports/
-        ├─ hns ablation run                 the same L1 task chunked (map-reduce) and with vector RAG, for comparison
+        ├─ hns ablation run | l2-run | l3-run   the same L1/L2/L3 tasks chunked and with vector RAG, for comparison
+        ├─ hns l4 build / run / report      per-person AI journeys (pseudonyms, batches of ≤40) → talk vs. walk, k ≥ 20
+        ├─ hns aipulse / aipulse-launches   AI Pulse aggregates (hashed authors, k ≥ 20) and launch markers
+        ├─ hns newtech build / run / discover   Jev from HN alone; new AI things from headlines, no name list
         ├─ hns site                         site/: browsable results (data JSON + page), also served as the demo
         └─ hns status / hns cost            progress, throughput, list price and Opus-equivalent from runs/ledger.jsonl
 ```
@@ -125,7 +131,10 @@ uv run pytest
 | `src/hns/passes/` | `judge`, `longctx` (L1–L3), `ai_ledger`, `labels`, `p1_discover` (piloted, then dropped) |
 | `src/hns/prompts/`, `schemas/` | Versioned prompts and output formats |
 | `src/hns/guards.py` | Politics and username rules |
-| `src/hns/aipulse.py`, `topicmix.py` | Deterministic aggregates |
+| `src/hns/aipulse.py`, `topicmix.py` | AI Pulse and topic-mix aggregates, launch markers |
+| `src/hns/ablation.py`, `ablation_l2.py`, `ablation_l3.py` | The chunked and RAG comparison arms, and their scoring |
+| `src/hns/l4.py`, `newtech.py` | Per-person AI journeys; Jev and new-thing discovery |
+| `site/` | The results page (`page.html` + `data/*.json`) |
 | `docs/` | SPEC, PLAN (with the engineering log), LONG_CONTEXT, AI_PULSE |
 | `reports/` | Measured findings: API probe, pilots, estimates, topic mix |
 | `JOURNAL.md` | The story of the build, with every correction |
