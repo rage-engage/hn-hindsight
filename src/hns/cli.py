@@ -794,6 +794,26 @@ def newtech_run(effort: str = typer.Option("high")) -> None:
     print(o["raw"])
 
 
+@nt_app.command("discover")
+def newtech_discover() -> None:
+    """One Savant call over every 100+ point story of Jun-Dec 2026: what AI things are new, grouped (no name list)."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.newtech import discover
+
+    async def main():
+        async with new_http(timeout_s=3600) as http:
+            return await discover(http)
+
+    o = asyncio.run(main())
+    miss = [n for n in o["new"] if not n["keyword_list_caught"]]
+    print(json.dumps({"usage": o["usage"], "bad_ids": o["bad_ids"], "new": len(o["new"]), "groups": len(o["groups"]), "missed_by_keyword_list": len(miss)}))
+    for n in o["new"]:
+        print(("   " if n["keyword_list_caught"] else "MISS"), n["name"], "|", n["kind"], "|", n["group"], "|", n["what"])
+
+
 @app.command("ai-select")
 def ai_select_cmd(
     first: str = typer.Option(..., "--from"),

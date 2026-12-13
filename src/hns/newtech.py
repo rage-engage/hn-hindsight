@@ -168,3 +168,66 @@ def publish() -> dict:
            "weekly": [[w, int(a), int(b)] for w, a, b in weekly], "rows": rows}
     (ROOT / "site" / "data" / "newtech.json").write_text(json.dumps(out))
     return out
+
+
+# ---------------------------------------------------------------- discovery without a name list
+
+DISCOVER_INSTRUCTIONS = """Above is every Hacker News story with 100+ points from 2026-06-01 to 2026-12-10, on every topic, one per line: #S <id> | <date> | pts <points> | <title>.
+Your training data ends before this period, so some AI models, products, companies and techniques here are new to you.
+
+List every AI model, AI product, AI company or AI technique that appears to be NEW in this period (first released or first discussed in these months), not ones you already knew. Group them by what they are.
+One line each:
+NEW | <name> | <model|product|company|technique|benchmark|other> | <group: the family or category it belongs to> | <maker if the titles say, else -> | <at most 15 words: what it is, from the titles> | <1-4 story ids>
+Then one line per group:
+GROUP | <group> | <at most 25 words: what ties these together>
+Only list what the titles support. Put "?" after a name if you're not sure it's new. No people, nothing political. Plain text only."""
+
+
+async def discover(http) -> dict:
+    from hns.ai_select import mentions_ai
+    from hns.client import chat
+    from hns.passes.p1_discover import _usage, _write_atomic
+    from hns.prompts.p1 import WINDOW_SYSTEM
+
+    text = (DOSSIER / "titles_2026h2.txt").read_text()
+    ids = {int(x) for x in re.findall(r"^#S (\d+)", text, re.M)}
+    titles = dict(re.findall(r"^#S (\d+) \| [^|]+\| pts \d+ \| (.*)$", text, re.M))
+    msgs = [{"role": "system", "content": WINDOW_SYSTEM}, {"role": "user", "content": text},
+            {"role": "user", "content": DISCOVER_INSTRUCTIONS}]
+    r = await chat(http, msgs, max_tokens=80_000, reasoning_effort="high", cache_key="newtech:discover",
+                   est_prompt_tokens=len(text) // 4, meta={"pass": "newtech", "window": "discover", "label": None})
+    new, groups, bad = [], [], 0
+    for line in (r.content or "").splitlines():
+        p = [x.strip() for x in line.strip().split("|")]
+        if p[0] == "NEW" and len(p) >= 7:
+            cited = [int(x) for x in re.findall(r"\d{7,9}", p[6])]
+            bad += sum(c not in ids for c in cited)
+            cited = [c for c in cited if c in ids]
+            # Would our fixed AI name list (used to select AI Pulse comments) have caught it? Check the name and its stories.
+            caught = mentions_ai(p[1].rstrip("?")) or any(mentions_ai(titles.get(str(c), "")) for c in cited)
+            new.append({"name": p[1], "kind": p[2], "group": p[3], "maker": p[4], "what": p[5], "ids": cited, "keyword_list_caught": caught})
+        elif p[0] == "GROUP" and len(p) >= 3:
+            groups.append({"group": p[1], "why": p[2]})
+    obj = {"usage": _usage(r), "bad_ids": bad, "new": new, "groups": groups, "raw": r.content,
+           "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    OUT.mkdir(parents=True, exist_ok=True)
+    _write_atomic(OUT / "discover.json", obj)
+    return obj
+
+
+def publish_discover() -> dict:
+    """site/data/newtech_discover.json: Savant's list of new AI things (names, groups, story links). No people."""
+    from hns.guards import is_political
+    from hns.l1_report import _lookup
+
+    o = json.loads((OUT / "discover.json").read_text())
+    ids = {i for n in o["new"] for i in n["ids"]}
+    times, _, _ = _lookup(ids)
+    d = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d")
+    new = [{"name": n["name"], "kind": n["kind"], "group": n["group"], "what": n["what"],
+            "ev": [[i, d(times[i])] for i in n["ids"] if i in times], "kw": n["keyword_list_caught"]}
+           for n in o["new"] if not is_political(n["name"] + " " + n["what"])]
+    out = {"usage": o["usage"], "bad_ids": o["bad_ids"], "groups": o["groups"], "new": new,
+           "missed_by_keywords": sum(not n["kw"] for n in new)}
+    (ROOT / "site" / "data" / "newtech_discover.json").write_text(json.dumps(out))
+    return out

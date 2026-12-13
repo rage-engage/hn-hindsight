@@ -316,6 +316,12 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
         <div class="card table-wrap" id="nt-family"></div>
       </section>
       <section><div class="two" id="nt-lists"></div></section>
+      <section>
+        <div class="section-head"><h2>Everything else it found that's new</h2><span class="note" id="nd-count"></span></div>
+        <p class="note" id="nd-intro"></p>
+        <div class="controls" id="nd-groups"></div>
+        <div class="card" style="padding:4px 16px"><ul class="list single" id="nd-list"></ul></div>
+      </section>
       <section><p class="callout" id="nt-check"></p></section>
     </div>
 
@@ -744,6 +750,21 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
     $("nt-check").innerHTML = `<b>How we checked it.</b> ${NT.bad_ids} of the ids Savant cited weren't in the context. We opened the cited items for ${sc} lines; each was on the point it supports (marked spot-checked). We corrected one line: it named a person, which our rules leave out, and cited an unrelated comment. One line is Savant's guess and is marked as an inference. <b>Our own miss:</b> the AI Pulse tab never saw Jev, because its comment selection used a fixed list of known AI names, and "System One models" matched none of them. The Judge, reading every 200+ point story in one context, did catalogue Jev, as "the small decision-model family".`;
   }
 
+  let ND = null; const ndSt = { g: null };
+  function newDiscover() {
+    if (!ND) { $("nd-intro").textContent = "Not built yet."; return; }
+    const u = ND.usage;
+    $("nd-count").textContent = `${ND.new.length} things in ${ND.groups.length} families · one call · ${Math.round(u.prompt_tokens / 1000)}K tokens`;
+    $("nd-intro").innerHTML = `We also gave Savant every story with 100+ points from June to December 2026, on any topic, about 4,900 headlines with no list of names, and asked what in AI was new. It grouped what it found by family. <b>${ND.missed_by_keywords} of the ${ND.new.length}</b> have names and headlines that the keyword list we used for AI Pulse doesn't match (marked <span class="pill"><i style="background:var(--st-open)"></i>not in our keyword list</span>). It's Savant's list, from headlines, and an item may not be brand new.`;
+    const groups = [...new Set(ND.new.map(n => n.group))].map(g => [g, ND.new.filter(n => n.group === g).length]).sort((a, b) => b[1] - a[1]);
+    if (!ndSt.g) ndSt.g = groups[0][0];
+    $("nd-groups").innerHTML = groups.map(([g, c]) => `<button type="button" class="chip" data-g="${esc(g)}" aria-pressed="${g === ndSt.g}">${esc(g)}<span>${c}</span></button>`).join("");
+    $("nd-groups").querySelectorAll(".chip").forEach(b => b.onclick = () => { ndSt.g = b.dataset.g; newDiscover(); });
+    const why = (ND.groups.find(x => x.group === ndSt.g) || {}).why;
+    $("nd-list").innerHTML = (why ? `<li><div><p class="note" style="max-width:none">${esc(why)}</p></div></li>` : "") + ND.new.filter(n => n.group === ndSt.g).map(n => `<li><div><p class="claim"><b>${esc(n.name)}</b> · ${esc(n.what)}</p>
+      <div class="meta"><span class="pill">${esc(n.kind)}</span>${n.kw ? "" : `<span class="pill"><i style="background:var(--st-open)"></i>not in our keyword list</span>`}${n.ev.map(e => `<a href="${item(e[0])}" target="_blank" rel="noopener">${ym(e[1].slice(0, 7))}</a>`).join(" ")}</div></div></li>`).join("");
+  }
+
   function route() {
     const h = location.hash.replace("#", "") || "predictions";
     const views = ["predictions", "never-fixed", "changed-its-mind", "ai-pulse", "new-to-the-model", "how-it-works"];
@@ -755,11 +776,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
 
   const opt = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([...["data/meta.json", "data/l1.json", "data/l2.json", "data/l3.json"].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); })),
-    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json")])
-    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt]) => {
-      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt;
+    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json")])
+    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd]) => {
+      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd;
       st.sub = [...L1.subjects].sort((a, b) => judged(b.c) - judged(a.c))[0].id;
-      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); method(); route();
+      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); route();
     })
     .catch(err => { $("v-predictions").innerHTML = `<p class="empty">The data files didn't load (${esc(err.message)}). Run <span class="mono">hns site</span> and serve the site folder.</p>`; });
   route();
