@@ -638,6 +638,61 @@ def ablation_l3_run(
     asyncio.run(main())
 
 
+@abl_app.command("l3-stress-run")
+def ablation_l3_stress_run(
+    name: str = typer.Option("v1_ge200_run1"),
+    subjects: str = typer.Option("ai-coding-assistants,cloud-hosting-costs,css-frameworks,privacy-messengers,vcs-migrations,web-servers,"
+                                 "language-shootouts,bsd-vs-linux,functional-programming,editor-wars,javascript-framework-churn,nosql-vs-sql"),
+    arms: str = typer.Option("S,C2,R"),
+    effort: str = typer.Option("high"),
+    concurrency: int = typer.Option(5),
+    inflight: float = typer.Option(3.8e6),
+    tpm: float = typer.Option(4.0e6),
+) -> None:
+    """L3 stress test: C2 (full context again), S and R (whole history squeezed to ~100K). Resumable.
+    S and R need their contexts first (ablation_l3.prep_squeeze); a subject without one is skipped."""
+    import asyncio
+    import time
+    from datetime import datetime
+
+    from hns.ablation_l3 import OUT, run_repeat, run_squeezed
+    from hns.client import new_http
+    from hns.runner import Limiter
+
+    subs, arms_l = subjects.split(","), arms.split(",")
+
+    async def main():
+        lim = Limiter(concurrency=concurrency, tpm=tpm, inflight_tokens=inflight)
+        async with new_http(timeout_s=3600) as http:
+            async def go(arm, s):
+                t0 = time.monotonic()
+                try:
+                    if arm == "C2":
+                        r = await run_repeat(http, lim, name, s, effort)
+                    else:
+                        if not (OUT / name / "L3" / arm / s / "context.txt").exists():
+                            print(f"{datetime.now():%H:%M:%S} skip L3 {arm} {s}: no context yet", flush=True)
+                            return
+                        r = await run_squeezed(http, lim, name, s, arm, effort)
+                    print(f"{datetime.now():%H:%M:%S} done L3 {arm} {s}: {len(r['rows'])} rows, {r['parse']} ({(time.monotonic() - t0) / 60:.1f} min)", flush=True)
+                except Exception as e:
+                    print(f"{datetime.now():%H:%M:%S} FAIL L3 {arm} {s}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+            await asyncio.gather(*(go(a, s) for a in arms_l for s in subs))
+
+    asyncio.run(main())
+
+
+@abl_app.command("l3-stress-report")
+def ablation_l3_stress_report(name: str = typer.Option("v1_ge200_run1")) -> None:
+    """Score the L3 stress test -> reports/ablation_l3_stress.md. No model call."""
+    import json
+
+    from hns.ablation_l3 import stress_report
+
+    r = stress_report(name)
+    print(json.dumps(r["all"], indent=1))
+
+
 @abl_app.command("l3-report")
 def ablation_l3_report(
     name: str = typer.Option("v1_ge200_run1"),

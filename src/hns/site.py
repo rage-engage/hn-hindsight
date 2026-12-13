@@ -133,7 +133,11 @@ def _ablation(name: str) -> dict:
     d_audit = jl(RUNS / "ablation" / name / "D_audit.json")
     l2_audit = jl(RUNS / "ablation" / name / "L2" / "audit_faded.json")
     count = lambda items, key: {v: sum(1 for i in items if i[key] == v) for v in sorted({i[key] for i in items})}
-    return {"l1": t1, "l2": t2, "l3": t3,
+    small, big = ablation_l3.L3_SUBJECTS.split(","), ablation_l3.BIG_SUBJECTS.split(",")
+    l3s = {"all": {k: ablation_l3.arm_stats(name, small + big, k) for k in ("C", "C2", "A", "S", "S2", "R")}}
+    hc = [h[2] for h in ablation_l3.HANDCHECK]
+    l3s["handcheck"] = {k: hc.count(k) for k in ("thread", "real", "unclear")}
+    return {"l1": t1, "l2": t2, "l3": t3, "l3s": l3s,
             "l1_d_audit": count(d_audit["items"], "audit") if d_audit else None,
             "l2_faded_audit": count(l2_audit["items"], "right") if l2_audit else None}
 

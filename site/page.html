@@ -264,6 +264,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
       <section>
         <div class="section-head"><h2>When HN changed its mind</h2><span class="note" id="l3-count"></span></div>
         <p class="note">For each subject, Savant read the three most-discussed threads of every quarter, across all years, and marked the phases of HN's consensus and the flips between them. Each row is one subject on a shared 2006–2026 axis. The thin ticks are flips. Select a row to read the phases and what triggered each flip.</p>
+        <p class="note">This is one reading. Run again with the same prompt, Savant finds a similar shape, often the same sequence of shifts, but only about a quarter of flips land within three months of the first run's and under half within a year. Treat the months as approximate; the How it works tab has the test.</p>
         <div class="card">
           <div class="legend" id="s-legend"></div>
           <div class="strips" id="strips"></div>
@@ -547,8 +548,23 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
       <div class="table-wrap"><table><thead><tr><th>Arm</th><th class="n">Issues</th><th class="n">Full context's issues found</th><th class="n">Same status</th><th class="n">10-yr open issues kept open</th></tr></thead><tbody>
         ${row2("C", "Full context, one call")}${row2("A", "Chunked")}${row2("B", "RAG, handed the issue list")}</tbody></table></div>
       <p>We assumed retrieval couldn't prove that an issue had faded. Where full context said <i>faded</i> and retrieval disagreed, we checked by hand: retrieval was right ${fa.B ?? "–"} times, full context ${fa.C ?? "–"} times. Full context had missed late mentions in a million-token read.</p>
-      ${c && c.a_hold_median_y != null ? `<p><b>Changed its mind.</b> ${c.subjects} subjects, full context against time slices plus a merge. There's no retrieval arm, because "when did opinion flip?" has no query. Chunking does find the moments: ${c["matched_0.25y"]} of full context's ${c.c_flips} flips within three months, where chance would give about ${c["chance_0.25y"]}. But it reports ${c.a_flips} flips in all, and ${Math.round(100 * c.a_reversed_6mo)}% of them reverse within six months. Full context's flips hold a median of ${c.c_hold_median_y} years, and none reverses that fast. Keeping only chunked flips that lasted a year leaves ${c.a_lasting_flips}, and just ${c["a_lasting_matched_0.25y"]} of them are full context's. <b>Which shifts lasted only shows across the whole history.</b> This is where one long call clearly wins.</p>` : ""}
-      <p><b>What we claim.</b> Not that a short-context model can't do any of this. Retrieval reaches old outcomes once it knows what to look for, and it recalls sparse late mentions better. One long call per subject beats time-chunking every time, judges predictions better, and is the only arm we tried that can tell a lasting change of mind from a swing. All the numbers and hand checks are in the repo's reports.</p>`;
+      ${l3StressHtml()}
+      <p><b>What we claim.</b> Not that a short-context model can't do any of this. Retrieval reaches old outcomes once it knows what to look for, and it recalls sparse late mentions better. For the long arc of opinion, a 100K view of all 20 years did as well as the full read. What our tests do support: reading a subject's whole history at once beats reading it in time slices on every task, and one long call judges predictions better than a chunk-then-retrieve pipeline. All the numbers and hand checks are in the repo's reports.</p>`;
+  }
+
+  function l3StressHtml() {
+    const S = AB && AB.l3s;
+    if (!S || !S.all || !S.all.C) return "";
+    const g = S.all, c = g.C, hc = S.handcheck || {}, pc = v => v == null ? "–" : Math.round(100 * v) + "%";
+    const nm = { C2: "Full context, run again", A: "Chunked: ~100K time slices + a merge", S: "All 20 years, random sample to ~100K", S2: "All 20 years, another random sample", R: "All 20 years, search-picked to ~100K" };
+    const row = k => { const x = g[k]; if (!x) return ""; const part = x.have < x.of ? ` <span style="color:var(--muted)">(${x.have} of ${x.of})</span>` : "";
+      return `<tr><td>${nm[k]}${part}</td><td class="n">${x.flips}</td><td class="n">${x.hold.toFixed(1)}</td><td class="n">${pc(x.rev6)}</td><td class="n">${pc(x.agree_3mo)} <span style="color:var(--muted)">(${pc(x.chance_3mo)})</span></td><td class="n">${pc(x.agree_1y)} <span style="color:var(--muted)">(${pc(x.chance_1y)})</span></td></tr>`; };
+    const A = g.A, C2 = g.C2, Sx = g.S, R = g.R;
+    return `<p><b>When did HN change its mind?</b> ${c.of} subjects of 0.5–3.2M tokens, the same instructions six ways. Agreement counts flips in the same direction within three months (or a year) of the main full-context run, as a share of both runs' flips; chance in brackets.</p>
+      <div class="table-wrap"><table><thead><tr><th>Arm</th><th class="n">Flips</th><th class="n">Median years until next flip</th><th class="n">Undone within 6 months</th><th class="n">Agreement ±3 months</th><th class="n">Agreement ±1 year</th></tr></thead><tbody>
+        <tr><td>Full context, one call</td><td class="n">${c.flips}</td><td class="n">${c.hold.toFixed(1)}</td><td class="n">${pc(c.rev6)}</td><td class="n">–</td><td class="n">–</td></tr>
+        ${row("C2")}${row("A")}${row("S")}${row("S2")}${row("R")}</tbody></table></div>
+      ${A && C2 && Sx && R ? `<p>Chunking is what breaks this task: ${pc(A.rev6)} of its flips are undone within six months${hc.thread != null ? `, and in a hand check ${hc.thread} of 12 of those short-lived flips were one or two threads' tone, not HN changing its mind` : ""}. A 100K read of all 20 years doesn't break it. Random or search-picked, it keeps the long shape and agrees with full context about as well as full context agrees with its own rerun (${pc(C2.agree_3mo)} within three months). Full context's exact flip months don't repeat between runs; its shape does. <b>So this task needs the whole timeline in one view, not long context.</b></p>` : ""}`;
   }
 
   function method() {

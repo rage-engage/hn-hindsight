@@ -2,7 +2,7 @@
 
 You score four things: **use of long context, technical execution, usefulness and originality**. You also set a bar: *"If your project would work just as well on a small context model, it won't win."* This page answers each one with evidence you can check. The README explains what the project is, and [JOURNAL.md](JOURNAL.md) records how it was built.
 
-> **Status (Sun Dec 13, 09:45 JST):** All Savant passes are done, including L4 (per-person AI journeys, [reports/l4_journeys.md](reports/l4_journeys.md)). L1–L3 cover 113 subject runs: 991 judged predictions, 1,147 long-running issues and 180 opinion flips. AI Pulse covers 611K AI comments by ~80K people ([reports/ai_pulse.md](reports/ai_pulse.md)). The site is in `site/`. **Ablations on L1, L2 and L3** (§1): full context beats time-chunking everywhere. Retrieval matches it at reaching old outcomes and checking issue status. **Only full context recovers which changes of mind lasted (L3)**, so that's the claim we make, not "a short-context model can't do this". Placeholders are marked ⏳.
+> **Status (Sun Dec 13, 09:45 JST):** All Savant passes are done, including L4 (per-person AI journeys, [reports/l4_journeys.md](reports/l4_journeys.md)). L1–L3 cover 113 subject runs: 991 judged predictions, 1,147 long-running issues and 180 opinion flips. AI Pulse covers 611K AI comments by ~80K people ([reports/ai_pulse.md](reports/ai_pulse.md)). The site is in `site/`. **Ablations on L1, L2 and L3** (§1): full context beats time-chunking everywhere. Retrieval matches it at reaching old outcomes and checking issue status. Which changes of mind lasted (L3) needs the whole history in one view, but a late stress test showed a 100K sample of all 20 years does that as well as full context. So the claims we make are narrower: never read history in time slices, and one long call judges predictions best. Not "a short-context model can't do this". Placeholders are marked ⏳.
 
 ---
 
@@ -15,7 +15,7 @@ The core idea is that **every reasoning step gets one subject's complete history
 | **Judge** | 2.65M tokens: every story with ≥200 points, 2006 → Dec 2026 (78,350 lines), plus a deterministic count table | HN's eras, races and surprises are properties of the whole timeline. A chunk sees one era; retrieval needs a query, and the question is "what's interesting?" |
 | **L1: Did HN call it?** | 0.5–3.3M tokens per subject: every prediction-like comment, every look-back, and the later outcome discussion | A 2013 prediction and the 2020 comment that settles it are years apart. Retrieval *can* bridge that once it's told what to look for (below). Where full context wins is in picking the real forecasts and in finding the ones that failed. |
 | **L2: What was never fixed?** | Up to 3.3M tokens of complaints and requests per subject, all years | We expected absence to need the full history ("a chunk can't tell fixed from not discussed"). **The ablation only partly backs that**: chunking recovers about two thirds of the issues, and retrieval, once handed the issue list, judges status as well as full context (below). |
-| **L3: When did HN change its mind?** | Up to 3.3M tokens: the top threads of every quarter | A flip is a relationship between periods. **The ablation backs this one:** time slices find the moments, but can't tell a lasting change of mind from a swing (below). |
+| **L3: When did HN change its mind?** | Up to 3.3M tokens: the top threads of every quarter | A flip is a relationship between periods, so it needs the whole timeline in one view. **But not 3M tokens of it:** time slices can't tell a lasting change of mind from a swing, while a 100K sample of all 20 years can, about as well as full context (below). |
 | **L4: AI switching journeys** | ~3.4M tokens: the complete 2022 → 2026 AI history of a batch of pseudonymous authors | "Thinking of leaving" (2023) → "came back" (2025), plus implied references ("like I said last year"). |
 
 **Measured on the finished L1 run: how far apart the two ends really were.** There are 991 predictions that Savant judged against later HN comments (27 subjects, inputs of 0.08–3.0M tokens, median 0.96M). For each one, we measured where the prediction and its farthest cited outcome sat **inside the same context**:
@@ -59,7 +59,9 @@ What it shows:
 - **Retrieval doesn't fail at absence the way we assumed.** We checked by hand every case where full context said an issue had *faded* and retrieval said it hadn't. Retrieval was right 8 times and full context 6, with 5 unclear. In the 8, HN was still raising the issue in 2023–2026, and full context had missed those late mentions in a 0.7–1M-token read. In one, retrieval found the comment saying the problem had been fixed. Retrieval's 6 errors all came from treating a merely similar comment as a mention.
 - **So what full context does on L2** is find and merge the issues in one pass. Chunking gets about two thirds of that. Once you have the issue list, retrieval per issue checks status as well or better, because it isn't spreading attention over a million tokens.
 
-**L3 ("when did HN change its mind?") is where long context clearly wins** ([reports/ablation_l3.md](reports/ablation_l3.md)). We ran 6 subjects (AI coding assistants, cloud hosting costs, CSS frameworks, private messengers, VCS migrations, web servers), full context against ~100K time slices plus a merge. There's no retrieval arm, because "when did opinion flip?" has no query to retrieve with.
+**L3 ("when did HN change its mind?") needs the whole timeline in one view, but not long context** ([reports/ablation_l3.md](reports/ablation_l3.md), [stress test](reports/ablation_l3_stress.md)).
+
+We first ran 6 subjects (AI coding assistants, cloud hosting costs, CSS frameworks, private messengers, VCS migrations, web servers), full context against ~100K time slices plus a merge.
 
 | | Full context | Chunked |
 |---|---:|---:|
@@ -72,7 +74,22 @@ What it shows:
 - **But it can't see which ones mattered.** It reports 5× as many flips, and most reverse within months. Each slice sees local weather, and the merge call, which only sees the slices' summaries, can't rebuild the climate.
 - **A simple filter doesn't fix it.** Keep only chunked flips whose new stance lasted a year or more: that leaves 29, and just 5 of them are full context's flips. Which shifts lasted is only visible across the whole history at once.
 
-Caveat: full context isn't ground truth, and its phases are coarse by design. What the chunked pipeline can't produce is that coarse 20-year view itself.
+**Then we tried to break that result** ([reports/ablation_l3_stress.md](reports/ablation_l3_stress.md)). We added 6 bigger subjects (1.7–3.2M tokens), ran full context a second time with the identical prompt, and gave the same instructions two ~100K reads of all 20 years: a random sample of every quarter's comments, and the comments most similar to the subject and to opinions about it (local `bge-small`). Same model, effort and parser. Agreement is two-way: flips in the same direction within the window, as a share of both runs' flips, so extra flips count against an arm.
+
+| Arm (12 subjects) | Flips | Median years until the next flip | Undone within 6 months | Agreement with full context, ±3 months (chance) | ±1 year (chance) |
+|---|---:|---:|---:|---:|---:|
+| **Full context**, one call per subject (0.5–3.2M tokens) | 57 | 2.67 | 0% | – | – |
+| **Full context, run again**: the identical prompt | 58 | 2.67 | 2% | 23% (7%) | 43% (30%) |
+| **Chunked**: ~100K time slices + a merge (12 subjects) | 359 | 0.33 | 58% | 18% (10%) | 25% (22%) |
+| **All 20 years, random sample** to ~100K (1 in 6 to 1 in 33) | 56 | 2.0 | 2% | 23% (7%) | 42% (28%) |
+| **All 20 years, another random sample** (different seed) | 57 | 2.5 | 2% | 26% (7%) | 47% (28%) |
+| **All 20 years, search-picked** to ~100K | 48 | 3.0 | 2% | 23% (6%) | 51% (29%) |
+
+- **Time-chunking is what breaks this task.** 58% of chunked flips are undone within six months. We hand-checked 12 of those short-lived flips against the comments they cite: 9 were one or two threads' tone, or a swing between different products, not HN changing its mind.
+- **A 100K read of the whole history doesn't break it.** Random or search-picked, its flips hold for years, and it agrees with full context as often as full context agrees with itself: 23% of flips within three months for both 100K reads and for the rerun. One soft spot: on the six biggest subjects (1 in 17 to 1 in 33 comments kept), the search-picked read's three-month agreement fell to chance (8%), though its one-year agreement held (49%).
+- **Full context's exact flip months don't repeat.** The rerun keeps the shape (median 2.67 years between flips) and often the same sequence of shifts, but only 23% of flips fall within three months of each other and 43% within a year. On the bigger subjects both runs often round a flip to a January.
+
+So what L3 needs is one view of all 20 years. Time slices can't give that; a 100K sample can. **We no longer claim L3 needs long context.** One reason: the L3 input is already a sample (the three most-discussed threads of each quarter), and the task asks for a coarse shape. We publish the flips on the site as one reading, with this caveat, not as exact dates.
 
 **New to the model: ten AI launches it didn't know** ([reports/new_to_the_model.md](reports/new_to_the_model.md), [reports/jev.md](reports/jev.md), and the site's "New to the model" tab).
 
@@ -104,7 +121,7 @@ It also exposed a flaw in our own pipeline. AI Pulse selected comments with a fi
 **What we claim, then.** Our first pitch was "a short-context model can't do this." Our ablations show that's not true across the board, so we don't claim it. What they do support:
 1. Full context beats time-chunking on every measure we tried.
 2. One long call per subject replaces a multi-stage pipeline (chunk, merge, then retrieve per item) with a single read, and it's better at judgment (L1: picking real forecasts and spotting failures).
-3. **Only full context recovers the long arc** (L3): which changes of mind lasted, rather than every swing.
+3. **Read the whole history at once, never in time slices** (L3). That's what recovers which changes of mind lasted. A 100K sample of all 20 years does it as well as full context, so this is a case against chunking, not for long context.
 4. Retrieval per item beats it at recalling late, sparse mentions (L2).
 
 The best system would likely combine them: a long call to find, judge and shape the history, then targeted retrieval to check status. The Judge hasn't been ablated.

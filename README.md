@@ -18,12 +18,12 @@ It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/c
 >
 > To browse it all, build `site/` with `uv run hns site` and serve the folder. Once the repo is public, GitHub Pages serves it at https://rage-engage.github.io/hn-hindsight/.
 >
-> **Ablations** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md)):
+> **Ablations** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md), [L3 stress test](reports/ablation_l3_stress.md)):
 > - Full context beats time-chunking on everything we measured.
 > - Retrieval matches it at reaching old outcomes (L1) and checking issue status (L2).
-> - **Only full context recovers which changes of mind lasted (L3).** Chunking finds the moments, but 59% of its "flips" reverse within six months; full context's hold a median of 2.6 years.
+> - **Which changes of mind lasted (L3) needs the whole history in one view, not long context.** Chunked reading reports about 6× as many flips (359 against 57) and 58% reverse within six months. A 100K sample of all 20 years keeps the long shape and agrees with full context about as well as full context agrees with its own rerun.
 >
-> So we claim that, and not "a short-context model can't do this". [JUDGES.md](JUDGES.md) §1 has the numbers, and what we got wrong.
+> So we claim less than we set out to: read whole histories, never time slices; one long call judges predictions best. Not "a short-context model can't do this". [JUDGES.md](JUDGES.md) §1 has the numbers, and what we got wrong.
 
 ---
 
@@ -59,11 +59,11 @@ Savant does all the reading and reasoning. Claude Code (Opus 5.5) wrote and ran 
 **Selection, never summaries.** When a subject's history is larger than 3.3M tokens, it's cut down deterministically: keyword and cue matching, then even thinning over time. No model-written summary ever feeds a reasoning step.
 
 **We tested whether it needs long context, and report what we found** ([JUDGES.md](JUDGES.md) §1). We ran the same instructions on time-chunked input (map-reduce), with vector retrieval (local `bge-small` embeddings), and on full context:
-- **Full context beats time-chunking on every task** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md)).
+- **Full context beats time-chunking on every task** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md), [L3 stress test](reports/ablation_l3_stress.md)).
 - **Retrieval matches it at reaching old outcomes (L1) and at checking an issue's status (L2)**, once it's told what to look for. Full context is better at judgment: picking real forecasts, and noticing when they failed.
-- **Only full context recovers which changes of mind lasted (L3).** Chunking finds the moments, but 59% of its flips reverse within six months; full context's flips hold a median of 2.6 years. A filter can't fix that.
+- **Which changes of mind lasted (L3) needs the whole history in one view, but not long context.** 58% of chunked flips reverse within six months, and a filter can't fix that. But a 100K read of all 20 years, random or search-picked, did as well as full context: its flips last, and it agrees with full context within three months (23% random, 23% search-picked) as often as full context agrees with its own rerun (23%).
 
-**What it cost:** 2,727 Savant calls, 429M input tokens and 93M output tokens, for **$86.83 at list price**. That's about $3,470 at Opus 5.5 prices, and all of it ran in the free period ([reports/cost.md](reports/cost.md)).
+**What it cost:** 2,955 Savant calls, 470M input tokens and 95M output tokens, for **$91.61 at list price**. That's about $3,660 at Opus 5.5 prices, and all of it ran in the free period ([reports/cost.md](reports/cost.md)).
 
 ---
 
