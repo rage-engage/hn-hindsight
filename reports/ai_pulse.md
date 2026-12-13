@@ -68,8 +68,11 @@ Switching barely shows up until 2024. In 2026 the biggest flow by far is **Anthr
 
 ## 4. Talk vs. walk
 
-- **Considering a move** (k ≥ 20 per quarter): Anthropic's churn-intent index, people considering leaving divided by tagged current users, peaked at 2.9% in 2026-Q2.
-- **Intent → action**, as an indicative baseline: of 1,316 people who first said they were considering leaving a provider, 1,094 posted about AI again within 180 days. Of those, 655 (60%) then reported a completed switch, called themselves a former user, or reported using the target. The "considering" tag is the weakest in our hand check, so read this as a rough rate.
+**From per-person journeys (L4).** For 2,073 people with switch-related tags, Savant read each person's whole 2022–2026 AI history in one context, under a pseudonym, and tracked their state with each provider ([reports/l4_journeys.md](l4_journeys.md)).
+- 1,051 times someone said they were considering leaving a provider. Only **164 (16%)** later said they had left it, with a median of 60 days between the two. 24 of those who left later came back.
+- Anthropic: 541 considered leaving, 17% left (median 56 days). OpenAI: 260 considered, 14% left (median 129 days).
+
+**Why this differs from the simple tag join** (which said 60%): the join counted anyone who later mentioned using the alternative, even alongside the old provider. The journeys count only an explicit "I left". So most talk of leaving doesn't turn into leaving.
 
 ## 5. Stuck: unhappy but locked in
 

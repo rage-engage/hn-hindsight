@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import re
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -230,3 +231,34 @@ def build() -> dict:
     SITE_JSON.parent.mkdir(parents=True, exist_ok=True)
     SITE_JSON.write_text(json.dumps(data, separators=(",", ":"), default=str))
     return data
+
+
+# ---------------------------------------------------------------- launch markers (AI_PULSE §6)
+
+LAUNCH_INSTRUCTIONS = """Above is every Hacker News story from Nov 2022 to Dec 2026 with at least 100 points whose title names an AI assistant, model, provider or AI coding tool, in time order. Lines: #S <id> | <date> | pts <points> | <title>.
+
+Task: list the launches and events that mattered most to people choosing an AI assistant: major model releases, product launches, pricing or plan-limit changes, big outages, and policy changes that affected users. At most 60, the most consequential first within each year.
+Write one line per event, in time order:
+EVENT | <YYYY-MM-DD> | <provider: openai|anthropic|google|microsoft|meta|mistral|xai|deepseek|qwen|moonshot|amazon|local|other> | <kind: model|product|pricing|outage|policy> | <story id> | <at most 10 words naming the event>
+Use only story ids from the list above, and the story's date. Leave out anything about politics or government. No usernames. Plain text only."""
+
+
+async def launches(http) -> list[dict]:
+    from hns.client import chat
+    from hns.guards import is_political
+    from hns.prompts.p1 import WINDOW_SYSTEM
+
+    text = (OUT / "launch_titles.txt").read_text()
+    ids = {int(x) for x in re.findall(r"^#S (\d+)", text, re.M)}
+    msgs = [{"role": "system", "content": WINDOW_SYSTEM}, {"role": "user", "content": text},
+            {"role": "user", "content": LAUNCH_INSTRUCTIONS}]
+    r = await chat(http, msgs, max_tokens=60_000, reasoning_effort="high", cache_key="aipulse:launches",
+                   est_prompt_tokens=len(text) // 4, meta={"pass": "aipulse", "window": "launches", "label": None})
+    out = []
+    for line in (r.content or "").splitlines():
+        parts = [p.strip() for p in line.strip().split("|")]
+        if len(parts) >= 6 and parts[0] == "EVENT" and parts[4].isdigit() and int(parts[4]) in ids and not is_political(parts[5]):
+            out.append({"date": parts[1], "p": parts[2], "kind": parts[3], "id": int(parts[4]), "what": parts[5]})
+    (OUT / "launches_raw.txt").write_text(r.content or "")
+    (ROOT / "site" / "data" / "launches.json").write_text(json.dumps(out))
+    return out

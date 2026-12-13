@@ -2,7 +2,7 @@
 
 You score four things: **use of long context, technical execution, usefulness and originality**. You also set a bar: *"If your project would work just as well on a small context model, it won't win."* This page answers each one with evidence you can check. The README explains what the project is, and [JOURNAL.md](JOURNAL.md) records how it was built.
 
-> **Status (Sat Dec 12, 21:42 JST):** L1, L2 and L3 are done for all 113 subject runs: 991 judged predictions, 1,147 long-running issues and 180 opinion flips. See [reports/l1_did_hn_call_it.md](reports/l1_did_hn_call_it.md), the hand audit in [reports/l1_audit.md](reports/l1_audit.md), and the browsable page in `site/`. The first ablation results are in ([reports/ablation.md](reports/ablation.md)). **The ablations (L1 and L2) don't support "a short-context model can't do this", so we don't claim it** (§1). Full context beats time-chunking everywhere. On L1 it's better than retrieval at judgment. On L2, retrieval handed the issue list checks status as well or better. Placeholders are marked ⏳.
+> **Status (Sun Dec 13, 09:45 JST):** All Savant passes are done, including L4 (per-person AI journeys, [reports/l4_journeys.md](reports/l4_journeys.md)). L1–L3 cover 113 subject runs: 991 judged predictions, 1,147 long-running issues and 180 opinion flips. AI Pulse covers 611K AI comments by ~80K people ([reports/ai_pulse.md](reports/ai_pulse.md)). The site is in `site/`. **Ablations on L1, L2 and L3** (§1): full context beats time-chunking everywhere. Retrieval matches it at reaching old outcomes and checking issue status. **Only full context recovers which changes of mind lasted (L3)**, so that's the claim we make, not "a short-context model can't do this". Placeholders are marked ⏳.
 
 ---
 
@@ -15,7 +15,7 @@ The core idea is that **every reasoning step gets one subject's complete history
 | **Judge** | 2.65M tokens: every story with ≥200 points, 2006 → Dec 2026 (78,350 lines), plus a deterministic count table | HN's eras, races and surprises are properties of the whole timeline. A chunk sees one era; retrieval needs a query, and the question is "what's interesting?" |
 | **L1: Did HN call it?** | 0.5–3.3M tokens per subject: every prediction-like comment, every look-back, and the later outcome discussion | A 2013 prediction and the 2020 comment that settles it are years apart. Retrieval *can* bridge that once it's told what to look for (below). Where full context wins is in picking the real forecasts and in finding the ones that failed. |
 | **L2: What was never fixed?** | Up to 3.3M tokens of complaints and requests per subject, all years | We expected absence to need the full history ("a chunk can't tell fixed from not discussed"). **The ablation only partly backs that**: chunking recovers about two thirds of the issues, and retrieval, once handed the issue list, judges status as well as full context (below). |
-| **L3: When did HN change its mind?** | Up to 3.3M tokens: the top threads of every quarter | A flip is a relationship between periods. It isn't in any single chunk. |
+| **L3: When did HN change its mind?** | Up to 3.3M tokens: the top threads of every quarter | A flip is a relationship between periods. **The ablation backs this one:** time slices find the moments, but can't tell a lasting change of mind from a swing (below). |
 | **L4: AI switching journeys** | ~3.4M tokens: the complete 2022 → 2026 AI history of a batch of pseudonymous authors | "Thinking of leaving" (2023) → "came back" (2025), plus implied references ("like I said last year"). |
 
 **Measured on the finished L1 run: how far apart the two ends really were.** There are 991 predictions that Savant judged against later HN comments (27 subjects, inputs of 0.08–3.0M tokens, median 0.96M). For each one, we measured where the prediction and its farthest cited outcome sat **inside the same context**:
@@ -59,12 +59,28 @@ What it shows:
 - **Retrieval doesn't fail at absence the way we assumed.** We checked by hand every case where full context said an issue had *faded* and retrieval said it hadn't. Retrieval was right 8 times and full context 6, with 5 unclear. In the 8, HN was still raising the issue in 2023–2026, and full context had missed those late mentions in a 0.7–1M-token read. In one, retrieval found the comment saying the problem had been fixed. Retrieval's 6 errors all came from treating a merely similar comment as a mention.
 - **So what full context does on L2** is find and merge the issues in one pass. Chunking gets about two thirds of that. Once you have the issue list, retrieval per issue checks status as well or better, because it isn't spreading attention over a million tokens.
 
-**What we claim, then.** Our first pitch was "a short-context model can't do this." Our own ablations don't support that for L1 or L2, so we don't claim it. What they do support:
+**L3 ("when did HN change its mind?") is where long context clearly wins** ([reports/ablation_l3.md](reports/ablation_l3.md)). We ran 6 subjects (AI coding assistants, cloud hosting costs, CSS frameworks, private messengers, VCS migrations, web servers), full context against ~100K time slices plus a merge. There's no retrieval arm, because "when did opinion flip?" has no query to retrieve with.
+
+| | Full context | Chunked |
+|---|---:|---:|
+| Flips reported | 32 | 175 |
+| Full context's flips also found, within ±3 months | – | 26 (chance, from shuffled dates: 12) |
+| Median time until the next flip | 2.6 years | 4 months |
+| Flips reversed within 6 months | 0% | 59% |
+
+- **Chunking finds the moments.** 26 of full context's 32 flips have a chunked flip in the same direction within three months, against 12 by chance.
+- **But it can't see which ones mattered.** It reports 5× as many flips, and most reverse within months. Each slice sees local weather, and the merge call, which only sees the slices' summaries, can't rebuild the climate.
+- **A simple filter doesn't fix it.** Keep only chunked flips whose new stance lasted a year or more: that leaves 29, and just 5 of them are full context's flips. Which shifts lasted is only visible across the whole history at once.
+
+Caveat: full context isn't ground truth, and its phases are coarse by design. What the chunked pipeline can't produce is that coarse 20-year view itself.
+
+**What we claim, then.** Our first pitch was "a short-context model can't do this." Our ablations show that's not true across the board, so we don't claim it. What they do support:
 1. Full context beats time-chunking on every measure we tried.
 2. One long call per subject replaces a multi-stage pipeline (chunk, merge, then retrieve per item) with a single read, and it's better at judgment (L1: picking real forecasts and spotting failures).
-3. Retrieval per item beats it at recalling late, sparse mentions.
+3. **Only full context recovers the long arc** (L3): which changes of mind lasted, rather than every swing.
+4. Retrieval per item beats it at recalling late, sparse mentions (L2).
 
-The best system would likely combine them: a long call to find and judge, then targeted retrieval to check status. ⏳ The Judge and L3 haven't been ablated.
+The best system would likely combine them: a long call to find, judge and shape the history, then targeted retrieval to check status. The Judge hasn't been ablated.
 
 **Where long context isn't used, we say so.** The AI Ledger (per-comment AI usage) and the story labels are local tagging over 40–150K-token inputs. They feed the charts. The reasoning that makes the project long-context happens in the Judge and in L1–L4.
 

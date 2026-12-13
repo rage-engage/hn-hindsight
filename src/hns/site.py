@@ -104,6 +104,40 @@ def _l3(name: str, subjects: dict[str, str], safe: set[str]) -> dict:
     return {"subjects": out, "dropped": dropped}
 
 
+def _ablation(name: str) -> dict:
+    """Totals of the L1, L2 and L3 ablations and their hand checks (re-scored here, no model call)."""
+    from hns import ablation, ablation_l2, ablation_l3
+    from hns.config import ROOT, RUNS
+
+    l1 = ablation.score(name, ablation.ABL_SUBJECTS.split(","))
+    t1 = {}
+    for k in "CABDE":
+        xs = [r[k] for r in l1.values() if r.get(k)]
+        if xs:
+            t1[k] = {"judged": sum(x["judged"] for x in xs), "ge5y": sum(x["ge5y"] for x in xs)}
+            if k != "C":
+                t1[k] |= {"c_long": sum(x["full_long_5y"] for x in xs), "c_long_kept": sum(x["full_long_5y_kept"] for x in xs),
+                          "c_false": sum(x["c_false"] for x in xs), "c_false_same": sum(x["c_false_same"] for x in xs)}
+            mix = {v: sum(x["mix"][v] for x in xs) for v in ("came_true", "partly", "came_false")}
+            t1[k]["false_share"] = round(mix["came_false"] / max(1, sum(mix.values())), 3)
+    l2 = ablation_l2.score(name, ablation_l2.L2_SUBJECTS.split(","))
+    t2 = {"C": {"issues": sum(r["C"]["issues"] for r in l2.values())}}
+    for k in "AB":
+        xs = [r[k] for r in l2.values() if r.get(k)]
+        t2[k] = {kk: sum(x[kk] for x in xs) for kk in ("issues", "matched", "c_issues", "status_same", "c_long_open", "c_long_open_same")}
+    l3 = ablation_l3.score(name, ablation_l3.L3_SUBJECTS.split(","))
+    done3 = [r for k, r in l3.items() if not k.startswith("_") and r.get("A") and "matched" in r["A"]]
+    t3 = {"subjects": len(done3), "c_flips": sum(r["A"]["c_flips"] for r in done3), "matched": sum(r["A"]["matched"] for r in done3),
+          "a_flips": sum(r["A"]["flips"] for r in done3)} | l3.get("_extras", {}) if done3 else None
+    jl = lambda p: json.loads(p.read_text()) if p.exists() else None
+    d_audit = jl(RUNS / "ablation" / name / "D_audit.json")
+    l2_audit = jl(RUNS / "ablation" / name / "L2" / "audit_faded.json")
+    count = lambda items, key: {v: sum(1 for i in items if i[key] == v) for v in sorted({i[key] for i in items})}
+    return {"l1": t1, "l2": t2, "l3": t3,
+            "l1_d_audit": count(d_audit["items"], "audit") if d_audit else None,
+            "l2_faded_audit": count(l2_audit["items"], "right") if l2_audit else None}
+
+
 def build(catalog: Path, name: str) -> dict:
     cat = json.loads(catalog.read_text())
     subjects = {s["subject_id"]: s["name"] for s in cat["subjects"]}
@@ -150,6 +184,7 @@ def build(catalog: Path, name: str) -> dict:
 
     data = SITE / "data"
     data.mkdir(parents=True, exist_ok=True)
+    (data / "ablation.json").write_text(json.dumps(_ablation(name), separators=(",", ":")))
     (data / "meta.json").write_text(json.dumps(meta, separators=(",", ":")))
     (data / "l1.json").write_text(json.dumps({"subjects": l1_subs, "preds": preds}, separators=(",", ":")))
     (data / "l2.json").write_text(json.dumps(l2, separators=(",", ":")))

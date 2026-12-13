@@ -8,14 +8,20 @@ This repo reads Hacker News from its first story (Oct 2006) to Dec 10, 2026. Tha
 
 It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/contextmax). #BuiltWithSavant
 
-> **Status (Sat Dec 12, 18:30 JST):** L1, L2 and L3 are done:
+> **Status (Sun Dec 13):** all Savant passes are done.
 > - **991** judged predictions ([report](reports/l1_did_hn_call_it.md), [hand audit](reports/l1_audit.md));
 > - **1,147** long-running issues, of which **17** are marked fixed;
-> - **180** opinion flips across 39 subjects.
+> - **180** opinion flips across 39 subjects;
+> - **AI Pulse:** 611K AI comments by ~80K people, Nov 2022 → Dec 2026 ([report](reports/ai_pulse.md), [hand check](reports/ai_pulse_audit.md)). Per-person journeys for 2,073 people ([L4](reports/l4_journeys.md)): only 16% of people who said they were considering leaving a provider later said they left.
 >
-> To browse it all, build `site/` with `uv run hns site`. Topic labels are done. The AI Ledger is still running.
+> To browse it all, build `site/` with `uv run hns site` and serve the folder.
 >
-> **Ablations** (L1: [report](reports/ablation.md); L2: [report](reports/ablation_l2.md)): full context beats time-chunking on everything we measured. It does **not** beat retrieval across the board. Retrieval reaches old outcomes once it's told what to look for, and on L2 it checked issue status as well or better. Where full context won was judgment: picking real forecasts and spotting failed ones. So we don't claim "a short-context model can't do this". [JUDGES.md](JUDGES.md) §1 has the numbers and what we got wrong.
+> **Ablations** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md)):
+> - Full context beats time-chunking on everything we measured.
+> - Retrieval matches it at reaching old outcomes (L1) and checking issue status (L2).
+> - **Only full context recovers which changes of mind lasted (L3).** Chunking finds the moments, but 59% of its "flips" reverse within six months; full context's hold a median of 2.6 years.
+>
+> So we claim that, and not "a short-context model can't do this". [JUDGES.md](JUDGES.md) §1 has the numbers, and what we got wrong.
 
 ---
 

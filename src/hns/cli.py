@@ -594,6 +594,128 @@ def ablation_l2_report(
     print(json.dumps(score(name, subjects.split(",")), indent=1, default=str))
 
 
+@abl_app.command("l3-run")
+def ablation_l3_run(
+    name: str = typer.Option("v1_ge200_run1"),
+    subjects: str = typer.Option("ai-coding-assistants,cloud-hosting-costs,css-frameworks,privacy-messengers,vcs-migrations,web-servers"),
+    effort: str = typer.Option("high"),
+    concurrency: int = typer.Option(1),
+    inflight: float = typer.Option(1.0e6),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    """L3 ablation: chunked map-reduce (A3) against full context. Resumable."""
+    import asyncio
+    import json
+    import time
+    from datetime import datetime
+
+    from hns.ablation_l3 import plan, run_chunked
+    from hns.client import new_http
+    from hns.runner import Limiter
+
+    subs = subjects.split(",")
+    p = plan(name, subs)
+    a = sum(v["A_calls"] for v in p.values())
+    est_in = sum(v["est_tokens"] for v in p.values()) * 1.05
+    print(f"ablation L3 {name}: {len(subs)} subjects, arm A ≈{a} calls, ≈{est_in / 1e6:.1f}M input, "
+          f"≈${est_in / 1e6 * 0.10 + a * 15_000 / 1e6 * 0.50:.2f} list", flush=True)
+    print(json.dumps(p), flush=True)
+    if dry_run:
+        return
+
+    async def main():
+        lim = Limiter(concurrency=concurrency, inflight_tokens=inflight)
+        async with new_http(timeout_s=3600) as http:
+            async def go(s):
+                t0 = time.monotonic()
+                try:
+                    r = await run_chunked(http, lim, name, s, effort)
+                    print(f"{datetime.now():%H:%M:%S} done L3 A {s}: {len(r['rows'])} rows ({(time.monotonic() - t0) / 60:.0f} min)", flush=True)
+                except Exception as e:
+                    print(f"{datetime.now():%H:%M:%S} FAIL L3 A {s}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+            await asyncio.gather(*(go(s) for s in subs))
+
+    asyncio.run(main())
+
+
+@abl_app.command("l3-report")
+def ablation_l3_report(
+    name: str = typer.Option("v1_ge200_run1"),
+    subjects: str = typer.Option("ai-coding-assistants,cloud-hosting-costs,css-frameworks,privacy-messengers,vcs-migrations,web-servers"),
+) -> None:
+    """Score the L3 ablation -> reports/ablation_l3.md. No model call."""
+    import json
+
+    from hns.ablation_l3 import score
+
+    print(json.dumps(score(name, subjects.split(",")), indent=1))
+
+
+l4_app = typer.Typer(no_args_is_help=True, help="L4: AI switching journeys, one context per batch of pseudonymous commenters.")
+app.add_typer(l4_app, name="l4")
+
+
+@l4_app.command("build")
+def l4_build() -> None:
+    """Pack the cohort's complete AI histories into shards under data/l4/ (no model call)."""
+    import json
+
+    from hns.l4 import build
+
+    print(json.dumps(build()))
+
+
+@l4_app.command("run")
+def l4_run(
+    effort: str = typer.Option("high"),
+    concurrency: int = typer.Option(10),
+    inflight: float = typer.Option(16e6),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    """Run every shard not yet done. Resumable."""
+    import asyncio
+    import json
+    import time
+    from datetime import datetime
+
+    from hns.client import new_http
+    from hns.l4 import OUT, run_shard
+    from hns.runner import Limiter
+
+    meta = json.loads((OUT / "shards" / "index.json").read_text())
+    todo = [m for m in meta if not (OUT / "out" / f"s{m['shard']:02d}.json").exists()]
+    est = sum(m["est_tokens"] for m in todo)
+    print(f"l4: {len(todo)} of {len(meta)} shards to run, {sum(m['authors'] for m in todo)} people, ≈{est / 1e6:.1f}M input, "
+          f"≈${est / 1e6 * 0.10 + len(todo) * 60_000 / 1e6 * 0.50:.2f} list (60K output per shard assumed)", flush=True)
+    if dry_run:
+        return
+
+    async def main():
+        lim = Limiter(concurrency=concurrency, inflight_tokens=inflight)
+        async with new_http(timeout_s=3600) as http:
+            async def go(m):
+                t0 = time.monotonic()
+                try:
+                    o = await run_shard(http, lim, m["shard"], effort)
+                    print(f"{datetime.now():%H:%M:%S} done L4 s{m['shard']:02d}: {len(o['transitions'])} transitions, "
+                          f"{len(o['summaries'])} summaries, parse {o['parse']} ({(time.monotonic() - t0) / 60:.0f} min)", flush=True)
+                except Exception as e:
+                    print(f"{datetime.now():%H:%M:%S} FAIL L4 s{m['shard']:02d}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+            await asyncio.gather(*(go(m) for m in todo))
+
+    asyncio.run(main())
+
+
+@l4_app.command("report")
+def l4_report() -> None:
+    """Aggregate the journeys (k >= 20 per number) -> site/data/l4.json. No model call."""
+    import json
+
+    from hns.l4 import aggregate
+
+    print(json.dumps(aggregate(), indent=1, default=str))
+
+
 @app.command("aipulse")
 def aipulse_cmd() -> None:
     """AI Pulse aggregates from the AI Ledger (k >= 20 per published cell) -> site/data/aipulse.json. No model call."""
@@ -603,6 +725,24 @@ def aipulse_cmd() -> None:
     t = d["totals"]
     print(f"aipulse: {t['mentions']:,} provider mentions in {t['comments']:,} comments by {t['authors']:,} hashed authors, "
           f"{t['first']} -> {t['last']}; providers with >= {d['k_min']} current users: {', '.join(d['providers'])}")
+
+
+@app.command("aipulse-launches")
+def aipulse_launches_cmd() -> None:
+    """One Savant call over AI-titled 100+ point stories -> site/data/launches.json (launch markers)."""
+    import asyncio
+
+    from hns.aipulse import launches
+    from hns.client import new_http
+
+    async def main():
+        async with new_http() as http:
+            return await launches(http)
+
+    ev = asyncio.run(main())
+    print(f"launches: {len(ev)} events")
+    for e in ev[:80]:
+        print(f"  {e['date']} {e['p']:10s} {e['kind']:8s} {e['what']}")
 
 
 @app.command("ai-select")

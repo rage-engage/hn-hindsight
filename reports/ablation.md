@@ -1,6 +1,6 @@
 # Ablation: does L1 need long context?
 
-Generated 2026-12-12 10:19 UTC by `hns ablation report` (no model call). Run `v1_ge200_run1`.
+Generated 2026-12-13 02:19 UTC by `hns ablation report` (no model call). Run `v1_ge200_run1`.
 
 The same L1 task (find the predictions in a subject's history, judge each against what HN said later, and cite the later comments) ran three ways on the same subjects, with the same model, effort and output format:
 

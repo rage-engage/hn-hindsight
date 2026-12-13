@@ -52,16 +52,17 @@ No usernames. Plain text only."""
 
 # ------------------------------------------------------------------ dossier
 
-def load(name: str, sid: str) -> tuple[str, list[Unit], float, str]:
-    """Header block (subject line + yearly counts + section line), units, est tokens per char, last date."""
-    p = DOSSIERS / name / "L2" / f"{sid}.txt"
+def load(name: str, sid: str, task: str = "L2") -> tuple[str, list[Unit], float, str]:
+    """Header block (subject line + yearly counts + section line), units, est tokens per char, last date.
+    L2 and L3 dossiers share this layout."""
+    p = DOSSIERS / name / task / f"{sid}.txt"
     text = p.read_text()
     tpc = json.loads(p.with_suffix(".json").read_text())["est_tokens"] / len(text)
     head, units, title, pend, body = [], [], "", [], False
     for line in text.splitlines():
         if not body:
             head.append(line)
-            body = line.startswith("## Comments")
+            body = line.startswith("## ") and not line.startswith("## Yearly")
             continue
         if _T.match(line):
             title, pend = line, []

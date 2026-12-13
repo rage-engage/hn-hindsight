@@ -17,7 +17,7 @@ Numbers are as measured at the time written (first version Fri Dec 11 16:45 JST;
 |---|---|---|
 | Concurrent requests | 10 per org | **Confirmed.** In a ramp test with 16 calls at once, 10 ran and 6 got `429 Concurrent requests limit exceeded` |
 | Input tokens per minute | 5M per org, resets each clock minute | **Confirmed, and cached tokens count.** We warmed a 1M prefix and fired 9 calls: 4 ran, all fully cached, and 5 got `429 Input tokens per minute limit exceeded`. Caching cuts cost, not throughput |
-| Input tokens in flight | 5M | Not hit directly. We sized windows (500K × 9 calls) to stay under it |
+| Input tokens in flight | 5M | **Confirmed, Dec 13, by our own mistake.** We raised our client's in-flight cap to 16M for the L4 run. Calls beyond ~5M of open input got `429 Concurrent input tokens limit exceeded`, and 6 retries over ~3 min didn't help, because the accepted calls held the budget for 15+ minutes. The refused batches were rerun under a 4.5M cap |
 | Output tokens per minute | 500K | Never close. Our account-wide peak was ~46K/min (see §3) |
 | Requests per minute | 250 | Never close |
 | Context | 4,194,304 tokens; input + `max_tokens` must fit | Largest input: 2.79M tokens (L3 editor-wars), fine |
@@ -134,6 +134,7 @@ That's **~2.3–2.7M output tokens per hour** for the whole account. With 10 con
 - **Big combined outputs drop whole sections at random.** One call asked for labels, entities, predictions, retrospectives and complaints on a 500K window. Across 10 runs, complaints came back empty 7 times, all entities once, and all predictions once. Focused calls don't do this.
 - **Verbose per-item JSON lowers coverage.** The full AI Ledger record (12 fields per provider) covered **10–23%** of candidate comments, at ~850 output tokens per record. Minimal text lines covered **88%** at ~77 tokens.
 - **It refuses to fabricate.** Asked to pick 20–40 "races" from 75K raw story titles, it returned empty lists and explained it couldn't count mentions by eye without making numbers up. With a deterministic count table it produced grounded races. That's the behavior you want.
+- **It limits how much it will write in one reply, and says so.** In L4 (per-person AI journeys, ~1M tokens holding 70–150 people per call), coverage varied from 24% to 86% of the people in a batch. One batch stopped partway with an explicit note: it wasn't covering the rest, wouldn't pad with guessed dates and ids, and asked for batches of 10–20. Another declined the whole batch after 83 reasoning tokens ("I can't do this one… exact counting and tracking of state changes across 69 long comment histories"). Asking for one summary line per person helped a little. Batches of at most 40 people (~300K tokens) fixed it. That's honest behavior, but it caps per-call output for many-item tasks, so we check coverage in code and retry low-coverage batches.
 - **Token count calibration:** our tiktoken `o200k_base` estimate ÷ Savant's `prompt_tokens` = **0.977–0.980**, stable over 37 calls.
 
 ## 7. What this meant for the design
@@ -168,6 +169,7 @@ That's **~2.3–2.7M output tokens per hour** for the whole account. With 10 con
 | We first wrote "reasoning streams if you drop the JSON schema" | Not true: it streams in only ~28% of calls without a schema (§4) | Corrected here and in the docs |
 | The ablation called `enc(text)` instead of `enc().encode_ordinary(text)` | Every arm crashed before its first API call, and it went unnoticed for 7 h | Fixed; smoke-test the full call path before a long run |
 | The ablation scorer globbed `b*.json` for batch outputs | It also matched its own `batches.json`, so a finished RAG arm read as unfinished on a re-score | Glob `b[0-9]*.json`. Caught before any wrong number was published |
+| We set the L4 run's in-flight cap to 16M tokens, ignoring the documented 5M limit (§1) | About half the L4 batches were refused with 429 and had to be rerun | Back to a 4.5M cap; the limiter's default exists for this reason |
 | Next jobs weren't chained to start automatically | 4 slots idle 08:10–11:02 and again 17:29–18:22 Dec 12 (about 4 h) | Queue the follow-on job before the current one ends |
 
 ---

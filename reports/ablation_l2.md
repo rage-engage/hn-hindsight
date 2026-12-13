@@ -1,6 +1,6 @@
 # Ablation: does L2 ("what was never fixed?") need long context?
 
-Generated 2026-12-12 12:42 UTC by `hns ablation l2-report` (no model call). Run `v1_ge200_run1`.
+Generated 2026-12-13 02:19 UTC by `hns ablation l2-report` (no model call). Run `v1_ge200_run1`.
 
 The same L2 task (merge a subject's complaints and requests into canonical issues, with first seen, last seen and status) ran three ways:
 

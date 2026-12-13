@@ -24,6 +24,7 @@ from hns.config import RUNS
 from hns.passes.longctx import DOSSIERS, L1_INSTRUCTIONS, OUT as LC_OUT, parse
 
 OUT = RUNS / "ablation"
+ABL_SUBJECTS = "vcs-migrations,cloud-hosting-costs,sqlite-everywhere,open-weight-models"
 CHUNK_EST = 95_000          # est (o200k) tokens per slice, ~100K real
 RAG_PER_PRED = 16_000       # est tokens of retrieved comments per prediction
 RAG_CALL = 95_000           # est tokens per RAG call
