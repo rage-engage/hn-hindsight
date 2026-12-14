@@ -1,7 +1,7 @@
 # Publishes site/ (static HTML + JSON, no build step) to GitHub Pages:
 # https://rage-engage.github.io/hn-hindsight/
-# Skipped while the repo is private (Pages needs a public repo on this plan).
-# One-time setup after going public: Settings → Pages → Source: "GitHub Actions".
+# Skipped if the repo is private (Pages needs a public repo on this plan).
+# Pages source: "GitHub Actions" (Settings → Pages), set when the repo went public on 2026-12-15.
 name: pages
 
 on:
