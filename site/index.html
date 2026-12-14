@@ -29,6 +29,7 @@
   --st-open: #c2410c; --st-recur: #a16207; --st-faded: #6b7280; --st-fixed: #15803d;
   --s-enth: #1757ac; --s-pos: #6aabf1; --s-mix: #c9c9c9; --s-skep: #f4a3a3; --s-neg: #ec4647; --s-dism: #a61e1f; --track: #eef0f4;
   --p1: #257de0; --p2: #f47230; --p3: #00b894; --p4: #f2a600; --p5: #ee7fac; --p6: #008a17; --grid: #e9ecf1;
+  --paper: #ffffff;
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -193,6 +194,15 @@ ul.list.single li { grid-template-columns: minmax(0, 1fr); }
 .callout b { color: var(--ink); }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; }
 footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--muted); font-size: 13px; display: grid; gap: 6px; }
+footer .egg { justify-self: end; display: inline-flex; opacity: .5; border-radius: 6px; background: var(--paper); padding: 2px 6px; }
+footer .egg img { height: 34px; width: auto; }
+footer .egg:hover, footer .egg:focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { footer .egg { transition: opacity .2s, transform .4s; } footer .egg:hover { transform: translateX(8px); } }
+.pe-art { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; display: grid; place-items: center; padding: 10px; }
+.pe-art img { width: 100%; max-height: 340px; object-fit: contain; }
+.pe-verdict { font-family: var(--font-display); font-size: 19px; line-height: 1.35; max-width: 62ch; margin: 0; }
+blockquote.pe-q { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); display: grid; gap: 4px; }
+blockquote.pe-q p { margin: 0; font-size: 16px; }
 @media (prefers-reduced-motion: no-preference) { .rail button, .chip, .btn { transition: background-color .12s, border-color .12s; } }
 @media (max-width: 640px) {
   #nt-overview thead { display: none }
@@ -355,11 +365,37 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
     <div id="v-how-it-works" hidden>
       <section class="prose" id="method"></section>
     </div>
+
+    <div id="v-pelican" hidden>
+      <section>
+        <div class="eyebrow">You found the easter egg</div>
+        <h2>The pelican test</h2>
+        <p class="lede" id="pe-lede"></p>
+        <div class="two" id="pe-draw" style="align-items:start"></div>
+      </section>
+      <section>
+        <h2>How often HN brings it up</h2>
+        <p class="note" id="pe-count-note"></p>
+        <div class="card" id="pe-chart"></div>
+        <div class="table-wrap" id="pe-launches"></div>
+      </section>
+      <section>
+        <h2>The story, as HN told it</h2>
+        <p class="note">Savant's reading of all of it, in one call. Every line links to the comments behind it.</p>
+        <p class="pe-verdict" id="pe-verdict"></p>
+        <ul class="list" id="pe-story"></ul>
+        <div class="table-wrap" id="pe-launch-lines"></div>
+      </section>
+      <section><div class="two" id="pe-more"></div></section>
+      <section id="pe-quotes"></section>
+      <section><p class="note" id="pe-foot"></p></section>
+    </div>
   </main>
 
   <footer>
     <div>Built with SubQ Savant (<span class="mono">subq-savant-1.4</span>, 4M-token context). Harness by Claude Code. <span id="built"></span></div>
     <div>Data: open-index/hacker-news (ODC-By) and the official Hacker News API. Comments © their authors. No usernames are shown, and politics is excluded by design.</div>
+    <a href="#pelican" class="egg" aria-label="A pelican riding a bicycle" title="?"><img src="pelican_cold.svg" alt=""></a>
   </footer>
 </div>
 <div id="tip" hidden></div>
@@ -760,6 +796,45 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
   let NT = null; const ntSt = { s: null };
   const VERDICT = { unknown: ["said UNKNOWN", "var(--st-fixed)"], wrong: ["made it up", "var(--v-false)"],
     vague: ["vague guess from the name", "var(--st-faded)"], knew: ["knew it", "var(--accent)"] };
+  let PE;
+  function pelican() {
+    if (!PE) { $("v-pelican").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns pelican run</span>.</p>`; return; }
+    const ev = r => (r.ev || []).slice(0, 5).map(e => `<a href="${item(e[0])}" target="_blank" rel="noopener">${ym(e[1].slice(0, 7))}</a>`).join(" ");
+    const by = k => PE.rows.filter(r => r.k === k);
+    const f = (r, i) => esc(r.f[i] || "");
+    const cost = PE.usage.reduce((a, u) => a + (u.list_cost || 0), 0);
+    $("pe-lede").innerHTML = `People ask each new model to “${esc(PE.prompt)}”, and Hacker News judges the drawing. Savant read all ${PE.items.toLocaleString()} stories and comments about it since ${ym(PE.since.slice(0, 7))}, about ${Math.round(PE.est_tokens / 1000)}K tokens, in one call. Then it drew its own pelican twice: cold, and after reading every critique.`;
+    const art = (src, title, note, extra) => `<div class="card" style="display:grid;gap:10px;align-content:start"><h3>${title}</h3>${src ? `<div class="pe-art"><img src="${src}" alt="Savant's SVG of a pelican riding a bicycle: ${title.toLowerCase()}"></div>` : `<p class="empty">No drawing.</p>`}<p class="note">${note}</p>${extra || ""}</div>`;
+    const fixes = PE.fixes.length ? `<ul class="list single">${PE.fixes.map(r => `<li><div><p class="claim">${f(r, 0)}</p><div class="meta">${ev(r)}</div></div></li>`).join("")}</ul>` : "";
+    $("pe-draw").innerHTML = art(PE.svgs.cold, "Cold", "The classic prompt and nothing else.")
+      + art(PE.svgs.read, "After reading HN", `The same prompt, after all ${PE.items.toLocaleString()} stories and comments. First it listed what it would fix:`, fixes);
+    // items per quarter
+    const Q = PE.quarters, W = 1000, H = 200, l = 46, r0 = 12, t = 10, b = 28, mx = Math.max(1, ...Q.map(q => q.stories + q.comments)), bw = (W - l - r0) / Q.length;
+    let g = "";
+    for (const v of [0, 0.5, 1]) { const y = t + (1 - v) * (H - t - b); g += `<line class="gl" x1="${l}" x2="${W - r0}" y1="${y}" y2="${y}"/><text x="${l - 8}" y="${y + 4}" text-anchor="end">${Math.round(v * mx)}</text>`; }
+    Q.forEach((q, i) => { const v = q.stories + q.comments, hgt = v / mx * (H - t - b), x = l + i * bw + 3;
+      g += `<rect x="${x.toFixed(1)}" y="${(H - b - hgt).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${hgt.toFixed(1)}" rx="4" style="fill:var(--accent)" data-tip="${q.q}: ${q.stories} stories, ${q.comments} comments"/>`
+        + `<text x="${(x + bw / 2 - 3).toFixed(1)}" y="${H - 8}" text-anchor="middle">${q.q.slice(5)} ’${q.q.slice(2, 4)}</text>`; });
+    $("pe-chart").innerHTML = `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Hacker News stories and comments about the pelican test, per quarter">${g}</svg>`;
+    const Y = PE.launch_threads_by_year;
+    $("pe-count-note").innerHTML = `Stories and comments that mention a pelican and a bicycle, per quarter (the last quarter runs to Dec 10). Of the big AI model launch threads on this site's timeline, the share with at least one pelican comment: ${Object.entries(Y).map(([y, v]) => `<b>${y}</b> ${v.with_pelican} of ${v.launches}`).join(" · ")}.`;
+    $("pe-launches").innerHTML = `<table><thead><tr><th>Launch thread</th><th>Date</th><th class="n">Pelican comments</th></tr></thead><tbody>${
+      PE.top_launch_threads.map(x => `<tr><td><a href="${item(x.id)}" target="_blank" rel="noopener">${esc(x.what)}</a></td><td>${ym(x.date.slice(0, 7))}</td><td class="n">${x.pelican_comments}</td></tr>`).join("")}</tbody></table>`;
+    // the story
+    const v = by("VERDICT")[0];
+    $("pe-verdict").textContent = v ? v.f[0] : "";
+    const span = s => { const [a, z] = String(s || "").split(".."); return a && z ? `${ym(a)}<br>to ${ym(z)}` : a ? ym(a) : ""; };
+    $("pe-story").innerHTML = [...by("ORIGIN"), ...by("PHASE")].map(r => `<li><div class="mono meta">${span(r.f[0])}</div><div><p class="claim">${f(r, 1)}</p><div class="meta">${ev(r)}</div></div></li>`).join("");
+    const L = by("LAUNCH").sort((a, b) => String(a.f[1]).localeCompare(String(b.f[1])));
+    $("pe-launch-lines").innerHTML = L.length ? `<table><thead><tr><th>Model</th><th>When</th><th>What HN said about its pelican</th><th>Sources</th></tr></thead><tbody>${
+      L.map(r => `<tr><td><b>${f(r, 0)}</b></td><td>${r.f[1] ? ym(r.f[1]) : ""}</td><td>${f(r, 2)}</td><td class="meta">${ev(r)}</td></tr>`).join("")}</tbody></table>` : "";
+    const card = (title, rows, i) => `<div class="card" style="display:grid;gap:6px;align-content:start"><h3>${title}</h3><ul class="list single">${rows.map(r => `<li><div><p class="claim">${f(r, i)}</p><div class="meta">${r.k === "MAXXING" && r.f[0] ? `<span>${ym(r.f[0])}</span>` : ""}${ev(r)}</div></div></li>`).join("") || `<li class="empty" style="display:block">–</li>`}</ul></div>`;
+    $("pe-more").innerHTML = card("“Pelicanmaxxing”: are labs training for it?", by("MAXXING"), 1) + card("What makes a good pelican, per HN", by("GOOD"), 0) + card("Variants people proposed", by("VARIANT"), 0);
+    const qs = by("QUOTE");
+    $("pe-quotes").innerHTML = qs.length ? `<h2>Overheard</h2><div class="two">${qs.map(r => `<blockquote class="pe-q"><p>“${f(r, 0)}”</p><a class="meta" href="${item(r.ids[0])}" target="_blank" rel="noopener">${esc(r.credit || "HN comment")}</a></blockquote>`).join("")}</div>` : "";
+    $("pe-foot").innerHTML = `A bonus, not a long-context claim: ${Math.round(PE.est_tokens / 1000)}K tokens would fit in a much smaller window. ${PE.usage.length} Savant calls, $${cost.toFixed(2)} at list price. People aren't named, by design; the linked threads show where the test comes from. The drawings are Savant's SVGs as written, with scripts and outside links stripped. ${(() => { const sc = PE.spot_checks || [], ok = sc.filter(s => s.result.startsWith("holds")).length; return sc.length ? `We read ${sc.length} lines against the comments they cite, and ${ok === sc.length ? "all " + ok : ok} held: ${sc.map(s => esc(s.claim)).join("; ")}.` : ""; })()}`;
+  }
+
   function newTech() {
     if (!NT || !NT.subjects) { $("v-new-to-the-model").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns newtech subjects</span>.</p>`; return; }
     const SUBS = [...NT.subjects].sort((a, b) => b.dossier.hit_items - a.dossier.hit_items);
@@ -833,7 +908,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
 
   function route() {
     const h = location.hash.replace("#", "") || "predictions";
-    const views = ["predictions", "never-fixed", "changed-its-mind", "ai-pulse", "new-to-the-model", "how-it-works"];
+    const views = ["predictions", "never-fixed", "changed-its-mind", "ai-pulse", "new-to-the-model", "how-it-works", "pelican"];
     const v = views.includes(h) ? h : "predictions";
     for (const k of views) $("v-" + k).hidden = k !== v;
     document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
@@ -842,11 +917,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--mute
 
   const opt = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([...["data/meta.json", "data/l1.json", "data/l2.json", "data/l3.json"].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); })),
-    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json")])
-    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd]) => {
-      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd;
+    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json"), opt("data/pelican.json")])
+    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd, pe]) => {
+      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd; PE = pe;
       st.sub = [...L1.subjects].sort((a, b) => judged(b.c) - judged(a.c))[0].id;
-      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); route();
+      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); pelican(); route();
     })
     .catch(err => { $("v-predictions").innerHTML = `<p class="empty">The data files didn't load (${esc(err.message)}). Run <span class="mono">hns site</span> and serve the site folder.</p>`; });
   route();

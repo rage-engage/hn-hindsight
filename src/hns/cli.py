@@ -950,6 +950,47 @@ def status_cmd(minutes: int = typer.Option(10, help="Throughput window")) -> Non
     print(status(minutes))
 
 
+pel_app = typer.Typer(no_args_is_help=True, help="Easter egg: the pelican test on HN, and Savant's own pelican.")
+app.add_typer(pel_app, name="pelican")
+
+
+@pel_app.command("build")
+def pelican_build() -> None:
+    """Build the pelican dossier and its deterministic tables (no model call)."""
+    import json
+
+    from hns.pelican import build
+
+    print(json.dumps(build()))
+
+
+@pel_app.command("run")
+def pelican_run(effort: str = typer.Option("high"), force: bool = typer.Option(False)) -> None:
+    """Three Savant calls: the history, a cold drawing, and a drawing after reading HN. Resumable."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.pelican import run
+
+    async def main():
+        async with new_http(timeout_s=3600) as http:
+            return await run(http, effort, force)
+
+    o = asyncio.run(main())
+    print(json.dumps({k: {"usage": v["usage"], "finish": v["finish"]} for k, v in o.items()}, indent=1))
+
+
+@pel_app.command("publish")
+def pelican_publish() -> None:
+    """Filter, check quotes, clean the SVGs -> site/data/pelican.json and site/pelican_*.svg (no model call)."""
+    import json
+
+    from hns.pelican import publish
+
+    print(json.dumps(publish(), indent=1))
+
+
 @app.command("cost")
 def cost_cmd(since: str = typer.Option(None, help="ISO timestamp (UTC), e.g. 2026-12-11T05:00")) -> None:
     """Ledger totals per pass: tokens, cached, reasoning, list $ and Opus-equivalent $."""

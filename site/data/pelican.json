@@ -1,0 +1,1399 @@
+{
+ "prompt": "Generate an SVG of a pelican riding a bicycle",
+ "since": "2024-10-01",
+ "items": 1079,
+ "est_tokens": 156225,
+ "quarters": [
+  {
+   "q": "2024-Q4",
+   "stories": 2,
+   "comments": 30
+  },
+  {
+   "q": "2025-Q1",
+   "stories": 0,
+   "comments": 20
+  },
+  {
+   "q": "2025-Q2",
+   "stories": 2,
+   "comments": 45
+  },
+  {
+   "q": "2025-Q3",
+   "stories": 6,
+   "comments": 70
+  },
+  {
+   "q": "2025-Q4",
+   "stories": 7,
+   "comments": 115
+  },
+  {
+   "q": "2026-Q1",
+   "stories": 3,
+   "comments": 132
+  },
+  {
+   "q": "2026-Q2",
+   "stories": 3,
+   "comments": 172
+  },
+  {
+   "q": "2026-Q3",
+   "stories": 5,
+   "comments": 300
+  },
+  {
+   "q": "2026-Q4",
+   "stories": 11,
+   "comments": 156
+  }
+ ],
+ "launch_threads_by_year": {
+  "2024": {
+   "launches": 10,
+   "with_pelican": 0
+  },
+  "2025": {
+   "launches": 13,
+   "with_pelican": 8
+  },
+  "2026": {
+   "launches": 19,
+   "with_pelican": 13
+  }
+ },
+ "top_launch_threads": [
+  {
+   "id": 47075318,
+   "date": "2026-02-19",
+   "what": "Gemini 3.1 Pro released",
+   "pelican_comments": 28
+  },
+  {
+   "id": 45967211,
+   "date": "2025-11-18",
+   "what": "Gemini 3 released",
+   "pelican_comments": 15
+  },
+  {
+   "id": 46902223,
+   "date": "2026-02-05",
+   "what": "Claude Opus 4.6 released",
+   "pelican_comments": 13
+  },
+  {
+   "id": 49977979,
+   "date": "2026-10-06",
+   "what": "Mistral Large 4 released",
+   "pelican_comments": 11
+  },
+  {
+   "id": 49996437,
+   "date": "2026-10-07",
+   "what": "Claude Haiku 5.5 released",
+   "pelican_comments": 11
+  },
+  {
+   "id": 48849066,
+   "date": "2026-07-09",
+   "what": "GPT-5.6 released",
+   "pelican_comments": 10
+  },
+  {
+   "id": 48311647,
+   "date": "2026-05-28",
+   "what": "Claude Opus 4.8 released",
+   "pelican_comments": 8
+  },
+  {
+   "id": 49537553,
+   "date": "2026-09-02",
+   "what": "Gemini 3.8 Flash and Flash Cyber",
+   "pelican_comments": 7
+  }
+ ],
+ "rows": [
+  {
+   "k": "ORIGIN",
+   "f": [
+    "2024-10",
+    "The prompt first appears as a small SVG benchmark link in October 2024 and becomes a major December thread, where commenters debate whether a text model drawing a pelican on a bicycle shows real spatial reasoning or is just a deliberately absurd joke."
+   ],
+   "ids": [
+    41960482,
+    42433609,
+    42433900
+   ],
+   "ev": [
+    [
+     41960482,
+     "2024-10-27"
+    ],
+    [
+     42433609,
+     "2024-12-16"
+    ],
+    [
+     42433900,
+     "2024-12-16"
+    ]
+   ]
+  },
+  {
+   "k": "PHASE",
+   "f": [
+    "2024-10..2025-05",
+    "Early on HN treats it as a running sight gag and a handy comparison point in model reviews, posting pelican results for new text and video models while asking where all the pelicans can be browsed."
+   ],
+   "ids": [
+    42126445,
+    42436645,
+    42952478,
+    43164449,
+    43418542
+   ],
+   "ev": [
+    [
+     42126445,
+     "2024-11-13"
+    ],
+    [
+     42436645,
+     "2024-12-16"
+    ],
+    [
+     42952478,
+     "2025-02-05"
+    ],
+    [
+     43164449,
+     "2025-02-24"
+    ],
+    [
+     43418542,
+     "2025-03-19"
+    ]
+   ]
+  },
+  {
+   "k": "PHASE",
+   "f": [
+    "2025-06..2025-09",
+    "A 962-point post collecting six months of pelicans makes the test a HN fixture, and the talk turns to whether it is a joke benchmark, how cheaply it can be run, and whether public examples will poison it."
+   ],
+   "ids": [
+    44215352,
+    44216463,
+    44216939,
+    44217852,
+    44902980
+   ],
+   "ev": [
+    [
+     44215352,
+     "2025-06-08"
+    ],
+    [
+     44216463,
+     "2025-06-08"
+    ],
+    [
+     44216939,
+     "2025-06-08"
+    ],
+    [
+     44217852,
+     "2025-06-08"
+    ],
+    [
+     44902980,
+     "2025-08-14"
+    ]
+   ]
+  },
+  {
+   "k": "PHASE",
+   "f": [
+    "2025-10..2025-11",
+    "With many autumn releases, pelican posts become routine enough that commenters ask if the test is saturated or being trained on, while Gemini 3's results are treated as a notable jump and a separate agentic pelican project lands on the front page."
+   ],
+   "ids": [
+    45891817,
+    45967211,
+    45970879,
+    45971670,
+    46037637
+   ],
+   "ev": [
+    [
+     45891817,
+     "2025-11-11"
+    ],
+    [
+     45967211,
+     "2025-11-18"
+    ],
+    [
+     45970879,
+     "2025-11-18"
+    ],
+    [
+     45971670,
+     "2025-11-18"
+    ],
+    [
+     46037637,
+     "2025-11-24"
+    ]
+   ]
+  },
+  {
+   "k": "PHASE",
+   "f": [
+    "2025-12..2026-02",
+    "The debate hardens into two camps: one says the pelican is now a known benchmark and therefore suspect, the other says models still make obvious bicycle errors, and reasoning traces start calling it a classic request."
+   ],
+   "ids": [
+    46234788,
+    46902223,
+    47075318,
+    47075810,
+    47079726
+   ],
+   "ev": [
+    [
+     46234788,
+     "2025-12-11"
+    ],
+    [
+     46902223,
+     "2026-02-05"
+    ],
+    [
+     47075318,
+     "2026-02-19"
+    ],
+    [
+     47075810,
+     "2026-02-19"
+    ],
+    [
+     47079726,
+     "2026-02-19"
+    ]
+   ]
+  },
+  {
+   "k": "PHASE",
+   "f": [
+    "2026-03..2026-06",
+    "The test is now a background ritual in launch threads, cited for a quick laugh and for evidence of jagged ability, while commenters keep noting the same frame and leg mistakes."
+   ],
+   "ids": [
+    47837045,
+    48188183,
+    48311979,
+    48464054,
+    48505768
+   ],
+   "ev": [
+    [
+     47837045,
+     "2026-04-20"
+    ],
+    [
+     48188183,
+     "2026-05-19"
+    ],
+    [
+     48311979,
+     "2026-05-28"
+    ],
+    [
+     48464054,
+     "2026-06-09"
+    ],
+    [
+     48505768,
+     "2026-06-12"
+    ]
+   ]
+  },
+  {
+   "k": "PHASE",
+   "f": [
+    "2026-07..2026-09",
+    "A quantitative check across 1008 images finds no clear pelican-specific boost, which fuels both defenses and dismissals of the test; meanwhile launch threads use the pelican as a ritual, arguing over legs, forks and whether max reasoning is worth its cost."
+   ],
+   "ids": [
+    49010129,
+    49011821,
+    49525378,
+    49570545,
+    49575122
+   ],
+   "ev": [
+    [
+     49010129,
+     "2026-07-22"
+    ],
+    [
+     49011821,
+     "2026-07-22"
+    ],
+    [
+     49525378,
+     "2026-09-01"
+    ],
+    [
+     49570545,
+     "2026-09-04"
+    ],
+    [
+     49575122,
+     "2026-09-05"
+    ]
+   ]
+  },
+  {
+   "k": "PHASE",
+   "f": [
+    "2026-10..2026-12",
+    "By winter the pelican is everywhere: launches produce polished but samey drawings, Gemini 4 Argon gets especially strong results, and posts ask why every pelican looks alike; a 3D ASCII pelican on a bicycle becomes a 723-point hit."
+   ],
+   "ids": [
+    50074156,
+    50090443,
+    50429068,
+    50790743,
+    50846270
+   ],
+   "ev": [
+    [
+     50074156,
+     "2026-10-13"
+    ],
+    [
+     50090443,
+     "2026-10-14"
+    ],
+    [
+     50429068,
+     "2026-11-09"
+    ],
+    [
+     50790743,
+     "2026-12-07"
+    ],
+    [
+     50846270,
+     "2026-12-10"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Gemini 2.5",
+    "2025-03",
+    "HN called its pelican a leap, with a decent bicycle and bird, and used it to argue the model was worth watching beyond the joke."
+   ],
+   "ids": [
+    43473489,
+    43474248,
+    43475829
+   ],
+   "ev": [
+    [
+     43473489,
+     "2025-03-25"
+    ],
+    [
+     43474248,
+     "2025-03-25"
+    ],
+    [
+     43475829,
+     "2025-03-25"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "GPT-5",
+    "2025-08",
+    "The launch thread included pelican drawings and a debate over whether feet were on pedals, while a demo clip praised the bicycle as flawless."
+   ],
+   "ids": [
+    44826932,
+    44828169,
+    44830550
+   ],
+   "ev": [
+    [
+     44826932,
+     "2025-08-07"
+    ],
+    [
+     44828169,
+     "2025-08-07"
+    ],
+    [
+     44830550,
+     "2025-08-07"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Gemini 3",
+    "2025-11",
+    "Commenters treated its pelicans as a step change and posted several, with one noting the pelican solved short legs by putting them inside the frame."
+   ],
+   "ids": [
+    45967211,
+    45967697,
+    45967848,
+    45971429
+   ],
+   "ev": [
+    [
+     45967211,
+     "2025-11-18"
+    ],
+    [
+     45967697,
+     "2025-11-18"
+    ],
+    [
+     45967848,
+     "2025-11-18"
+    ],
+    [
+     45971429,
+     "2025-11-18"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Claude Opus 4.6",
+    "2026-02",
+    "The pelican itself was praised as great, but the bicycle frame was called wonky, and one commenter suspected training after a recumbent-bike request."
+   ],
+   "ids": [
+    46902223,
+    46902495,
+    46902987
+   ],
+   "ev": [
+    [
+     46902223,
+     "2026-02-05"
+    ],
+    [
+     46902495,
+     "2026-02-05"
+    ],
+    [
+     46902987,
+     "2026-02-05"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Gemini 3.1 Pro",
+    "2026-02",
+    "Its long-thinking pelican was called a significant leap in complexity, complete with basket and fish, though some complained it added unasked-for extras."
+   ],
+   "ids": [
+    47075318,
+    47075810,
+    47075831,
+    47076013
+   ],
+   "ev": [
+    [
+     47075318,
+     "2026-02-19"
+    ],
+    [
+     47075810,
+     "2026-02-19"
+    ],
+    [
+     47075831,
+     "2026-02-19"
+    ],
+    [
+     47076013,
+     "2026-02-19"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Claude Opus 4.8",
+    "2026-05",
+    "The high-thinking version was judged notably better than low, with a correct frame, and HN predicted labs would soon bake in flawless results."
+   ],
+   "ids": [
+    48311647,
+    48311918,
+    48311979,
+    48313545
+   ],
+   "ev": [
+    [
+     48311647,
+     "2026-05-28"
+    ],
+    [
+     48311918,
+     "2026-05-28"
+    ],
+    [
+     48311979,
+     "2026-05-28"
+    ],
+    [
+     48313545,
+     "2026-05-28"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "GPT-5.6",
+    "2026-07",
+    "The launch showed an official pelican and a grid of 18 outputs across model tiers and effort levels, prompting jokes about cost and training data."
+   ],
+   "ids": [
+    48849066,
+    48849417,
+    48850830,
+    48851217
+   ],
+   "ev": [
+    [
+     48849066,
+     "2026-07-09"
+    ],
+    [
+     48849417,
+     "2026-07-09"
+    ],
+    [
+     48850830,
+     "2026-07-09"
+    ],
+    [
+     48851217,
+     "2026-07-09"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Mistral Large 4",
+    "2026-10",
+    "HN noted only none and high reasoning modes, little real difference, and a better bicycle at high, calling it the best Mistral pelican yet."
+   ],
+   "ids": [
+    49977979,
+    49978763,
+    49982448
+   ],
+   "ev": [
+    [
+     49977979,
+     "2026-10-06"
+    ],
+    [
+     49978763,
+     "2026-10-06"
+    ],
+    [
+     49982448,
+     "2026-10-06"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Claude Haiku 5.5",
+    "2026-10",
+    "Low effort broke the bicycle frame while medium through max fixed it, with the max run taking minutes and costing a few cents."
+   ],
+   "ids": [
+    49996437,
+    49997744,
+    49998298
+   ],
+   "ev": [
+    [
+     49996437,
+     "2026-10-07"
+    ],
+    [
+     49997744,
+     "2026-10-07"
+    ],
+    [
+     49998298,
+     "2026-10-07"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Gemini 4 Argon",
+    "2026-10",
+    "Its pelicans were called excellent, and because Google had publicly discussed SVG training, HN treated the result as strong but not wholly surprising."
+   ],
+   "ids": [
+    50073879,
+    50074156,
+    50077269
+   ],
+   "ev": [
+    [
+     50073879,
+     "2026-10-13"
+    ],
+    [
+     50074156,
+     "2026-10-13"
+    ],
+    [
+     50077269,
+     "2026-10-13"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "Claude Opus 5.5",
+    "2026-09",
+    "All thinking levels had a correctly shaped frame, but max exhausted 128k output tokens while still reasoning, making that setting look useless."
+   ],
+   "ids": [
+    49803892,
+    49804862,
+    49805100,
+    49813602
+   ],
+   "ev": [
+    [
+     49803892,
+     "2026-09-22"
+    ],
+    [
+     49804862,
+     "2026-09-22"
+    ],
+    [
+     49805100,
+     "2026-09-22"
+    ],
+    [
+     49813602,
+     "2026-09-23"
+    ]
+   ]
+  },
+  {
+   "k": "LAUNCH",
+   "f": [
+    "GPT-6 Astra",
+    "2026-09",
+    "HN compared Astra's pelicans with GPT-5.6's and found them consistent, with a better front fork but still misplaced legs and dubious geometry."
+   ],
+   "ids": [
+    49554643,
+    49570545,
+    49571081,
+    49573094
+   ],
+   "ev": [
+    [
+     49554643,
+     "2026-09-03"
+    ],
+    [
+     49570545,
+     "2026-09-04"
+    ],
+    [
+     49571081,
+     "2026-09-04"
+    ],
+    [
+     49573094,
+     "2026-09-05"
+    ]
+   ]
+  },
+  {
+   "k": "MAXXING",
+   "f": [
+    "2025-06",
+    "Commenters warned that any public benchmark will end up in training data or be tuned away, and the test's creator said catching a lab would be a personal win."
+   ],
+   "ids": [
+    44216939,
+    44218461,
+    44219206
+   ],
+   "ev": [
+    [
+     44216939,
+     "2025-06-08"
+    ],
+    [
+     44218461,
+     "2025-06-08"
+    ],
+    [
+     44219206,
+     "2025-06-08"
+    ]
+   ]
+  },
+  {
+   "k": "MAXXING",
+   "f": [
+    "2025-11",
+    "After Gemini 3, HN asked whether labs had been secretly climbing the pelican hill; the test's creator said a suspiciously good pelican would be followed by other animal-vehicle prompts."
+   ],
+   "ids": [
+    45967837,
+    45971670,
+    45972118
+   ],
+   "ev": [
+    [
+     45967837,
+     "2025-11-18"
+    ],
+    [
+     45971670,
+     "2025-11-18"
+    ],
+    [
+     45972118,
+     "2025-11-18"
+    ]
+   ]
+  },
+  {
+   "k": "MAXXING",
+   "f": [
+    "2026-02",
+    "Some commenters insisted the models must be trained on it because they call it a classic request, while others said a dedicated effort would be obvious and the creator tested a recumbent bicycle."
+   ],
+   "ids": [
+    46902691,
+    46902987,
+    46903388,
+    47076496
+   ],
+   "ev": [
+    [
+     46902691,
+     "2026-02-05"
+    ],
+    [
+     46902987,
+     "2026-02-05"
+    ],
+    [
+     46903388,
+     "2026-02-05"
+    ],
+    [
+     47076496,
+     "2026-02-19"
+    ]
+   ]
+  },
+  {
+   "k": "MAXXING",
+   "f": [
+    "2026-07",
+    "A 1008-image study across 48 animal-vehicle pairs found no obvious pelican-specific advantage, but HN remained split over whether contamination or general SVG training explains the results."
+   ],
+   "ids": [
+    49010129,
+    49011821,
+    49014502,
+    49014883
+   ],
+   "ev": [
+    [
+     49010129,
+     "2026-07-22"
+    ],
+    [
+     49011821,
+     "2026-07-22"
+    ],
+    [
+     49014502,
+     "2026-07-22"
+    ],
+    [
+     49014883,
+     "2026-07-22"
+    ]
+   ]
+  },
+  {
+   "k": "MAXXING",
+   "f": [
+    "2026-09",
+    "Reasoning traces calling it a classic request made commenters say the test was embedded, though the test's creator noted that recognition had not produced a good drawing."
+   ],
+   "ids": [
+    49804862,
+    49804881,
+    49999868,
+    50000165
+   ],
+   "ev": [
+    [
+     49804862,
+     "2026-09-22"
+    ],
+    [
+     49804881,
+     "2026-09-22"
+    ],
+    [
+     49999868,
+     "2026-10-07"
+    ],
+    [
+     50000165,
+     "2026-10-07"
+    ]
+   ]
+  },
+  {
+   "k": "GOOD",
+   "f": [
+    "A good pelican puts its legs on opposite sides of the bicycle, with the far leg partly hidden by the frame; many outputs keep both legs on the same side."
+   ],
+   "ids": [
+    49304034,
+    49805746,
+    50213275,
+    50520145
+   ],
+   "ev": [
+    [
+     49304034,
+     "2026-08-14"
+    ],
+    [
+     49805746,
+     "2026-09-22"
+    ],
+    [
+     50213275,
+     "2026-10-23"
+    ],
+    [
+     50520145,
+     "2026-11-16"
+    ]
+   ]
+  },
+  {
+   "k": "GOOD",
+   "f": [
+    "A good bicycle has a coherent diamond frame, aligned head tube and fork, and a connected chain; bad ones miss the down tube, leave the fork unsteerable, or skip the chain."
+   ],
+   "ids": [
+    47076013,
+    48198232,
+    49148619,
+    50791898
+   ],
+   "ev": [
+    [
+     47076013,
+     "2026-02-19"
+    ],
+    [
+     48198232,
+     "2026-05-19"
+    ],
+    [
+     49148619,
+     "2026-08-02"
+    ],
+    [
+     50791898,
+     "2026-12-07"
+    ]
+   ]
+  },
+  {
+   "k": "GOOD",
+   "f": [
+    "Higher thinking effort often correlates with a better frame, but not reliably: low can break the frame while medium and above get it right, or max can spend minutes and fail."
+   ],
+   "ids": [
+    49997744,
+    49804862,
+    48311979
+   ],
+   "ev": [
+    [
+     49997744,
+     "2026-10-07"
+    ],
+    [
+     49804862,
+     "2026-09-22"
+    ],
+    [
+     48311979,
+     "2026-05-28"
+    ]
+   ]
+  },
+  {
+   "k": "GOOD",
+   "f": [
+    "The beak and pouch are the pelican's clearest signature, but commenters note that even good outputs often reverse the feet or put both legs on the viewer's side."
+   ],
+   "ids": [
+    49534089,
+    48497517,
+    49304034
+   ],
+   "ev": [
+    [
+     49534089,
+     "2026-09-02"
+    ],
+    [
+     48497517,
+     "2026-06-11"
+    ],
+    [
+     49304034,
+     "2026-08-14"
+    ]
+   ]
+  },
+  {
+   "k": "GOOD",
+   "f": [
+    "The same model can produce a well-shaped bicycle at high effort and a tangle at low, so the test shows variance as much as skill."
+   ],
+   "ids": [
+    49978763,
+    49982448,
+    49805746
+   ],
+   "ev": [
+    [
+     49978763,
+     "2026-10-06"
+    ],
+    [
+     49982448,
+     "2026-10-06"
+    ],
+    [
+     49805746,
+     "2026-09-22"
+    ]
+   ]
+  },
+  {
+   "k": "VARIANT",
+   "f": [
+    "Other animal-vehicle pairs such as an opossum on an e-scooter, an owl on a lawnmower, a crow on a unicycle, a squirrel in a moon rover, or a sloth on a skateboard are proposed to catch pelican-specific tuning."
+   ],
+   "ids": [
+    48189087,
+    46767699,
+    47001019,
+    48950116,
+    48951229
+   ],
+   "ev": [
+    [
+     48189087,
+     "2026-05-19"
+    ],
+    [
+     46767699,
+     "2026-01-26"
+    ],
+    [
+     47001019,
+     "2026-02-13"
+    ],
+    [
+     48950116,
+     "2026-07-17"
+    ],
+    [
+     48951229,
+     "2026-07-17"
+    ]
+   ]
+  },
+  {
+   "k": "VARIANT",
+   "f": [
+    "The test's creator privately runs flamingos on unicycles and other X-riding-Y prompts to see whether a model is suspiciously better at the pelican."
+   ],
+   "ids": [
+    47798393,
+    45454269
+   ],
+   "ev": [
+    [
+     47798393,
+     "2026-04-16"
+    ],
+    [
+     45454269,
+     "2025-10-02"
+    ]
+   ]
+  },
+  {
+   "k": "VARIANT",
+   "f": [
+    "Commenters suggest asking for origami instructions for a pelican on a bicycle, since teaching a procedure is harder than drawing one image."
+   ],
+   "ids": [
+    50091814,
+    50536169
+   ],
+   "ev": [
+    [
+     50091814,
+     "2026-10-14"
+    ],
+    [
+     50536169,
+     "2026-11-17"
+    ]
+   ]
+  },
+  {
+   "k": "VARIANT",
+   "f": [
+    "Others push 3D versions in Blender, POV-Ray or CAD, or an SVG that is a pelican riding a bicycle made of graph nodes."
+   ],
+   "ids": [
+    48512031,
+    49543004,
+    49801473,
+    50800855
+   ],
+   "ev": [
+    [
+     48512031,
+     "2026-06-13"
+    ],
+    [
+     49543004,
+     "2026-09-02"
+    ],
+    [
+     49801473,
+     "2026-09-22"
+    ],
+    [
+     50800855,
+     "2026-12-07"
+    ]
+   ]
+  },
+  {
+   "k": "VARIANT",
+   "f": [
+    "A reverse test would feed model-made SVGs back in and ask which animal is doing which action, to see whether recognition matches generation."
+   ],
+   "ids": [
+    50240648
+   ],
+   "ev": [
+    [
+     50240648,
+     "2026-10-26"
+    ]
+   ]
+  },
+  {
+   "k": "QUOTE",
+   "f": [
+    "Yeah what if you need a drawing of a pelican on a bicycle"
+   ],
+   "ids": [
+    44733323
+   ],
+   "ev": [
+    [
+     44733323,
+     "2025-07-30"
+    ]
+   ],
+   "credit": "HN comment, July 2025"
+  },
+  {
+   "k": "QUOTE",
+   "f": [
+    "A pelican with an empty pouch would have no need for a bicycle to get home."
+   ],
+   "ids": [
+    50076446
+   ],
+   "ev": [
+    [
+     50076446,
+     "2026-10-13"
+    ]
+   ],
+   "credit": "HN comment, October 2026"
+  },
+  {
+   "k": "VERDICT",
+   "f": [
+    "By late 2026 HN treats the pelican test as a beloved, saturated in-joke: still useful as a quick vibe check and a window into SVG and spatial reasoning, but no longer a clean benchmark because models recognize it and the web is full of examples."
+   ],
+   "ids": [],
+   "ev": []
+  }
+ ],
+ "fixes": [
+  {
+   "k": "FIX",
+   "f": [
+    "front fork/head tube misaligned, so the front wheel cannot steer"
+   ],
+   "ids": [
+    47020288,
+    48313081
+   ],
+   "ev": [
+    [
+     47020288,
+     "2026-02-15"
+    ],
+    [
+     48313081,
+     "2026-05-28"
+    ]
+   ]
+  },
+  {
+   "k": "FIX",
+   "f": [
+    "chain missing or not connected to the chainring and rear sprocket"
+   ],
+   "ids": [
+    50074298,
+    50791898,
+    49304034
+   ],
+   "ev": [
+    [
+     50074298,
+     "2026-10-13"
+    ],
+    [
+     50791898,
+     "2026-12-07"
+    ],
+    [
+     49304034,
+     "2026-08-14"
+    ]
+   ]
+  },
+  {
+   "k": "FIX",
+   "f": [
+    "both pelican legs on the same side of the bicycle instead of straddling the frame"
+   ],
+   "ids": [
+    49805746,
+    50429670,
+    50213275
+   ],
+   "ev": [
+    [
+     49805746,
+     "2026-09-22"
+    ],
+    [
+     50429670,
+     "2026-11-09"
+    ],
+    [
+     50213275,
+     "2026-10-23"
+    ]
+   ]
+  },
+  {
+   "k": "FIX",
+   "f": [
+    "saddle/seat post missing or intersecting the pelican"
+   ],
+   "ids": [
+    47020288,
+    47026815
+   ],
+   "ev": [
+    [
+     47020288,
+     "2026-02-15"
+    ],
+    [
+     47026815,
+     "2026-02-15"
+    ]
+   ]
+  },
+  {
+   "k": "FIX",
+   "f": [
+    "human arms substituted for wings and feet not on the pedals"
+   ],
+   "ids": [
+    46903388,
+    49534089
+   ],
+   "ev": [
+    [
+     46903388,
+     "2026-02-05"
+    ],
+    [
+     49534089,
+     "2026-09-02"
+    ]
+   ]
+  },
+  {
+   "k": "FIX",
+   "f": [
+    "radial or otherwise impossible wheel spokes"
+   ],
+   "ids": [
+    49572269,
+    49573807
+   ],
+   "ev": [
+    [
+     49572269,
+     "2026-09-05"
+    ],
+    [
+     49573807,
+     "2026-09-05"
+    ]
+   ]
+  }
+ ],
+ "svgs": {
+  "cold": "pelican_cold.svg",
+  "read": "pelican_read.svg"
+ },
+ "spot_checks": [
+  {
+   "claim": "Claude Opus 5.5 at max effort ran out of its 128K output tokens while still reasoning",
+   "ids": [
+    49804862,
+    49805100
+   ],
+   "result": "holds"
+  },
+  {
+   "claim": "Google had said publicly that it trained for SVG output (Gemini 4 Argon)",
+   "ids": [
+    50074156
+   ],
+   "result": "holds"
+  },
+  {
+   "claim": "A study of 1,008 images across 48 animal-vehicle pairs found no clear pelican-specific boost",
+   "ids": [
+    49014502,
+    49010129
+   ],
+   "result": "holds: commenters quote the study's numbers"
+  },
+  {
+   "claim": "A 3D ASCII pelican on a bicycle got 723 points",
+   "ids": [
+    50790743
+   ],
+   "result": "holds"
+  }
+ ],
+ "bad_ids": 0,
+ "dropped": {
+  "quote excluded by hand": 1
+ },
+ "usage": [
+  {
+   "prompt_tokens": 159777,
+   "cached_tokens": 0,
+   "completion_tokens": 12295,
+   "reasoning_tokens": 9944,
+   "ttft_s": 116.6,
+   "latency_s": 132.4,
+   "finish_reason": "stop",
+   "list_cost": 0.0221,
+   "opus_cost": 0.885
+  },
+  {
+   "prompt_tokens": 40,
+   "cached_tokens": 0,
+   "completion_tokens": 11446,
+   "reasoning_tokens": 9276,
+   "ttft_s": 0.3,
+   "latency_s": 148.8,
+   "finish_reason": "stop",
+   "list_cost": 0.0057,
+   "opus_cost": 0.2291
+  },
+  {
+   "prompt_tokens": 159378,
+   "cached_tokens": 159232,
+   "completion_tokens": 11983,
+   "reasoning_tokens": 9032,
+   "ttft_s": 118.8,
+   "latency_s": 146.7,
+   "finish_reason": "stop",
+   "list_cost": 0.0076,
+   "opus_cost": 0.2721
+  }
+ ],
+ "created_at": "2026-12-14T23:27:11+00:00"
+}

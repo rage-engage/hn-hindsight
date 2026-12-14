@@ -65,7 +65,7 @@ Savant does all the reading and reasoning. Claude Code (Opus 5.5) wrote and ran 
 - **Retrieval matches it at reaching old outcomes (L1) and at checking an issue's status (L2)**, once it's told what to look for. Full context is better at judgment: picking real forecasts, and noticing when they failed.
 - **Which changes of mind lasted (L3) needs the whole history in one view, but not long context.** 58% of chunked flips reverse within six months, and a filter can't fix that. But a 100K read of all 20 years, random or search-picked, did as well as full context: its flips last, and it agrees with full context within three months (23% random, 23% search-picked) as often as full context agrees with its own rerun (23%).
 
-**What it cost:** 2,955 Savant calls, 470M input tokens and 95M output tokens, for **$91.61 at list price**. That's about $3,660 at Opus 5.5 prices, and all of it ran in the free period ([reports/cost.md](reports/cost.md)).
+**What it cost:** 2,958 Savant calls, 470M input tokens and 95M output tokens, for **$91.64 at list price**. That's about $3,660 at Opus 5.5 prices, and all but the last $0.04 ran in the free period ([reports/cost.md](reports/cost.md)).
 
 ---
 
@@ -164,6 +164,7 @@ A new question is a code change, not a setting. Add an instruction block, a pars
 | `src/hns/aipulse.py`, `topicmix.py` | AI Pulse and topic-mix aggregates, launch markers |
 | `src/hns/ablation.py`, `ablation_l2.py`, `ablation_l3.py` | The chunked and RAG comparison arms, and their scoring |
 | `src/hns/l4.py`, `newtech.py` | Per-person AI journeys; new-thing discovery, ten deep dives and the closed-book control |
+| `src/hns/pelican.py` | A small bonus on the site (`hns pelican build/run/publish`). Find it from the footer. |
 | `dataset/` | The results as CSV and JSON, CC BY 4.0 ([README](dataset/README.md)); built by `scripts/export_dataset.py` |
 | `site/` | The results page (`page.html` + `data/*.json`) and its link-preview image `og.png` |
 | `scripts/race_ai.py`, `scripts/cards.py`, `scripts/walkthrough.py` | The AI race video, the share images and a scrolling walkthrough of the site (numbers read from `site/data`) |
