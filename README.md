@@ -18,7 +18,7 @@ It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/c
 >
 > **The results as CSV and JSON are in [`dataset/`](dataset/)** (CC BY 4.0). That covers every judged prediction, issue and flip with the HN ids behind it, the AI Pulse aggregates, the topic label of 534K stories and the subject list the code reruns. To ask about your own subject, see [Run it on your own subject](#run-it-on-your-own-subject).
 >
-> To browse it all, build `site/` with `uv run hns site` and serve the folder. Once the repo is public, GitHub Pages serves it at https://rage-engage.github.io/hn-hindsight/.
+> **Browse it all at https://rage-engage.github.io/hn-hindsight/.** To build the site yourself, run `uv run hns site` and serve `site/`.
 >
 > **Ablations** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md), [L3 stress test](reports/ablation_l3_stress.md)):
 > - Full context beats time-chunking on everything we measured.
@@ -167,7 +167,7 @@ A new question is a code change, not a setting. Add an instruction block, a pars
 | `dataset/` | The results as CSV and JSON, CC BY 4.0 ([README](dataset/README.md)); built by `scripts/export_dataset.py` |
 | `site/` | The results page (`page.html` + `data/*.json`) and its link-preview image `og.png` |
 | `scripts/race_ai.py`, `scripts/cards.py`, `scripts/walkthrough.py` | The AI race video, the share images and a scrolling walkthrough of the site (numbers read from `site/data`) |
-| `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages; skipped while the repo is private |
+| `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages on every push that changes it |
 | `docs/` | SPEC, PLAN (with the engineering log), LONG_CONTEXT, AI_PULSE |
 | `reports/` | Measured findings: API probe, pilots, estimates, topic mix |
 | `JUDGES.md` | For the contest judges |
