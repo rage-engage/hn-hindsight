@@ -1,0 +1,17 @@
+period,provider,cohort,seen_again,acted,stayed,rate
+2023-H1,google,25,22,,,
+2023-H1,openai,45,41,,,
+2023-H2,openai,57,51,22,,0.431
+2024-H1,openai,54,41,20,,0.488
+2024-H2,openai,40,31,,,
+2025-H1,openai,37,30,,,
+2025-H2,anthropic,68,56,33,,0.589
+2025-H2,google,22,,,,
+2025-H2,openai,31,28,,,
+2026-H1,anthropic,302,267,181,44,0.678
+2026-H1,google,32,25,,,
+2026-H1,microsoft,22,20,,,
+2026-H1,openai,72,61,45,,0.738
+2026-H2,anthropic,246,194,103,,0.531
+2026-H2,google,22,,,,
+2026-H2,openai,76,58,37,,0.638

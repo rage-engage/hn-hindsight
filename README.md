@@ -16,6 +16,8 @@ It's our entry for Subquadratic's [Contextmaxxing Competition](https://subq.ai/c
 >
 > - **New to the model:** ten 2026 AI launches Savant didn't know: GPT-6, Gemini 4, Claude Fable 5, Kimi K3, Meta Muse, Jev and more. Asked with no documents, it said UNKNOWN to 9 and made up an answer for the tenth. Given everything HN said about each, one call apiece, it worked out what each is, how it works and what it competes with, citing the comments ([report](reports/new_to_the_model.md)). From Jun–Dec 2026 headlines alone, with no name list, it found 200 new AI things in 21 families. 130 of them our own keyword list would have missed.
 >
+> **The results as CSV and JSON are in [`dataset/`](dataset/)** (CC BY 4.0). That covers every judged prediction, issue and flip with the HN ids behind it, the AI Pulse aggregates, the topic label of 534K stories and the subject list the code reruns. To ask about your own subject, see [Run it on your own subject](#run-it-on-your-own-subject).
+>
 > To browse it all, build `site/` with `uv run hns site` and serve the folder. Once the repo is public, GitHub Pages serves it at https://rage-engage.github.io/hn-hindsight/.
 >
 > **Ablations** ([L1](reports/ablation.md), [L2](reports/ablation_l2.md), [L3](reports/ablation_l3.md), [L3 stress test](reports/ablation_l3_stress.md)):
@@ -123,6 +125,32 @@ uv run hns status && uv run hns cost
 uv run pytest
 ```
 
+## Run it on your own subject
+
+The long-context tasks ask three questions of one subject's whole history: did HN call it (L1), what never got fixed (L2), and when did HN change its mind (L3). [`dataset/catalog/catalog.json`](dataset/catalog/catalog.json) is the subject list our runs used: 58 subjects and 176 entities, with their matching rules. To ask the same questions about something else, copy it and add an entity and a subject. For example, Godot isn't in it:
+
+```jsonc
+// add to "entities"
+{"id": "godot", "name": "Godot", "kind": "framework", "disambiguation": "Godot = the open-source game engine, not the play.",
+ "aliases": ["godot", "godot engine"], "case_sensitive_aliases": [], "exclude_phrases": ["waiting for godot"]}
+// add to "subjects"
+{"subject_id": "godot", "name": "Godot", "entity_ids": ["godot"], "tasks": ["L1", "L2", "L3"], "sub_questions": [],
+ "why": "An open-source game engine HN has followed since 2014."}
+```
+
+Some entities already exist without a subject of their own, such as Zig and htmx. For those, a subject is enough. Then, after the data steps in [Run it](#run-it):
+
+```sh
+uv run hns lc mentions my_catalog.json                                       # keyword pass over 20 years, no model call
+uv run hns lc build my_catalog.json --task L3 --subjects godot               # the raw dossier, in time order; prints its size
+uv run hns lc run   my_catalog.json --task L3 --subjects godot --dry-run     # token estimate
+uv run hns lc run   my_catalog.json --task L3 --subjects godot               # one Savant call
+```
+
+The result lands in `runs/longctx/my_catalog/L3/godot.json`. You need your own `SUBQ_API_KEY`. A dossier is capped at about 3.3M tokens and thinned evenly over time if it's bigger, never summarized. Our biggest call (3.27M tokens) cost $0.34 at list price.
+
+A new question is a code change, not a setting. Add an instruction block, a parser and a dossier recipe next to L1–L3 in [`src/hns/passes/longctx.py`](src/hns/passes/longctx.py).
+
 ## Repo map
 
 | Path | What |
@@ -136,6 +164,7 @@ uv run pytest
 | `src/hns/aipulse.py`, `topicmix.py` | AI Pulse and topic-mix aggregates, launch markers |
 | `src/hns/ablation.py`, `ablation_l2.py`, `ablation_l3.py` | The chunked and RAG comparison arms, and their scoring |
 | `src/hns/l4.py`, `newtech.py` | Per-person AI journeys; new-thing discovery, ten deep dives and the closed-book control |
+| `dataset/` | The results as CSV and JSON, CC BY 4.0 ([README](dataset/README.md)); built by `scripts/export_dataset.py` |
 | `site/` | The results page (`page.html` + `data/*.json`) and its link-preview image `og.png` |
 | `scripts/race_ai.py`, `scripts/cards.py`, `scripts/walkthrough.py` | The AI race video, the share images and a scrolling walkthrough of the site (numbers read from `site/data`) |
 | `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages; skipped while the repo is private |
@@ -150,3 +179,9 @@ uv run pytest
 - Data: [open-index/hacker-news](https://huggingface.co/datasets/open-index/hacker-news) (ODC-By), plus the official [Hacker News API](https://github.com/HackerNews/API) for Aug 22 → Dec 10, 2026.
 - Content © its authors on Hacker News / Y Combinator. Quotes in videos are ≤20 words, linked to the item, and credited "HN comment, <month year>".
 - Raw data, windows, run outputs and the author-hash table are never committed (`data/`, `runs/` are git-ignored).
+
+## License
+
+- Code: [MIT](LICENSE).
+- [`dataset/`](dataset/): [CC BY 4.0](dataset/LICENSE). Credit "HN Hindsight dataset, github.com/rage-engage/hn-hindsight".
+- HN comments quoted anywhere in this repo belong to their authors. Each quote links to the original item.

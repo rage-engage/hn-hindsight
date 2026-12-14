@@ -1,0 +1,15 @@
+HN Hindsight dataset (everything in this folder)
+
+Copyright (c) 2026 Gio
+
+Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+Summary: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+To attribute it, credit: "HN Hindsight dataset, github.com/rage-engage/hn-hindsight, CC BY 4.0".
+
+These tables were made from Hacker News data, via open-index/hacker-news on Hugging Face (ODC-By)
+and the official Hacker News API. They contain no Hacker News text: rows point at HN items by id,
+and those items belong to their authors.
+
+The code that built the tables is under the MIT License (../LICENSE).

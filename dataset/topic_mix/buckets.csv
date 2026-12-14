@@ -1,0 +1,26 @@
+bucket,group,label
+A1,A,Programming and software engineering
+A2,A,AI/ML
+A3,A,"Infrastructure, cloud, devops and databases"
+A4,A,Security and privacy (technical)
+A5,A,"Hardware, electronics and embedded"
+A6,A,"Web, mobile and design/UX"
+A7,A,Open source and dev tools
+A8,A,"Startups, VC and the business of tech"
+A9,A,Tech companies and products
+A10,A,Crypto and blockchain
+A11,A,Careers and work in tech
+B1,B,Science
+B2,B,Math
+B3,B,Space
+B4,B,"Health, medicine and biology"
+B5,B,History
+B6,B,Economics and finance (non-political)
+B7,B,"Culture, books, arts and language"
+B8,B,Philosophy and psychology
+B9,B,Energy and engineering (non-political)
+B10,B,Other curiosity
+C1,C,"Politics, government, elections and policy, including tech policy and regulation"
+C2,C,"General news, crime and disasters"
+C3,C,"Sports, celebrity and entertainment gossip"
+C4,C,Unclear

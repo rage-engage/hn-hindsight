@@ -1,0 +1,14 @@
+{
+ "asked": 200,
+ "answered": 200,
+ "unknown": 199,
+ "known": [
+  {
+   "name": "Google Antigravity",
+   "month": "2025-11",
+   "first_hn": "2026-09-03",
+   "month_ok": false
+  }
+ ],
+ "cost": 0.0061
+}

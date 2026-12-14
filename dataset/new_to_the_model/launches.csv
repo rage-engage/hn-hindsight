@@ -1,0 +1,11 @@
+launch,name,family,asked_about,hn_items_read,threads,input_tokens,ids_cited,ids_not_in_input
+jev,Jev,Decision models,"Jev from the company TypeSafe AI, and TypeSafe's ""System One"" models",5857,975,420225,75,2
+claude5,Claude Fable 5 and Mythos 5,Anthropic Claude models,Anthropic's Claude Fable 5 and Claude Mythos 5 models,13002,703,825739,43,0
+gpt6,GPT-5.6 and GPT-6,OpenAI frontier models,"OpenAI's GPT-5.6 and GPT-6 models, and their Sol, Luna, Astra and Terra variants",10583,975,775943,95,5
+gemini4,Gemini 4,Google Gemini models,"Google's Gemini 4 models: Gemini 4 Argon, Carbon, Hydrogen and Neon",6121,236,357685,75,0
+muse,Meta Muse,Meta Muse,"Meta's Muse models, such as Muse Spark and Muse Wonder",3604,298,231618,61,0
+kimik3,Kimi K3,Open-weight model families,"Kimi K3, the model from Moonshot AI",3185,527,269932,86,0
+rtxspark,RTX Spark,AI hardware,Nvidia's RTX Spark,558,73,43762,68,0
+cowork,Claude Cowork,Anthropic Claude products,Anthropic's Claude Cowork,2131,497,212086,83,0
+chatgptwork,ChatGPT Work,OpenAI products,OpenAI's ChatGPT Work,526,57,34976,62,0
+inkling2,Inkling 2,Small and local models,the Inkling 2 models (Inkling 2 Mini and Inkling 2 Small),486,54,42162,67,0

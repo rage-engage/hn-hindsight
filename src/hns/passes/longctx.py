@@ -133,7 +133,7 @@ def top_threads(con, catalog: str, entity_ids: list[str], per_period: int, perio
         f"""WITH m AS (SELECT DISTINCT id FROM read_parquet('{MENTIONS / catalog}/*.parquet') WHERE entity IN ({ents})),
                  s AS (SELECT i.id root, i.time, CAST(regexp_extract(i.text, 'cmts (\\d+)', 1) AS INT) cmts
                        FROM read_parquet('{ITEMS}/*.parquet') i JOIN m USING (id) WHERE i.kind = 'S'),
-                 r AS (SELECT root FROM (SELECT root, row_number() OVER (PARTITION BY date_trunc('{trunc}', time) ORDER BY cmts DESC) k FROM s) WHERE k <= {per_period})
+                 r AS (SELECT root FROM (SELECT root, row_number() OVER (PARTITION BY date_trunc('{trunc}', time) ORDER BY cmts DESC, root) k FROM s) WHERE k <= {per_period})
             SELECT i.id, i.parent, i.root, i.time, i.text FROM read_parquet('{ITEMS}/*.parquet') i
             JOIN r USING (root) JOIN m USING (id) WHERE i.kind = 'C' ORDER BY i.time, i.id"""
     ).fetchall()

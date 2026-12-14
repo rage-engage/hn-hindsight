@@ -1,0 +1,3817 @@
+{
+ "about": "HN Hindsight subject catalog for `uv run hns lc mentions|build|run dataset/catalog/catalog.json`. Entities are matched by aliases (case-insensitive), case_sensitive_aliases and exclude_phrases.",
+ "subjects": [
+  {
+   "subject_id": "editor-wars",
+   "name": "Editor wars",
+   "entity_ids": [
+    "vim",
+    "neovim",
+    "emacs",
+    "vscode",
+    "sublime-text",
+    "atom",
+    "zed",
+    "helix"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "vim: modal editing muscle memory",
+    "emacs: org-mode lock-in",
+    "vscode: extension ecosystem"
+   ],
+   "why": "HN has debated editors for two decades and its consensus has repeatedly flipped."
+  },
+  {
+   "subject_id": "javascript-framework-churn",
+   "name": "JavaScript framework churn",
+   "entity_ids": [
+    "react",
+    "vue",
+    "angular",
+    "svelte",
+    "jquery",
+    "nextjs"
+   ],
+   "tasks": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "react: hooks and re-renders",
+    "angular: rewrite trauma",
+    "svelte: compile-time tradeoffs"
+   ],
+   "why": "Framework choice is a recurring proxy for HN's views on complexity and longevity."
+  },
+  {
+   "subject_id": "css-frameworks",
+   "name": "CSS frameworks",
+   "entity_ids": [
+    "bootstrap",
+    "tailwindcss"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "bootstrap: sameness",
+    "tailwindcss: utility-first readability"
+   ],
+   "why": "HN has fought the semantic-vs-utility CSS war for over a decade."
+  },
+  {
+   "subject_id": "relational-db-default",
+   "name": "The default relational database",
+   "entity_ids": [
+    "postgres",
+    "mysql",
+    "sqlite"
+   ],
+   "tasks": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "postgres: operational burden",
+    "mysql: replication and licensing",
+    "sqlite: when is it enough?"
+   ],
+   "why": "Database choice threads are among HN's longest-running technical arguments."
+  },
+  {
+   "subject_id": "nosql-vs-sql",
+   "name": "NoSQL vs SQL",
+   "entity_ids": [
+    "mongodb",
+    "postgres",
+    "redis"
+   ],
+   "tasks": [
+    "L3"
+   ],
+   "sub_questions": [
+    "mongodb: durability and query limits",
+    "postgres: JSON and beyond"
+   ],
+   "why": "HN's consensus on schemaless storage visibly changed after production war stories."
+  },
+  {
+   "subject_id": "analytics-databases",
+   "name": "Analytics databases",
+   "entity_ids": [
+    "clickhouse",
+    "duckdb"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "duckdb: laptop-scale analytics",
+    "clickhouse: operational complexity"
+   ],
+   "why": "The line between embedded analytics and data warehouses keeps moving."
+  },
+  {
+   "subject_id": "container-runtime-wars",
+   "name": "Container runtime wars",
+   "entity_ids": [
+    "docker",
+    "podman",
+    "kubernetes"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "docker: daemon and Desktop",
+    "podman: rootless and systemd",
+    "kubernetes: when is orchestration justified?"
+   ],
+   "why": "HN moved from loving containers to resenting their operational overhead."
+  },
+  {
+   "subject_id": "infra-as-code",
+   "name": "Infrastructure as code",
+   "entity_ids": [
+    "terraform",
+    "ansible"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "terraform: state files",
+    "ansible: imperative vs declarative"
+   ],
+   "why": "Every infrastructure thread eventually becomes a debate about state and idempotence."
+  },
+  {
+   "subject_id": "web-servers",
+   "name": "Web server choices",
+   "entity_ids": [
+    "nginx",
+    "apache-http",
+    "caddy"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "nginx: config language",
+    "caddy: automatic HTTPS"
+   ],
+   "why": "Reverse proxies are where HN's configuration aesthetics show up."
+  },
+  {
+   "subject_id": "distributed-systems-reading",
+   "name": "Distributed systems reading",
+   "entity_ids": [
+    "kafka",
+    "rabbitmq",
+    "prometheus",
+    "grafana"
+   ],
+   "tasks": [
+    "L2"
+   ],
+   "sub_questions": [
+    "kafka: operational complexity",
+    "prometheus: cardinality"
+   ],
+   "why": "HN keeps returning to logs, queues and metrics as the boring core of distributed systems."
+  },
+  {
+   "subject_id": "vcs-migrations",
+   "name": "Version control migrations",
+   "entity_ids": [
+    "git",
+    "mercurial",
+    "fossil",
+    "jujutsu"
+   ],
+   "tasks": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "git: object model",
+    "mercurial: ergonomics",
+    "jujutsu: working-copy commits"
+   ],
+   "why": "VCS debates reveal how HN thinks about history, branching and complexity."
+  },
+  {
+   "subject_id": "forge-centralization",
+   "name": "Forge centralization",
+   "entity_ids": [
+    "github",
+    "gitlab",
+    "sourcehut",
+    "codeberg",
+    "forgejo"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "github: network effects",
+    "gitlab: DevOps sprawl",
+    "codeberg: European hosting"
+   ],
+   "why": "Code hosting is both infrastructure and community, and HN argues about both."
+  },
+  {
+   "subject_id": "terminal-productivity",
+   "name": "Terminal productivity",
+   "entity_ids": [
+    "tmux",
+    "bash",
+    "zsh",
+    "fish",
+    "powershell"
+   ],
+   "tasks": [
+    "L2"
+   ],
+   "sub_questions": [
+    "tmux: session persistence",
+    "fish: sane defaults",
+    "powershell: object pipelines"
+   ],
+   "why": "Shell and terminal setup threads are perennial HN favorites."
+  },
+  {
+   "subject_id": "privacy-messengers",
+   "name": "Privacy messengers",
+   "entity_ids": [
+    "signal",
+    "matrix"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "signal: centralized trust",
+    "matrix: federation complexity",
+    "tor: anonymity"
+   ],
+   "why": "HN debates the tradeoffs between usability, federation and anonymity."
+  },
+  {
+   "subject_id": "federated-social",
+   "name": "Federated social networks",
+   "entity_ids": [
+    "mastodon",
+    "bluesky",
+    "activitypub"
+   ],
+   "tasks": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "mastodon: instance choice",
+    "bluesky: AT Protocol vs ActivityPub"
+   ],
+   "why": "The fediverse is HN's favorite long-running alternative-social experiment."
+  },
+  {
+   "subject_id": "p2p-file-sharing",
+   "name": "Peer-to-peer file sharing",
+   "entity_ids": [
+    "bittorrent",
+    "ipfs"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "bittorrent: trackers and DHT",
+    "ipfs: content addressing"
+   ],
+   "why": "HN has followed both the practical and ideological sides of P2P."
+  },
+  {
+   "subject_id": "hobby-operating-systems",
+   "name": "Hobby operating systems",
+   "entity_ids": [
+    "haiku",
+    "serenityos",
+    "redox"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "haiku: BeOS compatibility",
+    "serenityos: from browser to OS",
+    "redox: Rust everywhere"
+   ],
+   "why": "HN loves a from-scratch OS and keeps track of them for years."
+  },
+  {
+   "subject_id": "bsd-vs-linux",
+   "name": "BSD vs Linux",
+   "entity_ids": [
+    "linux",
+    "freebsd",
+    "openbsd",
+    "netbsd"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "freebsd: ZFS and jails",
+    "openbsd: security defaults",
+    "netbsd: portability"
+   ],
+   "why": "The BSDs are a persistent minority report on Linux's design."
+  },
+  {
+   "subject_id": "virtualization",
+   "name": "Virtualization and emulation",
+   "entity_ids": [
+    "qemu",
+    "virtualbox"
+   ],
+   "tasks": [
+    "L2"
+   ],
+   "sub_questions": [
+    "qemu: emulation breadth",
+    "virtualbox: desktop convenience"
+   ],
+   "why": "HN uses both for development and argues about which is less painful."
+  },
+  {
+   "subject_id": "single-board-computers",
+   "name": "Single-board computers",
+   "entity_ids": [
+    "raspberry-pi",
+    "arduino"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "raspberry-pi: supply and pricing",
+    "arduino: microcontroller simplicity"
+   ],
+   "why": "Maker hardware is one of HN's most durable hobby topics."
+  },
+  {
+   "subject_id": "repairable-laptops",
+   "name": "Repairable laptops",
+   "entity_ids": [
+    "framework-laptop"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "framework-laptop: modularity",
+    "apple-silicon: performance per watt"
+   ],
+   "why": "It captures the tension between repair and raw performance."
+  },
+  {
+   "subject_id": "open-hardware-phones",
+   "name": "Open-hardware phones",
+   "entity_ids": [
+    "pinephone",
+    "librem5"
+   ],
+   "tasks": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "pinephone: software readiness",
+    "librem5: cost and availability"
+   ],
+   "why": "HN has tracked Linux phones through years of promises and disappointment."
+  },
+  {
+   "subject_id": "portable-gaming",
+   "name": "Portable gaming hardware",
+   "entity_ids": [
+    "steam-deck",
+    "playdate"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "steam-deck: Linux compatibility",
+    "playdate: constrained design"
+   ],
+   "why": "Both are small-hardware stories that HN followed from announcement to maturity."
+  },
+  {
+   "subject_id": "cpu-rivalry",
+   "name": "CPU rivalry",
+   "entity_ids": [
+    "amd-ryzen",
+    "intel-core",
+    "apple-silicon"
+   ],
+   "tasks": [
+    "L1",
+    "L3"
+   ],
+   "sub_questions": [
+    "amd-ryzen: core count",
+    "intel-core: hybrid cores",
+    "apple-silicon: memory bandwidth"
+   ],
+   "why": "Benchmark threads are a staple, and the winner keeps changing."
+  },
+  {
+   "subject_id": "e-ink-devices",
+   "name": "E-ink devices",
+   "entity_ids": [
+    "kindle",
+    "remarkable"
+   ],
+   "tasks": [
+    "L2"
+   ],
+   "sub_questions": [
+    "kindle: lock-in",
+    "remarkable: writing feel"
+   ],
+   "why": "HN wants a paper replacement and keeps finding the tradeoffs annoying."
+  },
+  {
+   "subject_id": "hardware-hacking",
+   "name": "Hardware hacking",
+   "entity_ids": [
+    "flipper-zero"
+   ],
+   "tasks": [
+    "L2"
+   ],
+   "sub_questions": [
+    "flipper-zero: radio protocols",
+    "arduino: education"
+   ],
+   "why": "The joy of small programmable hardware recurs in HN threads."
+  },
+  {
+   "subject_id": "cloud-hosting-costs",
+   "name": "Cloud hosting costs",
+   "entity_ids": [
+    "hetzner",
+    "digitalocean",
+    "heroku",
+    "fly-io",
+    "vercel",
+    "netlify",
+    "supabase"
+   ],
+   "tasks": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "hetzner: cheap VPS",
+    "heroku: developer experience",
+    "vercel: platform lock-in"
+   ],
+   "why": "HN's default advice shifted from cloud to VPS and back to managed platforms."
+  },
+  {
+   "subject_id": "payments",
+   "name": "Payments for developers",
+   "entity_ids": [
+    "stripe",
+    "paypal"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "stripe: developer experience",
+    "paypal: account freezes"
+   ],
+   "why": "Payment processor stories are some of HN's angriest and most practical threads."
+  },
+  {
+   "subject_id": "llm-landscape",
+   "name": "LLM landscape",
+   "entity_ids": [
+    "gpt",
+    "chatgpt",
+    "claude",
+    "gemini",
+    "llama"
+   ],
+   "tasks": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "gpt: product lead",
+    "claude: coding",
+    "llama: open weights"
+   ],
+   "why": "This is the central technical conversation of the last five years."
+  },
+  {
+   "subject_id": "open-weight-models",
+   "name": "Open-weight models",
+   "entity_ids": [
+    "llama",
+    "deepseek",
+    "qwen"
+   ],
+   "tasks": [
+    "L1",
+    "L3"
+   ],
+   "sub_questions": [
+    "llama: licensing",
+    "deepseek: training claims",
+    "qwen: local deployment"
+   ],
+   "why": "HN cares deeply about what can actually be run locally."
+  },
+  {
+   "subject_id": "image-generation",
+   "name": "Image generation",
+   "entity_ids": [
+    "stable-diffusion",
+    "dalle"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "stable-diffusion: local control",
+    "dalle: prompt fidelity"
+   ],
+   "why": "Art generation brought a new set of HN arguments about quality and ownership."
+  },
+  {
+   "subject_id": "game-playing-ai",
+   "name": "Game-playing AI",
+   "entity_ids": [
+    "alphago"
+   ],
+   "tasks": [
+    "L1"
+   ],
+   "sub_questions": [],
+   "why": "AlphaGo is still the reference point for AI beating humans at a hard game."
+  },
+  {
+   "subject_id": "scientific-ml",
+   "name": "Scientific machine learning",
+   "entity_ids": [
+    "alphafold"
+   ],
+   "tasks": [
+    "L1",
+    "L3"
+   ],
+   "sub_questions": [],
+   "why": "Protein folding is the benchmark case for AI as a scientific tool."
+  },
+  {
+   "subject_id": "ai-coding-assistants",
+   "name": "AI coding assistants",
+   "entity_ids": [
+    "copilot",
+    "cursor",
+    "jev"
+   ],
+   "tasks": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "copilot: IDE integration",
+    "cursor: editor-native agents",
+    "jev: small decision models"
+   ],
+   "why": "HN's own profession is being changed in real time."
+  },
+  {
+   "subject_id": "local-first-data",
+   "name": "Local-first data",
+   "entity_ids": [
+    "crdt"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "crdt: merge semantics",
+    "sqlite: single-file durability"
+   ],
+   "why": "Local-first is HN's favorite architectural bet that may finally be arriving."
+  },
+  {
+   "subject_id": "retrieval-injection",
+   "name": "Retrieval and prompt injection",
+   "entity_ids": [
+    "rag",
+    "prompt-injection"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "rag: retrieval quality",
+    "prompt-injection: trust boundaries"
+   ],
+   "why": "These two terms are the optimistic and pessimistic sides of the same LLM architecture."
+  },
+  {
+   "subject_id": "web-platform",
+   "name": "Web platform capabilities",
+   "entity_ids": [
+    "webassembly",
+    "webgpu",
+    "webrtc"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "webassembly: compile target",
+    "webgpu: graphics",
+    "webrtc: real-time"
+   ],
+   "why": "HN tracks what browsers can do and complains when they can't."
+  },
+  {
+   "subject_id": "api-protocols",
+   "name": "API protocols",
+   "entity_ids": [
+    "graphql",
+    "grpc",
+    "protobuf"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "graphql: client flexibility",
+    "grpc: schema and streaming"
+   ],
+   "why": "Interface design arguments recur in every architecture thread."
+  },
+  {
+   "subject_id": "oss-sustainability",
+   "name": "Open-source sustainability",
+   "entity_ids": [
+    "open-source"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "open-source: funding",
+    "github: centralization"
+   ],
+   "why": "HN alternates between celebrating and mourning the economics of open source."
+  },
+  {
+   "subject_id": "remote-work-culture",
+   "name": "Remote work culture",
+   "entity_ids": [
+    "remote-work"
+   ],
+   "tasks": [
+    "L1",
+    "L3"
+   ],
+   "sub_questions": [],
+   "why": "Remote-work sentiment in the dataset shows a clear boom and partial normalization."
+  },
+  {
+   "subject_id": "language-shootouts",
+   "name": "Programming language shootouts",
+   "entity_ids": [
+    "go",
+    "rust",
+    "python",
+    "ruby",
+    "javascript"
+   ],
+   "tasks": [
+    "L1",
+    "L3"
+   ],
+   "sub_questions": [
+    "go vs rust: simplicity vs safety",
+    "python vs ruby: readability"
+   ],
+   "why": "Language comparisons are HN's most reliable recurring argument."
+  },
+  {
+   "subject_id": "lisp-family",
+   "name": "Lisp family",
+   "entity_ids": [
+    "common-lisp",
+    "scheme",
+    "racket",
+    "clojure"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "scheme: SICP",
+    "racket: teaching and macros",
+    "clojure: JVM pragmatism"
+   ],
+   "why": "Lisp threads recur because HN has a large nostalgic and a smaller active population."
+  },
+  {
+   "subject_id": "functional-programming",
+   "name": "Functional programming",
+   "entity_ids": [
+    "haskell",
+    "clojure",
+    "elixir",
+    "erlang"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "haskell: type systems",
+    "erlang: fault tolerance",
+    "elixir: developer joy"
+   ],
+   "why": "FP is a long-running HN identity marker, even as the specific favorite changes."
+  },
+  {
+   "subject_id": "mobile-development",
+   "name": "Mobile development",
+   "entity_ids": [
+    "swift",
+    "kotlin",
+    "flutter",
+    "react-native"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "swift: native iOS",
+    "kotlin: native Android",
+    "flutter: cross-platform"
+   ],
+   "why": "Mobile tooling debates mix platform control with cross-platform promises."
+  },
+  {
+   "subject_id": "php-legacy",
+   "name": "PHP's legacy",
+   "entity_ids": [
+    "php"
+   ],
+   "tasks": [
+    "L3"
+   ],
+   "sub_questions": [
+    "php: modern improvements",
+    "ruby: Rails gravity"
+   ],
+   "why": "HN's PHP opinions have softened over time even as its share declined."
+  },
+  {
+   "subject_id": "perl-decline",
+   "name": "Perl's decline",
+   "entity_ids": [
+    "perl"
+   ],
+   "tasks": [
+    "L3"
+   ],
+   "sub_questions": [],
+   "why": "The dataset shows one of the clearest long-term attention declines of a major language."
+  },
+  {
+   "subject_id": "data-science-workflows",
+   "name": "Data-science workflows",
+   "entity_ids": [
+    "julia"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "python: ecosystem",
+    "julia: performance",
+    "duckdb: local analytics"
+   ],
+   "why": "HN's data-science consensus moved from notebooks toward local query engines."
+  },
+  {
+   "subject_id": "browser-engine-diversity",
+   "name": "Browser engine diversity",
+   "entity_ids": [
+    "mozilla"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "engine choice",
+    "extension APIs"
+   ],
+   "why": "HN returns to the question of whether one browser engine will dominate the web."
+  },
+  {
+   "subject_id": "networking-debugging",
+   "name": "Networking debugging",
+   "entity_ids": [
+    "wireguard",
+    "openssh",
+    "nginx"
+   ],
+   "tasks": [
+    "L2"
+   ],
+   "sub_questions": [
+    "wireguard: VPN simplicity",
+    "openssh: secure access",
+    "nginx: reverse proxy"
+   ],
+   "why": "Practical network stories are among HN's most consistently useful posts."
+  },
+  {
+   "subject_id": "crypto-libraries",
+   "name": "Cryptography libraries",
+   "entity_ids": [
+    "openssl",
+    "letsencrypt",
+    "wireguard"
+   ],
+   "tasks": [
+    "L2",
+    "L3"
+   ],
+   "sub_questions": [
+    "openssl: legacy burden",
+    "letsencrypt: certificate automation"
+   ],
+   "why": "Every crypto incident turns into a thread about complexity and defaults."
+  },
+  {
+   "subject_id": "js-runtimes",
+   "name": "JavaScript runtimes",
+   "entity_ids": [
+    "nodejs",
+    "deno",
+    "bun"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "nodejs: ecosystem",
+    "deno: permissions",
+    "bun: speed"
+   ],
+   "why": "Runtime choice is a compact way to see HN's appetite for reinvention."
+  },
+  {
+   "subject_id": "rust-ecosystem",
+   "name": "Rust ecosystem",
+   "entity_ids": [
+    "rust"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "rust: compile times",
+    "tauri: desktop apps"
+   ],
+   "why": "Rust's rise is one of the clearest long arcs in the dataset."
+  },
+  {
+   "subject_id": "go-ecosystem",
+   "name": "Go ecosystem",
+   "entity_ids": [
+    "go"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "go: simplicity",
+    "docker: developer experience",
+    "kubernetes: operations"
+   ],
+   "why": "A remarkable amount of HN's infrastructure stack is written in or around Go."
+  },
+  {
+   "subject_id": "postgres-extensions",
+   "name": "Postgres extensions",
+   "entity_ids": [
+    "postgres"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "postgres: extension ecosystem",
+    "duckdb: analytics in-process"
+   ],
+   "why": "HN's database optimism increasingly concentrates on Postgres and its extensions."
+  },
+  {
+   "subject_id": "sqlite-everywhere",
+   "name": "SQLite everywhere",
+   "entity_ids": [
+    "sqlite"
+   ],
+   "tasks": [
+    "L1",
+    "L3"
+   ],
+   "sub_questions": [
+    "sqlite as app format",
+    "duckdb as analytics sibling"
+   ],
+   "why": "SQLite's humility is a recurring counterpoint to distributed-systems ambition."
+  },
+  {
+   "subject_id": "chip-design",
+   "name": "Chip design",
+   "entity_ids": [
+    "nvidia",
+    "amd",
+    "intel",
+    "apple-silicon"
+   ],
+   "tasks": [
+    "L1",
+    "L3"
+   ],
+   "sub_questions": [
+    "cpu vs gpu",
+    "x86 vs ARM",
+    "in-house silicon"
+   ],
+   "why": "Hardware threads became much more prominent as AI increased demand."
+  },
+  {
+   "subject_id": "gpu-shortage",
+   "name": "GPU shortage",
+   "entity_ids": [
+    "nvidia",
+    "rtx-4090"
+   ],
+   "tasks": [
+    "L1",
+    "L2"
+   ],
+   "sub_questions": [
+    "consumer GPUs",
+    "cloud GPUs"
+   ],
+   "why": "Scarcity changed HN's hardware conversations from benchmarks to availability. "
+  },
+  {
+   "subject_id": "local-ai",
+   "name": "Local AI",
+   "entity_ids": [
+    "llama",
+    "qwen",
+    "deepseek"
+   ],
+   "tasks": [
+    "L2"
+   ],
+   "sub_questions": [
+    "model choice",
+    "quantization",
+    "hardware"
+   ],
+   "why": "Running models locally is HN's practical answer to API dependence."
+  }
+ ],
+ "entities": [
+  {
+   "id": "go",
+   "name": "Go",
+   "kind": "language",
+   "disambiguation": "Go = the programming language; ignore the verb and common phrases.",
+   "aliases": [
+    "golang",
+    "go language",
+    "go programming language"
+   ],
+   "case_sensitive_aliases": [
+    "Go"
+   ],
+   "exclude_phrases": [
+    "go to",
+    "go back",
+    "go home",
+    "go through",
+    "go on",
+    "go from",
+    "go into",
+    "go with",
+    "go for",
+    "go down",
+    "go up",
+    "go out",
+    "go away",
+    "go by",
+    "go in",
+    "go over",
+    "go after",
+    "go against",
+    "go around",
+    "go beyond",
+    "go without",
+    "go ahead",
+    "go viral",
+    "go public",
+    "go live",
+    "go dark",
+    "go rogue",
+    "go bust",
+    "go green",
+    "go quiet",
+    "go missing",
+    "go free",
+    "go broke",
+    "go slow",
+    "go fast",
+    "go big",
+    "let go"
+   ]
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "kind": "language",
+   "disambiguation": "Rust = the programming language; ignore corrosion and the Rust Belt.",
+   "aliases": [
+    "rust-lang",
+    "rustlang",
+    "rust language"
+   ],
+   "case_sensitive_aliases": [
+    "Rust"
+   ],
+   "exclude_phrases": [
+    "rust belt",
+    "rusty",
+    "rust fungus",
+    "rust disease",
+    "rust color",
+    "rust never sleeps"
+   ]
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "kind": "language",
+   "disambiguation": "Swift = Apple's programming language; ignore the surname and shipping company.",
+   "aliases": [
+    "swift language",
+    "swiftui",
+    "swift.org"
+   ],
+   "case_sensitive_aliases": [
+    "Swift"
+   ],
+   "exclude_phrases": [
+    "taylor swift",
+    "swift transportation",
+    "swift boat",
+    "swift current"
+   ]
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "kind": "language",
+   "disambiguation": "Python = the programming language; ignore the snake and comedy troupe.",
+   "aliases": [
+    "python language",
+    "python3",
+    "cpython"
+   ],
+   "case_sensitive_aliases": [
+    "Python"
+   ],
+   "exclude_phrases": [
+    "python snake",
+    "monty python",
+    "ball python",
+    "burmese python"
+   ]
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "kind": "language",
+   "disambiguation": "Ruby = the programming language; ignore the gemstone and given name.",
+   "aliases": [
+    "ruby language",
+    "ruby-lang",
+    "rubygems"
+   ],
+   "case_sensitive_aliases": [
+    "Ruby"
+   ],
+   "exclude_phrases": [
+    "ruby gemstone",
+    "ruby red",
+    "ruby bridges",
+    "ruby slippers"
+   ]
+  },
+  {
+   "id": "javascript",
+   "name": "JavaScript",
+   "kind": "language",
+   "disambiguation": "JavaScript = the web scripting language; not Java.",
+   "aliases": [
+    "javascript",
+    "ecmascript"
+   ],
+   "case_sensitive_aliases": [
+    "JavaScript"
+   ],
+   "exclude_phrases": [
+    "java"
+   ]
+  },
+  {
+   "id": "typescript",
+   "name": "TypeScript",
+   "kind": "language",
+   "disambiguation": "TypeScript = Microsoft's typed superset of JavaScript.",
+   "aliases": [
+    "typescript",
+    "ts language"
+   ],
+   "case_sensitive_aliases": [
+    "TypeScript"
+   ],
+   "exclude_phrases": [
+    "ts file"
+   ]
+  },
+  {
+   "id": "c",
+   "name": "C",
+   "kind": "language",
+   "disambiguation": "C = the programming language; ignore vitamin C and abbreviations.",
+   "aliases": [
+    "c language",
+    "ansi c",
+    "c99",
+    "c23"
+   ],
+   "case_sensitive_aliases": [
+    "C"
+   ],
+   "exclude_phrases": [
+    "c++",
+    "c#",
+    "vitamin c",
+    "c-section",
+    "c. difficile",
+    "c-span",
+    "plan c",
+    "c-note",
+    "c-level"
+   ]
+  },
+  {
+   "id": "cpp",
+   "name": "C++",
+   "kind": "language",
+   "disambiguation": "C++ = the programming language; always written with two plus signs.",
+   "aliases": [
+    "cpp",
+    "c plus plus",
+    "c++ language"
+   ],
+   "case_sensitive_aliases": [
+    "C++"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "csharp",
+   "name": "C#",
+   "kind": "language",
+   "disambiguation": "C# = Microsoft's .NET language; not a musical note.",
+   "aliases": [
+    "csharp",
+    "c sharp",
+    "c-sharp"
+   ],
+   "case_sensitive_aliases": [
+    "C#"
+   ],
+   "exclude_phrases": [
+    "c# chord"
+   ]
+  },
+  {
+   "id": "java",
+   "name": "Java",
+   "kind": "language",
+   "disambiguation": "Java = the JVM programming language; ignore the island and JavaScript.",
+   "aliases": [
+    "java language",
+    "jvm"
+   ],
+   "case_sensitive_aliases": [
+    "Java"
+   ],
+   "exclude_phrases": [
+    "java island",
+    "javascript",
+    "java sparrow",
+    "java coffee"
+   ]
+  },
+  {
+   "id": "php",
+   "name": "PHP",
+   "kind": "language",
+   "disambiguation": "PHP = the server-side scripting language.",
+   "aliases": [
+    "php language",
+    "php8",
+    "php 8"
+   ],
+   "case_sensitive_aliases": [
+    "PHP"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "perl",
+   "name": "Perl",
+   "kind": "language",
+   "disambiguation": "Perl = the scripting language, including Raku descendants.",
+   "aliases": [
+    "perl language",
+    "perl6",
+    "raku"
+   ],
+   "case_sensitive_aliases": [
+    "Perl"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "haskell",
+   "name": "Haskell",
+   "kind": "language",
+   "disambiguation": "Haskell = the functional programming language.",
+   "aliases": [
+    "haskell language",
+    "ghc"
+   ],
+   "case_sensitive_aliases": [
+    "Haskell"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "clojure",
+   "name": "Clojure",
+   "kind": "language",
+   "disambiguation": "Clojure = the Lisp dialect on the JVM.",
+   "aliases": [
+    "clojure",
+    "clojurescript"
+   ],
+   "case_sensitive_aliases": [
+    "Clojure"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "scala",
+   "name": "Scala",
+   "kind": "language",
+   "disambiguation": "Scala = the JVM language; ignore theaters and places.",
+   "aliases": [
+    "scala language",
+    "scala-lang"
+   ],
+   "case_sensitive_aliases": [
+    "Scala"
+   ],
+   "exclude_phrases": [
+    "la scala",
+    "scala theater",
+    "scala radio"
+   ]
+  },
+  {
+   "id": "kotlin",
+   "name": "Kotlin",
+   "kind": "language",
+   "disambiguation": "Kotlin = JetBrains' JVM and Android language.",
+   "aliases": [
+    "kotlin language",
+    "kotlinlang"
+   ],
+   "case_sensitive_aliases": [
+    "Kotlin"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "elixir",
+   "name": "Elixir",
+   "kind": "language",
+   "disambiguation": "Elixir = the Erlang-VM language; ignore potions.",
+   "aliases": [
+    "elixir language",
+    "elixirlang"
+   ],
+   "case_sensitive_aliases": [
+    "Elixir"
+   ],
+   "exclude_phrases": [
+    "elixir of life",
+    "elixir medicine"
+   ]
+  },
+  {
+   "id": "erlang",
+   "name": "Erlang",
+   "kind": "language",
+   "disambiguation": "Erlang = the concurrent language and BEAM ecosystem.",
+   "aliases": [
+    "erlang language",
+    "beam vm",
+    "otp"
+   ],
+   "case_sensitive_aliases": [
+    "Erlang"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "zig",
+   "name": "Zig",
+   "kind": "language",
+   "disambiguation": "Zig = the systems language; ignore zigzag phrasing.",
+   "aliases": [
+    "zig language",
+    "ziglang"
+   ],
+   "case_sensitive_aliases": [
+    "Zig"
+   ],
+   "exclude_phrases": [
+    "zigzag",
+    "zig when"
+   ]
+  },
+  {
+   "id": "nim",
+   "name": "Nim",
+   "kind": "language",
+   "disambiguation": "Nim = the programming language; not the game.",
+   "aliases": [
+    "nim language",
+    "nim-lang"
+   ],
+   "case_sensitive_aliases": [
+    "Nim"
+   ],
+   "exclude_phrases": [
+    "nim game"
+   ]
+  },
+  {
+   "id": "lua",
+   "name": "Lua",
+   "kind": "language",
+   "disambiguation": "Lua = the embeddable scripting language.",
+   "aliases": [
+    "lua language",
+    "lua-lang"
+   ],
+   "case_sensitive_aliases": [
+    "Lua"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "julia",
+   "name": "Julia",
+   "kind": "language",
+   "disambiguation": "Julia = the scientific computing language; ignore the given name and fractal set.",
+   "aliases": [
+    "julia language",
+    "julialang"
+   ],
+   "case_sensitive_aliases": [
+    "Julia"
+   ],
+   "exclude_phrases": [
+    "julia set"
+   ]
+  },
+  {
+   "id": "racket",
+   "name": "Racket",
+   "kind": "language",
+   "disambiguation": "Racket = the Lisp-family language; ignore sports equipment.",
+   "aliases": [
+    "racket language",
+    "racket-lang"
+   ],
+   "case_sensitive_aliases": [
+    "Racket"
+   ],
+   "exclude_phrases": [
+    "racket sports",
+    "tennis racket",
+    "racket noise"
+   ]
+  },
+  {
+   "id": "scheme",
+   "name": "Scheme",
+   "kind": "language",
+   "disambiguation": "Scheme = the Lisp dialect; ignore plans and color schemes.",
+   "aliases": [
+    "scheme language",
+    "chez scheme",
+    "racket scheme"
+   ],
+   "case_sensitive_aliases": [
+    "Scheme"
+   ],
+   "exclude_phrases": [
+    "color scheme",
+    "scheme plan",
+    "ponzi scheme"
+   ]
+  },
+  {
+   "id": "common-lisp",
+   "name": "Common Lisp",
+   "kind": "language",
+   "disambiguation": "Common Lisp = the standardized Lisp dialect.",
+   "aliases": [
+    "common lisp",
+    "sbcl",
+    "clisp"
+   ],
+   "case_sensitive_aliases": [
+    "Common Lisp"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "prolog",
+   "name": "Prolog",
+   "kind": "language",
+   "disambiguation": "Prolog = the logic programming language.",
+   "aliases": [
+    "prolog language",
+    "swi-prolog"
+   ],
+   "case_sensitive_aliases": [
+    "Prolog"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "ocaml",
+   "name": "OCaml",
+   "kind": "language",
+   "disambiguation": "OCaml = the ML-family language.",
+   "aliases": [
+    "ocaml language",
+    "ocaml-lang"
+   ],
+   "case_sensitive_aliases": [
+    "OCaml"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "react",
+   "name": "React",
+   "kind": "framework",
+   "disambiguation": "React = the JavaScript UI library; ignore the verb.",
+   "aliases": [
+    "reactjs",
+    "react.js"
+   ],
+   "case_sensitive_aliases": [
+    "React"
+   ],
+   "exclude_phrases": [
+    "react to",
+    "reactive",
+    "reaction"
+   ]
+  },
+  {
+   "id": "vue",
+   "name": "Vue",
+   "kind": "framework",
+   "disambiguation": "Vue = the JavaScript framework; ignore cinema chains.",
+   "aliases": [
+    "vuejs",
+    "vue.js"
+   ],
+   "case_sensitive_aliases": [
+    "Vue"
+   ],
+   "exclude_phrases": [
+    "vue cinema"
+   ]
+  },
+  {
+   "id": "angular",
+   "name": "Angular",
+   "kind": "framework",
+   "disambiguation": "Angular = the web framework; ignore geometry and physics.",
+   "aliases": [
+    "angularjs",
+    "angular.io"
+   ],
+   "case_sensitive_aliases": [
+    "Angular"
+   ],
+   "exclude_phrases": [
+    "angular momentum",
+    "angular velocity"
+   ]
+  },
+  {
+   "id": "svelte",
+   "name": "Svelte",
+   "kind": "framework",
+   "disambiguation": "Svelte = the compiled JavaScript UI framework.",
+   "aliases": [
+    "sveltejs",
+    "svelte framework"
+   ],
+   "case_sensitive_aliases": [
+    "Svelte"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "nextjs",
+   "name": "Next.js",
+   "kind": "framework",
+   "disambiguation": "Next.js = the React web framework.",
+   "aliases": [
+    "next.js",
+    "nextjs"
+   ],
+   "case_sensitive_aliases": [
+    "Next.js"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "nodejs",
+   "name": "Node.js",
+   "kind": "framework",
+   "disambiguation": "Node.js = the JavaScript runtime; ignore graph nodes.",
+   "aliases": [
+    "node.js",
+    "nodejs"
+   ],
+   "case_sensitive_aliases": [
+    "Node.js"
+   ],
+   "exclude_phrases": [
+    "node graph",
+    "network node",
+    "lymph node"
+   ]
+  },
+  {
+   "id": "deno",
+   "name": "Deno",
+   "kind": "framework",
+   "disambiguation": "Deno = the JavaScript/TypeScript runtime.",
+   "aliases": [
+    "deno runtime",
+    "deno.land"
+   ],
+   "case_sensitive_aliases": [
+    "Deno"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "bun",
+   "name": "Bun",
+   "kind": "framework",
+   "disambiguation": "Bun = the JavaScript runtime and package manager; ignore bread.",
+   "aliases": [
+    "bun.js",
+    "bunjs"
+   ],
+   "case_sensitive_aliases": [
+    "Bun"
+   ],
+   "exclude_phrases": [
+    "bun bread",
+    "bun hairstyle"
+   ]
+  },
+  {
+   "id": "django",
+   "name": "Django",
+   "kind": "framework",
+   "disambiguation": "Django = the Python web framework; ignore the film.",
+   "aliases": [
+    "django framework",
+    "djangoproject"
+   ],
+   "case_sensitive_aliases": [
+    "Django"
+   ],
+   "exclude_phrases": [
+    "django unchained"
+   ]
+  },
+  {
+   "id": "flask",
+   "name": "Flask",
+   "kind": "framework",
+   "disambiguation": "Flask = the Python web framework; ignore lab glassware.",
+   "aliases": [
+    "flask framework",
+    "flask python"
+   ],
+   "case_sensitive_aliases": [
+    "Flask"
+   ],
+   "exclude_phrases": [
+    "erlenmeyer flask",
+    "flask bottle"
+   ]
+  },
+  {
+   "id": "fastapi",
+   "name": "FastAPI",
+   "kind": "framework",
+   "disambiguation": "FastAPI = the Python web framework.",
+   "aliases": [
+    "fastapi python"
+   ],
+   "case_sensitive_aliases": [
+    "FastAPI"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "rails",
+   "name": "Ruby on Rails",
+   "kind": "framework",
+   "disambiguation": "Rails = the Ruby web framework; ignore physical rails.",
+   "aliases": [
+    "ruby on rails",
+    "rails framework"
+   ],
+   "case_sensitive_aliases": [
+    "Rails"
+   ],
+   "exclude_phrases": [
+    "train rails",
+    "railway rails",
+    "guardrails"
+   ]
+  },
+  {
+   "id": "laravel",
+   "name": "Laravel",
+   "kind": "framework",
+   "disambiguation": "Laravel = the PHP web framework.",
+   "aliases": [
+    "laravel php"
+   ],
+   "case_sensitive_aliases": [
+    "Laravel"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "phoenix",
+   "name": "Phoenix",
+   "kind": "framework",
+   "disambiguation": "Phoenix = the Elixir web framework; ignore the city and mythic bird.",
+   "aliases": [
+    "phoenix framework",
+    "phoenix elixir"
+   ],
+   "case_sensitive_aliases": [
+    "Phoenix"
+   ],
+   "exclude_phrases": [
+    "phoenix arizona",
+    "phoenix bird",
+    "phoenix suns"
+   ]
+  },
+  {
+   "id": "jquery",
+   "name": "jQuery",
+   "kind": "library",
+   "disambiguation": "jQuery = the classic JavaScript DOM library.",
+   "aliases": [
+    "jquery"
+   ],
+   "case_sensitive_aliases": [
+    "jQuery"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "bootstrap",
+   "name": "Bootstrap",
+   "kind": "framework",
+   "disambiguation": "Bootstrap = the CSS framework; ignore bootstrapping in business and statistics.",
+   "aliases": [
+    "bootstrap css",
+    "twitter bootstrap"
+   ],
+   "case_sensitive_aliases": [
+    "Bootstrap"
+   ],
+   "exclude_phrases": [
+    "bootstrapping",
+    "bootstrap startup",
+    "bootstrap method"
+   ]
+  },
+  {
+   "id": "tailwindcss",
+   "name": "Tailwind CSS",
+   "kind": "framework",
+   "disambiguation": "Tailwind = the utility-first CSS framework.",
+   "aliases": [
+    "tailwind",
+    "tailwind css"
+   ],
+   "case_sensitive_aliases": [
+    "Tailwind"
+   ],
+   "exclude_phrases": [
+    "tailwind weather"
+   ]
+  },
+  {
+   "id": "htmx",
+   "name": "htmx",
+   "kind": "library",
+   "disambiguation": "htmx = the hypermedia-driven HTML library.",
+   "aliases": [
+    "htmx",
+    "intercoolerjs"
+   ],
+   "case_sensitive_aliases": [
+    "htmx"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "electron",
+   "name": "Electron",
+   "kind": "framework",
+   "disambiguation": "Electron = the desktop web-app framework; ignore the particle.",
+   "aliases": [
+    "electron.js",
+    "electronjs"
+   ],
+   "case_sensitive_aliases": [
+    "Electron"
+   ],
+   "exclude_phrases": [
+    "electron particle",
+    "electron microscope"
+   ]
+  },
+  {
+   "id": "tauri",
+   "name": "Tauri",
+   "kind": "framework",
+   "disambiguation": "Tauri = the Rust-backed desktop app framework.",
+   "aliases": [
+    "tauri app"
+   ],
+   "case_sensitive_aliases": [
+    "Tauri"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "flutter",
+   "name": "Flutter",
+   "kind": "framework",
+   "disambiguation": "Flutter = Google's UI toolkit; ignore the verb.",
+   "aliases": [
+    "flutter framework",
+    "flutter dart"
+   ],
+   "case_sensitive_aliases": [
+    "Flutter"
+   ],
+   "exclude_phrases": [
+    "flutter heart",
+    "fluttering"
+   ]
+  },
+  {
+   "id": "react-native",
+   "name": "React Native",
+   "kind": "framework",
+   "disambiguation": "React Native = the mobile framework built on React.",
+   "aliases": [
+    "react native"
+   ],
+   "case_sensitive_aliases": [
+    "React Native"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "webassembly",
+   "name": "WebAssembly",
+   "kind": "concept",
+   "disambiguation": "WebAssembly = the portable binary instruction format for the web and beyond.",
+   "aliases": [
+    "webassembly",
+    "wasm"
+   ],
+   "case_sensitive_aliases": [
+    "WebAssembly"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "webgpu",
+   "name": "WebGPU",
+   "kind": "concept",
+   "disambiguation": "WebGPU = the browser GPU API.",
+   "aliases": [
+    "webgpu"
+   ],
+   "case_sensitive_aliases": [
+    "WebGPU"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "webrtc",
+   "name": "WebRTC",
+   "kind": "concept",
+   "disambiguation": "WebRTC = the browser real-time audio and video standard.",
+   "aliases": [
+    "webrtc"
+   ],
+   "case_sensitive_aliases": [
+    "WebRTC"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "graphql",
+   "name": "GraphQL",
+   "kind": "framework",
+   "disambiguation": "GraphQL = the API query language.",
+   "aliases": [
+    "graphql"
+   ],
+   "case_sensitive_aliases": [
+    "GraphQL"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "grpc",
+   "name": "gRPC",
+   "kind": "framework",
+   "disambiguation": "gRPC = the remote procedure call framework.",
+   "aliases": [
+    "grpc"
+   ],
+   "case_sensitive_aliases": [
+    "gRPC"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "protobuf",
+   "name": "Protocol Buffers",
+   "kind": "library",
+   "disambiguation": "Protocol Buffers = the binary serialization format.",
+   "aliases": [
+    "protobuf",
+    "protocol buffers"
+   ],
+   "case_sensitive_aliases": [
+    "Protobuf"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes",
+   "kind": "platform",
+   "disambiguation": "Kubernetes = the container orchestration platform.",
+   "aliases": [
+    "kubernetes",
+    "k8s"
+   ],
+   "case_sensitive_aliases": [
+    "Kubernetes"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "docker",
+   "name": "Docker",
+   "kind": "platform",
+   "disambiguation": "Docker = the container platform.",
+   "aliases": [
+    "docker container",
+    "docker engine"
+   ],
+   "case_sensitive_aliases": [
+    "Docker"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "podman",
+   "name": "Podman",
+   "kind": "platform",
+   "disambiguation": "Podman = the daemonless container engine.",
+   "aliases": [
+    "podman container"
+   ],
+   "case_sensitive_aliases": [
+    "Podman"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "terraform",
+   "name": "Terraform",
+   "kind": "platform",
+   "disambiguation": "Terraform = the infrastructure-as-code tool; ignore terraforming planets.",
+   "aliases": [
+    "terraform iac"
+   ],
+   "case_sensitive_aliases": [
+    "Terraform"
+   ],
+   "exclude_phrases": [
+    "terraform mars",
+    "terraforming"
+   ]
+  },
+  {
+   "id": "ansible",
+   "name": "Ansible",
+   "kind": "platform",
+   "disambiguation": "Ansible = the configuration-management tool.",
+   "aliases": [
+    "ansible automation"
+   ],
+   "case_sensitive_aliases": [
+    "Ansible"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "nginx",
+   "name": "nginx",
+   "kind": "platform",
+   "disambiguation": "nginx = the web server and reverse proxy.",
+   "aliases": [
+    "nginx",
+    "engine x"
+   ],
+   "case_sensitive_aliases": [
+    "nginx"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "apache-http",
+   "name": "Apache HTTP Server",
+   "kind": "platform",
+   "disambiguation": "Apache HTTP Server = the web server; ignore helicopters and places.",
+   "aliases": [
+    "apache http server",
+    "httpd",
+    "apache web server"
+   ],
+   "case_sensitive_aliases": [
+    "Apache"
+   ],
+   "exclude_phrases": [
+    "apache helicopter",
+    "apache tribe",
+    "apache junction"
+   ]
+  },
+  {
+   "id": "caddy",
+   "name": "Caddy",
+   "kind": "platform",
+   "disambiguation": "Caddy = the web server; ignore golf and tea containers.",
+   "aliases": [
+    "caddy server",
+    "caddyserver"
+   ],
+   "case_sensitive_aliases": [
+    "Caddy"
+   ],
+   "exclude_phrases": [
+    "caddy golf",
+    "tea caddy"
+   ]
+  },
+  {
+   "id": "postgres",
+   "name": "PostgreSQL",
+   "kind": "database",
+   "disambiguation": "PostgreSQL = the relational database.",
+   "aliases": [
+    "postgresql",
+    "postgres"
+   ],
+   "case_sensitive_aliases": [
+    "PostgreSQL"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "mysql",
+   "name": "MySQL",
+   "kind": "database",
+   "disambiguation": "MySQL = the relational database.",
+   "aliases": [
+    "mysql"
+   ],
+   "case_sensitive_aliases": [
+    "MySQL"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "mongodb",
+   "name": "MongoDB",
+   "kind": "database",
+   "disambiguation": "MongoDB = the document database.",
+   "aliases": [
+    "mongodb",
+    "mongo"
+   ],
+   "case_sensitive_aliases": [
+    "MongoDB"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "redis",
+   "name": "Redis",
+   "kind": "database",
+   "disambiguation": "Redis = the in-memory data store.",
+   "aliases": [
+    "redis cache"
+   ],
+   "case_sensitive_aliases": [
+    "Redis"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "sqlite",
+   "name": "SQLite",
+   "kind": "database",
+   "disambiguation": "SQLite = the embedded relational database.",
+   "aliases": [
+    "sqlite3",
+    "sqlite database"
+   ],
+   "case_sensitive_aliases": [
+    "SQLite"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "duckdb",
+   "name": "DuckDB",
+   "kind": "database",
+   "disambiguation": "DuckDB = the embedded analytical database.",
+   "aliases": [
+    "duckdb"
+   ],
+   "case_sensitive_aliases": [
+    "DuckDB"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "clickhouse",
+   "name": "ClickHouse",
+   "kind": "database",
+   "disambiguation": "ClickHouse = the column-oriented analytical database.",
+   "aliases": [
+    "clickhouse"
+   ],
+   "case_sensitive_aliases": [
+    "ClickHouse"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "elasticsearch",
+   "name": "Elasticsearch",
+   "kind": "database",
+   "disambiguation": "Elasticsearch = the search and analytics engine.",
+   "aliases": [
+    "elasticsearch",
+    "elastic search"
+   ],
+   "case_sensitive_aliases": [
+    "Elasticsearch"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "kafka",
+   "name": "Apache Kafka",
+   "kind": "platform",
+   "disambiguation": "Kafka = the event-streaming platform; ignore the surname.",
+   "aliases": [
+    "kafka",
+    "apache kafka"
+   ],
+   "case_sensitive_aliases": [
+    "Kafka"
+   ],
+   "exclude_phrases": [
+    "franz kafka"
+   ]
+  },
+  {
+   "id": "rabbitmq",
+   "name": "RabbitMQ",
+   "kind": "platform",
+   "disambiguation": "RabbitMQ = the message broker.",
+   "aliases": [
+    "rabbitmq"
+   ],
+   "case_sensitive_aliases": [
+    "RabbitMQ"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "prometheus",
+   "name": "Prometheus",
+   "kind": "platform",
+   "disambiguation": "Prometheus = the monitoring system; ignore the myth and film.",
+   "aliases": [
+    "prometheus monitoring"
+   ],
+   "case_sensitive_aliases": [
+    "Prometheus"
+   ],
+   "exclude_phrases": [
+    "prometheus mythology",
+    "prometheus movie"
+   ]
+  },
+  {
+   "id": "grafana",
+   "name": "Grafana",
+   "kind": "platform",
+   "disambiguation": "Grafana = the observability dashboard platform.",
+   "aliases": [
+    "grafana dashboards"
+   ],
+   "case_sensitive_aliases": [
+    "Grafana"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "kind": "platform",
+   "disambiguation": "Git = the version control system.",
+   "aliases": [
+    "git scm"
+   ],
+   "case_sensitive_aliases": [
+    "Git"
+   ],
+   "exclude_phrases": [
+    "git insult"
+   ]
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "kind": "platform",
+   "disambiguation": "GitHub = the code hosting platform.",
+   "aliases": [
+    "github.com",
+    "github inc"
+   ],
+   "case_sensitive_aliases": [
+    "GitHub"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "gitlab",
+   "name": "GitLab",
+   "kind": "platform",
+   "disambiguation": "GitLab = the DevOps and code hosting platform.",
+   "aliases": [
+    "gitlab.com",
+    "gitlab inc"
+   ],
+   "case_sensitive_aliases": [
+    "GitLab"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "sourcehut",
+   "name": "SourceHut",
+   "kind": "platform",
+   "disambiguation": "SourceHut = the minimalist code hosting and collaboration suite.",
+   "aliases": [
+    "sourcehut",
+    "sr.ht"
+   ],
+   "case_sensitive_aliases": [
+    "SourceHut"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "codeberg",
+   "name": "Codeberg",
+   "kind": "platform",
+   "disambiguation": "Codeberg = the European non-profit code hosting platform.",
+   "aliases": [
+    "codeberg.org",
+    "codeberg"
+   ],
+   "case_sensitive_aliases": [
+    "Codeberg"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "forgejo",
+   "name": "Forgejo",
+   "kind": "platform",
+   "disambiguation": "Forgejo = the self-hosted Git forge.",
+   "aliases": [
+    "forgejo"
+   ],
+   "case_sensitive_aliases": [
+    "Forgejo"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "jujutsu",
+   "name": "Jujutsu",
+   "kind": "platform",
+   "disambiguation": "Jujutsu = the version control system; ignore martial arts and anime.",
+   "aliases": [
+    "jujutsu vcs",
+    "jj vcs"
+   ],
+   "case_sensitive_aliases": [
+    "Jujutsu"
+   ],
+   "exclude_phrases": [
+    "jujutsu martial art",
+    "jujutsu kaisen"
+   ]
+  },
+  {
+   "id": "mercurial",
+   "name": "Mercurial",
+   "kind": "platform",
+   "disambiguation": "Mercurial = the distributed version control system.",
+   "aliases": [
+    "mercurial scm",
+    "hg"
+   ],
+   "case_sensitive_aliases": [
+    "Mercurial"
+   ],
+   "exclude_phrases": [
+    "mercurial temperament"
+   ]
+  },
+  {
+   "id": "fossil",
+   "name": "Fossil",
+   "kind": "platform",
+   "disambiguation": "Fossil = the version control and bug-tracking system; ignore paleontology.",
+   "aliases": [
+    "fossil scm"
+   ],
+   "case_sensitive_aliases": [
+    "Fossil"
+   ],
+   "exclude_phrases": [
+    "fossil rock",
+    "fossil fuel"
+   ]
+  },
+  {
+   "id": "vim",
+   "name": "Vim",
+   "kind": "product",
+   "disambiguation": "Vim = the modal text editor.",
+   "aliases": [
+    "vim editor",
+    "vi improved"
+   ],
+   "case_sensitive_aliases": [
+    "Vim"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "neovim",
+   "name": "Neovim",
+   "kind": "product",
+   "disambiguation": "Neovim = the Vim fork and refactor.",
+   "aliases": [
+    "neovim",
+    "nvim"
+   ],
+   "case_sensitive_aliases": [
+    "Neovim"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "emacs",
+   "name": "Emacs",
+   "kind": "product",
+   "disambiguation": "Emacs = the extensible editor and environment.",
+   "aliases": [
+    "emacs editor",
+    "gnu emacs"
+   ],
+   "case_sensitive_aliases": [
+    "Emacs"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "vscode",
+   "name": "VS Code",
+   "kind": "product",
+   "disambiguation": "VS Code = Microsoft's code editor; distinct from Visual Studio.",
+   "aliases": [
+    "vs code",
+    "visual studio code",
+    "vscode"
+   ],
+   "case_sensitive_aliases": [
+    "VS Code"
+   ],
+   "exclude_phrases": [
+    "visual studio"
+   ]
+  },
+  {
+   "id": "sublime-text",
+   "name": "Sublime Text",
+   "kind": "product",
+   "disambiguation": "Sublime Text = the proprietary code editor.",
+   "aliases": [
+    "sublime text",
+    "sublime editor"
+   ],
+   "case_sensitive_aliases": [
+    "Sublime Text"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "atom",
+   "name": "Atom",
+   "kind": "product",
+   "disambiguation": "Atom = the retired text editor; ignore physics.",
+   "aliases": [
+    "atom editor",
+    "atom ide"
+   ],
+   "case_sensitive_aliases": [
+    "Atom"
+   ],
+   "exclude_phrases": [
+    "atom physics",
+    "atom bomb",
+    "atomic"
+   ]
+  },
+  {
+   "id": "zed",
+   "name": "Zed",
+   "kind": "product",
+   "disambiguation": "Zed = the collaborative code editor.",
+   "aliases": [
+    "zed editor",
+    "zed.dev"
+   ],
+   "case_sensitive_aliases": [
+    "Zed"
+   ],
+   "exclude_phrases": [
+    "zed letter",
+    "zed tv"
+   ]
+  },
+  {
+   "id": "helix",
+   "name": "Helix",
+   "kind": "product",
+   "disambiguation": "Helix = the modal text editor; ignore geometry and biology.",
+   "aliases": [
+    "helix editor",
+    "helix-editor"
+   ],
+   "case_sensitive_aliases": [
+    "Helix"
+   ],
+   "exclude_phrases": [
+    "helix shape",
+    "double helix"
+   ]
+  },
+  {
+   "id": "tmux",
+   "name": "tmux",
+   "kind": "product",
+   "disambiguation": "tmux = the terminal multiplexer.",
+   "aliases": [
+    "tmux terminal",
+    "tmux multiplexer"
+   ],
+   "case_sensitive_aliases": [
+    "tmux"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "bash",
+   "name": "Bash",
+   "kind": "language",
+   "disambiguation": "Bash = the Unix shell and scripting language.",
+   "aliases": [
+    "bash shell",
+    "bourne again shell"
+   ],
+   "case_sensitive_aliases": [
+    "Bash"
+   ],
+   "exclude_phrases": [
+    "bash party"
+   ]
+  },
+  {
+   "id": "zsh",
+   "name": "Zsh",
+   "kind": "language",
+   "disambiguation": "Zsh = the extended Bourne-style shell.",
+   "aliases": [
+    "zsh shell",
+    "z shell"
+   ],
+   "case_sensitive_aliases": [
+    "Zsh"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "fish",
+   "name": "Fish shell",
+   "kind": "language",
+   "disambiguation": "Fish = the friendly interactive shell; ignore animals.",
+   "aliases": [
+    "fish shell",
+    "fishshell"
+   ],
+   "case_sensitive_aliases": [
+    "Fish"
+   ],
+   "exclude_phrases": [
+    "fish animal",
+    "fish tank",
+    "fishing"
+   ]
+  },
+  {
+   "id": "powershell",
+   "name": "PowerShell",
+   "kind": "language",
+   "disambiguation": "PowerShell = Microsoft's shell and scripting language.",
+   "aliases": [
+    "powershell",
+    "pwsh"
+   ],
+   "case_sensitive_aliases": [
+    "PowerShell"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "wireguard",
+   "name": "WireGuard",
+   "kind": "concept",
+   "disambiguation": "WireGuard = the modern VPN protocol.",
+   "aliases": [
+    "wireguard vpn"
+   ],
+   "case_sensitive_aliases": [
+    "WireGuard"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "openssh",
+   "name": "OpenSSH",
+   "kind": "product",
+   "disambiguation": "OpenSSH = the secure shell implementation.",
+   "aliases": [
+    "openssh",
+    "ssh"
+   ],
+   "case_sensitive_aliases": [
+    "OpenSSH"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "openssl",
+   "name": "OpenSSL",
+   "kind": "library",
+   "disambiguation": "OpenSSL = the TLS and cryptography library.",
+   "aliases": [
+    "openssl"
+   ],
+   "case_sensitive_aliases": [
+    "OpenSSL"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "letsencrypt",
+   "name": "Let's Encrypt",
+   "kind": "platform",
+   "disambiguation": "Let's Encrypt = the free certificate authority.",
+   "aliases": [
+    "letsencrypt",
+    "let's encrypt"
+   ],
+   "case_sensitive_aliases": [
+    "Let's Encrypt"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "tor",
+   "name": "Tor",
+   "kind": "platform",
+   "disambiguation": "Tor = the anonymizing network and browser.",
+   "aliases": [
+    "tor network",
+    "tor browser",
+    "torproject"
+   ],
+   "case_sensitive_aliases": [
+    "Tor"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "signal",
+   "name": "Signal",
+   "kind": "platform",
+   "disambiguation": "Signal = the encrypted messenger; ignore electronics and traffic.",
+   "aliases": [
+    "signal messenger",
+    "signal app"
+   ],
+   "case_sensitive_aliases": [
+    "Signal"
+   ],
+   "exclude_phrases": [
+    "signal processing",
+    "signal-to-noise",
+    "signal strength",
+    "traffic signal",
+    "radio signal",
+    "signal generator"
+   ]
+  },
+  {
+   "id": "matrix",
+   "name": "Matrix",
+   "kind": "platform",
+   "disambiguation": "Matrix = the federated chat protocol; ignore the film and mathematics.",
+   "aliases": [
+    "matrix protocol",
+    "matrix.org"
+   ],
+   "case_sensitive_aliases": [
+    "Matrix"
+   ],
+   "exclude_phrases": [
+    "the matrix",
+    "matrix multiplication",
+    "matrix algebra",
+    "matrix decomposition",
+    "matrix rain"
+   ]
+  },
+  {
+   "id": "mastodon",
+   "name": "Mastodon",
+   "kind": "platform",
+   "disambiguation": "Mastodon = the federated social network; ignore the extinct animal.",
+   "aliases": [
+    "mastodon social"
+   ],
+   "case_sensitive_aliases": [
+    "Mastodon"
+   ],
+   "exclude_phrases": [
+    "mastodon fossil",
+    "mastodons"
+   ]
+  },
+  {
+   "id": "bluesky",
+   "name": "Bluesky",
+   "kind": "platform",
+   "disambiguation": "Bluesky = the AT Protocol social platform.",
+   "aliases": [
+    "bluesky",
+    "bsky"
+   ],
+   "case_sensitive_aliases": [
+    "Bluesky"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "activitypub",
+   "name": "ActivityPub",
+   "kind": "concept",
+   "disambiguation": "ActivityPub = the federated social networking protocol.",
+   "aliases": [
+    "activitypub",
+    "activity pub"
+   ],
+   "case_sensitive_aliases": [
+    "ActivityPub"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "ipfs",
+   "name": "IPFS",
+   "kind": "concept",
+   "disambiguation": "IPFS = the content-addressed peer-to-peer file system.",
+   "aliases": [
+    "ipfs",
+    "interplanetary file system"
+   ],
+   "case_sensitive_aliases": [
+    "IPFS"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "bittorrent",
+   "name": "BitTorrent",
+   "kind": "concept",
+   "disambiguation": "BitTorrent = the peer-to-peer file-sharing protocol.",
+   "aliases": [
+    "bittorrent"
+   ],
+   "case_sensitive_aliases": [
+    "BitTorrent"
+   ],
+   "exclude_phrases": [
+    "torrential"
+   ]
+  },
+  {
+   "id": "linux",
+   "name": "Linux",
+   "kind": "platform",
+   "disambiguation": "Linux = the kernel and its ecosystem.",
+   "aliases": [
+    "linux kernel",
+    "gnu/linux"
+   ],
+   "case_sensitive_aliases": [
+    "Linux"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "freebsd",
+   "name": "FreeBSD",
+   "kind": "platform",
+   "disambiguation": "FreeBSD = the BSD-derived operating system.",
+   "aliases": [
+    "freebsd"
+   ],
+   "case_sensitive_aliases": [
+    "FreeBSD"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "openbsd",
+   "name": "OpenBSD",
+   "kind": "platform",
+   "disambiguation": "OpenBSD = the security-focused BSD operating system.",
+   "aliases": [
+    "openbsd"
+   ],
+   "case_sensitive_aliases": [
+    "OpenBSD"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "netbsd",
+   "name": "NetBSD",
+   "kind": "platform",
+   "disambiguation": "NetBSD = the portable BSD operating system.",
+   "aliases": [
+    "netbsd"
+   ],
+   "case_sensitive_aliases": [
+    "NetBSD"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "haiku",
+   "name": "Haiku",
+   "kind": "platform",
+   "disambiguation": "Haiku = the BeOS-inspired operating system; ignore poetry.",
+   "aliases": [
+    "haiku os",
+    "haiku-os"
+   ],
+   "case_sensitive_aliases": [
+    "Haiku"
+   ],
+   "exclude_phrases": [
+    "haiku poem",
+    "haikus"
+   ]
+  },
+  {
+   "id": "serenityos",
+   "name": "SerenityOS",
+   "kind": "platform",
+   "disambiguation": "SerenityOS = the from-scratch Unix-like operating system.",
+   "aliases": [
+    "serenityos",
+    "serenity os"
+   ],
+   "case_sensitive_aliases": [
+    "SerenityOS"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "redox",
+   "name": "Redox OS",
+   "kind": "platform",
+   "disambiguation": "Redox = the Rust-based operating system; ignore chemistry.",
+   "aliases": [
+    "redox os"
+   ],
+   "case_sensitive_aliases": [
+    "Redox"
+   ],
+   "exclude_phrases": [
+    "redox reaction",
+    "redox potential"
+   ]
+  },
+  {
+   "id": "qemu",
+   "name": "QEMU",
+   "kind": "platform",
+   "disambiguation": "QEMU = the machine emulator and virtualizer.",
+   "aliases": [
+    "qemu emulator"
+   ],
+   "case_sensitive_aliases": [
+    "QEMU"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "virtualbox",
+   "name": "VirtualBox",
+   "kind": "platform",
+   "disambiguation": "VirtualBox = the desktop virtualization product.",
+   "aliases": [
+    "virtualbox vm"
+   ],
+   "case_sensitive_aliases": [
+    "VirtualBox"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "raspberry-pi",
+   "name": "Raspberry Pi",
+   "kind": "hardware",
+   "disambiguation": "Raspberry Pi = the single-board computer; not the dessert.",
+   "aliases": [
+    "raspberry pi",
+    "rpi"
+   ],
+   "case_sensitive_aliases": [
+    "Raspberry Pi"
+   ],
+   "exclude_phrases": [
+    "raspberry pie"
+   ]
+  },
+  {
+   "id": "arduino",
+   "name": "Arduino",
+   "kind": "hardware",
+   "disambiguation": "Arduino = the microcontroller platform.",
+   "aliases": [
+    "arduino board",
+    "arduino ide"
+   ],
+   "case_sensitive_aliases": [
+    "Arduino"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "framework-laptop",
+   "name": "Framework Laptop",
+   "kind": "hardware",
+   "disambiguation": "Framework = the repairable laptop maker; ignore software frameworks.",
+   "aliases": [
+    "framework laptop"
+   ],
+   "case_sensitive_aliases": [
+    "Framework"
+   ],
+   "exclude_phrases": [
+    "web framework",
+    "css framework",
+    "framework agreement",
+    "framework java"
+   ]
+  },
+  {
+   "id": "pinephone",
+   "name": "PinePhone",
+   "kind": "hardware",
+   "disambiguation": "PinePhone = the Linux smartphone.",
+   "aliases": [
+    "pinephone",
+    "pine64 phone"
+   ],
+   "case_sensitive_aliases": [
+    "PinePhone"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "librem5",
+   "name": "Librem 5",
+   "kind": "hardware",
+   "disambiguation": "Librem 5 = Purism's Linux smartphone.",
+   "aliases": [
+    "librem 5",
+    "librem5"
+   ],
+   "case_sensitive_aliases": [
+    "Librem 5"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "steam-deck",
+   "name": "Steam Deck",
+   "kind": "hardware",
+   "disambiguation": "Steam Deck = Valve's handheld gaming PC.",
+   "aliases": [
+    "steam deck",
+    "steamdeck"
+   ],
+   "case_sensitive_aliases": [
+    "Steam Deck"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "apple-silicon",
+   "name": "Apple Silicon",
+   "kind": "hardware",
+   "disambiguation": "Apple Silicon = Apple's ARM-based Mac chips; ignore military and road names.",
+   "aliases": [
+    "apple silicon"
+   ],
+   "case_sensitive_aliases": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+   ],
+   "exclude_phrases": [
+    "money supply",
+    "motorway",
+    "rifle",
+    "garand",
+    "m1 abrams",
+    "m2 bradley",
+    "m3gan",
+    "m4 carbine",
+    "m5 motorway",
+    "m6 motorway"
+   ]
+  },
+  {
+   "id": "rtx-4090",
+   "name": "Nvidia RTX 4090",
+   "kind": "hardware",
+   "disambiguation": "RTX 4090 = Nvidia's consumer GPU.",
+   "aliases": [
+    "rtx 4090",
+    "4090"
+   ],
+   "case_sensitive_aliases": [
+    "RTX 4090"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "amd-ryzen",
+   "name": "AMD Ryzen",
+   "kind": "hardware",
+   "disambiguation": "Ryzen = AMD's CPU family.",
+   "aliases": [
+    "ryzen",
+    "amd ryzen"
+   ],
+   "case_sensitive_aliases": [
+    "Ryzen"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "intel-core",
+   "name": "Intel Core",
+   "kind": "hardware",
+   "disambiguation": "Intel Core = Intel's consumer CPU family.",
+   "aliases": [
+    "intel core",
+    "core i7",
+    "core i9"
+   ],
+   "case_sensitive_aliases": [
+    "Core i7",
+    "Core i9"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "nvidia-geforce",
+   "name": "Nvidia GeForce",
+   "kind": "hardware",
+   "disambiguation": "GeForce = Nvidia's consumer GPU line.",
+   "aliases": [
+    "geforce",
+    "rtx"
+   ],
+   "case_sensitive_aliases": [
+    "GeForce"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "kindle",
+   "name": "Kindle",
+   "kind": "hardware",
+   "disambiguation": "Kindle = Amazon's e-reader.",
+   "aliases": [
+    "kindle e-reader",
+    "amazon kindle"
+   ],
+   "case_sensitive_aliases": [
+    "Kindle"
+   ],
+   "exclude_phrases": [
+    "kindling"
+   ]
+  },
+  {
+   "id": "remarkable",
+   "name": "reMarkable",
+   "kind": "hardware",
+   "disambiguation": "reMarkable = the e-ink tablet; ignore the adjective.",
+   "aliases": [
+    "remarkable tablet",
+    "remarkable 2"
+   ],
+   "case_sensitive_aliases": [
+    "reMarkable"
+   ],
+   "exclude_phrases": [
+    "remarkable adjective",
+    "remarkably"
+   ]
+  },
+  {
+   "id": "playdate",
+   "name": "Playdate",
+   "kind": "hardware",
+   "disambiguation": "Playdate = Panic's handheld console; ignore calendar dates.",
+   "aliases": [
+    "playdate console"
+   ],
+   "case_sensitive_aliases": [
+    "Playdate"
+   ],
+   "exclude_phrases": [
+    "play date",
+    "play-date"
+   ]
+  },
+  {
+   "id": "flipper-zero",
+   "name": "Flipper Zero",
+   "kind": "hardware",
+   "disambiguation": "Flipper Zero = the multi-tool hacking device.",
+   "aliases": [
+    "flipper zero",
+    "flipper"
+   ],
+   "case_sensitive_aliases": [
+    "Flipper Zero"
+   ],
+   "exclude_phrases": [
+    "flipper dolphin"
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "kind": "company",
+   "disambiguation": "Google = the technology company; ignore the verb and number googol.",
+   "aliases": [
+    "google inc",
+    "google llc"
+   ],
+   "case_sensitive_aliases": [
+    "Google"
+   ],
+   "exclude_phrases": [
+    "googol",
+    "google it",
+    "googling"
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "kind": "company",
+   "disambiguation": "Apple = the technology company; ignore the fruit.",
+   "aliases": [
+    "apple inc",
+    "apple computer"
+   ],
+   "case_sensitive_aliases": [
+    "Apple"
+   ],
+   "exclude_phrases": [
+    "apple pie",
+    "apple fruit",
+    "apple cider",
+    "apple tree",
+    "big apple",
+    "apple sauce"
+   ]
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "kind": "company",
+   "disambiguation": "Microsoft = the software and cloud company.",
+   "aliases": [
+    "microsoft corporation",
+    "msft"
+   ],
+   "case_sensitive_aliases": [
+    "Microsoft"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "kind": "company",
+   "disambiguation": "Amazon = the technology and retail company; ignore the river and rainforest.",
+   "aliases": [
+    "amazon.com",
+    "amazon inc"
+   ],
+   "case_sensitive_aliases": [
+    "Amazon"
+   ],
+   "exclude_phrases": [
+    "amazon river",
+    "amazon rainforest",
+    "amazon basin",
+    "amazonian"
+   ]
+  },
+  {
+   "id": "meta",
+   "name": "Meta",
+   "kind": "company",
+   "disambiguation": "Meta = the parent company of Facebook; ignore the prefix.",
+   "aliases": [
+    "meta platforms"
+   ],
+   "case_sensitive_aliases": [
+    "Meta"
+   ],
+   "exclude_phrases": [
+    "meta-analysis",
+    "metadata",
+    "meta-learning",
+    "metagame"
+   ]
+  },
+  {
+   "id": "nvidia",
+   "name": "Nvidia",
+   "kind": "company",
+   "disambiguation": "Nvidia = the GPU and AI computing company.",
+   "aliases": [
+    "nvidia corporation"
+   ],
+   "case_sensitive_aliases": [
+    "Nvidia",
+    "NVIDIA"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "amd",
+   "name": "AMD",
+   "kind": "company",
+   "disambiguation": "AMD = the semiconductor company.",
+   "aliases": [
+    "advanced micro devices"
+   ],
+   "case_sensitive_aliases": [
+    "AMD"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "intel",
+   "name": "Intel",
+   "kind": "company",
+   "disambiguation": "Intel = the semiconductor company; ignore the word fragments in intelligence.",
+   "aliases": [
+    "intel corporation"
+   ],
+   "case_sensitive_aliases": [
+    "Intel"
+   ],
+   "exclude_phrases": [
+    "intelligence",
+    "intelligent",
+    "intellectual"
+   ]
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare",
+   "kind": "company",
+   "disambiguation": "Cloudflare = the CDN, DNS and security company.",
+   "aliases": [
+    "cloudflare"
+   ],
+   "case_sensitive_aliases": [
+    "Cloudflare"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "stripe",
+   "name": "Stripe",
+   "kind": "company",
+   "disambiguation": "Stripe = the payments company; ignore visual stripes.",
+   "aliases": [
+    "stripe payments",
+    "stripe inc"
+   ],
+   "case_sensitive_aliases": [
+    "Stripe"
+   ],
+   "exclude_phrases": [
+    "striped",
+    "stripes",
+    "stripe pattern"
+   ]
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "kind": "company",
+   "disambiguation": "PayPal = the online payments company.",
+   "aliases": [
+    "paypal"
+   ],
+   "case_sensitive_aliases": [
+    "PayPal"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "shopify",
+   "name": "Shopify",
+   "kind": "company",
+   "disambiguation": "Shopify = the commerce platform company.",
+   "aliases": [
+    "shopify"
+   ],
+   "case_sensitive_aliases": [
+    "Shopify"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "hetzner",
+   "name": "Hetzner",
+   "kind": "company",
+   "disambiguation": "Hetzner = the German hosting provider.",
+   "aliases": [
+    "hetzner"
+   ],
+   "case_sensitive_aliases": [
+    "Hetzner"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "digitalocean",
+   "name": "DigitalOcean",
+   "kind": "company",
+   "disambiguation": "DigitalOcean = the cloud hosting provider.",
+   "aliases": [
+    "digitalocean"
+   ],
+   "case_sensitive_aliases": [
+    "DigitalOcean"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "heroku",
+   "name": "Heroku",
+   "kind": "company",
+   "disambiguation": "Heroku = the application hosting platform.",
+   "aliases": [
+    "heroku"
+   ],
+   "case_sensitive_aliases": [
+    "Heroku"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "fly-io",
+   "name": "Fly.io",
+   "kind": "company",
+   "disambiguation": "Fly.io = the application hosting platform.",
+   "aliases": [
+    "fly.io",
+    "flyio"
+   ],
+   "case_sensitive_aliases": [
+    "Fly.io"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "kind": "company",
+   "disambiguation": "Vercel = the frontend cloud platform.",
+   "aliases": [
+    "vercel"
+   ],
+   "case_sensitive_aliases": [
+    "Vercel"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "netlify",
+   "name": "Netlify",
+   "kind": "company",
+   "disambiguation": "Netlify = the web hosting and deployment platform.",
+   "aliases": [
+    "netlify"
+   ],
+   "case_sensitive_aliases": [
+    "Netlify"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "supabase",
+   "name": "Supabase",
+   "kind": "company",
+   "disambiguation": "Supabase = the open-source Firebase alternative.",
+   "aliases": [
+    "supabase"
+   ],
+   "case_sensitive_aliases": [
+    "Supabase"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "mozilla",
+   "name": "Mozilla",
+   "kind": "company",
+   "disambiguation": "Mozilla = the organization behind Firefox.",
+   "aliases": [
+    "mozilla foundation",
+    "mozilla corporation"
+   ],
+   "case_sensitive_aliases": [
+    "Mozilla"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "bitcoin",
+   "name": "Bitcoin",
+   "kind": "crypto_asset",
+   "disambiguation": "Bitcoin = the cryptocurrency and network.",
+   "aliases": [
+    "bitcoin",
+    "btc"
+   ],
+   "case_sensitive_aliases": [
+    "Bitcoin"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "ethereum",
+   "name": "Ethereum",
+   "kind": "crypto_asset",
+   "disambiguation": "Ethereum = the smart-contract blockchain and currency.",
+   "aliases": [
+    "ethereum",
+    "eth"
+   ],
+   "case_sensitive_aliases": [
+    "Ethereum"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "gpt",
+   "name": "GPT model family",
+   "kind": "ai_model",
+   "disambiguation": "GPT = OpenAI's language-model family; not a disk partition table.",
+   "aliases": [
+    "gpt-3",
+    "gpt-4",
+    "gpt-5",
+    "gpt-6",
+    "gpt-6 astra",
+    "gpt-6 sol",
+    "gpt-6.1",
+    "gpt-6.2",
+    "gpt-5.6",
+    "gpt-5.3",
+    "gpt-4.5",
+    "gpt-5.1"
+   ],
+   "case_sensitive_aliases": [
+    "GPT"
+   ],
+   "exclude_phrases": [
+    "gpt partition",
+    "guided policy tree"
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "kind": "ai_model",
+   "disambiguation": "ChatGPT = OpenAI's conversational AI product.",
+   "aliases": [
+    "chatgpt"
+   ],
+   "case_sensitive_aliases": [
+    "ChatGPT"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "kind": "ai_model",
+   "disambiguation": "Claude = Anthropic's model family; ignore the given name.",
+   "aliases": [
+    "claude",
+    "claude 3",
+    "claude 3.5",
+    "claude 4",
+    "claude opus",
+    "claude sonnet",
+    "claude haiku",
+    "claude fable",
+    "claude mythos",
+    "opus 5.5",
+    "sonnet 5.5",
+    "haiku 5.5",
+    "fable 5",
+    "mythos 5"
+   ],
+   "case_sensitive_aliases": [
+    "Claude"
+   ],
+   "exclude_phrases": [
+    "claude monet"
+   ]
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "kind": "ai_model",
+   "disambiguation": "Gemini = Google's AI model family; ignore the zodiac sign.",
+   "aliases": [
+    "gemini",
+    "gemini pro",
+    "gemini flash",
+    "gemini 2.5",
+    "gemini 3",
+    "gemini 4"
+   ],
+   "case_sensitive_aliases": [
+    "Gemini"
+   ],
+   "exclude_phrases": [
+    "gemini zodiac",
+    "gemini constellation",
+    "gemini horoscope"
+   ]
+  },
+  {
+   "id": "llama",
+   "name": "Llama",
+   "kind": "ai_model",
+   "disambiguation": "Llama = Meta's open-weight model family; ignore the animal.",
+   "aliases": [
+    "llama",
+    "llama 2",
+    "llama 3",
+    "llama 3.1",
+    "llama 4"
+   ],
+   "case_sensitive_aliases": [
+    "Llama"
+   ],
+   "exclude_phrases": [
+    "llama animal",
+    "llamas"
+   ]
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "kind": "ai_model",
+   "disambiguation": "DeepSeek = the Chinese AI model family and company.",
+   "aliases": [
+    "deepseek",
+    "deepseek-r1",
+    "deepseek-v3",
+    "deepseek v4.1"
+   ],
+   "case_sensitive_aliases": [
+    "DeepSeek"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "qwen",
+   "name": "Qwen",
+   "kind": "ai_model",
+   "disambiguation": "Qwen = Alibaba's open-weight model family.",
+   "aliases": [
+    "qwen",
+    "qwen3",
+    "qwen3.8",
+    "qwen4"
+   ],
+   "case_sensitive_aliases": [
+    "Qwen"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "stable-diffusion",
+   "name": "Stable Diffusion",
+   "kind": "ai_model",
+   "disambiguation": "Stable Diffusion = the open image-generation model family.",
+   "aliases": [
+    "stable diffusion",
+    "stable-diffusion",
+    "sdxl",
+    "stable video diffusion"
+   ],
+   "case_sensitive_aliases": [
+    "Stable Diffusion"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "dalle",
+   "name": "DALL-E",
+   "kind": "ai_model",
+   "disambiguation": "DALL-E = OpenAI's image-generation model family.",
+   "aliases": [
+    "dall-e",
+    "dalle",
+    "dall·e"
+   ],
+   "case_sensitive_aliases": [
+    "DALL-E"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "alphago",
+   "name": "AlphaGo",
+   "kind": "ai_model",
+   "disambiguation": "AlphaGo = DeepMind's Go-playing system.",
+   "aliases": [
+    "alphago"
+   ],
+   "case_sensitive_aliases": [
+    "AlphaGo"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "alphafold",
+   "name": "AlphaFold",
+   "kind": "ai_model",
+   "disambiguation": "AlphaFold = DeepMind's protein-structure prediction system.",
+   "aliases": [
+    "alphafold"
+   ],
+   "case_sensitive_aliases": [
+    "AlphaFold"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "copilot",
+   "name": "Copilot",
+   "kind": "ai_model",
+   "disambiguation": "Copilot = the AI coding and assistant product family.",
+   "aliases": [
+    "github copilot",
+    "microsoft copilot"
+   ],
+   "case_sensitive_aliases": [
+    "Copilot"
+   ],
+   "exclude_phrases": [
+    "copilot pilot"
+   ]
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor",
+   "kind": "ai_model",
+   "disambiguation": "Cursor = the AI code editor; ignore the mouse pointer.",
+   "aliases": [
+    "cursor editor",
+    "cursor ai"
+   ],
+   "case_sensitive_aliases": [
+    "Cursor"
+   ],
+   "exclude_phrases": [
+    "mouse cursor",
+    "cursor position"
+   ]
+  },
+  {
+   "id": "jev",
+   "name": "Jev",
+   "kind": "ai_model",
+   "disambiguation": "Jev = the small decision-model family discussed in later HN history.",
+   "aliases": [
+    "jev"
+   ],
+   "case_sensitive_aliases": [
+    "Jev"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "fable",
+   "name": "Fable",
+   "kind": "ai_model",
+   "disambiguation": "Fable = the Anthropic model line; ignore the literary genre.",
+   "aliases": [
+    "fable 5",
+    "fable 5.1",
+    "fable 5.2"
+   ],
+   "case_sensitive_aliases": [
+    "Fable"
+   ],
+   "exclude_phrases": [
+    "fable story",
+    "fables"
+   ]
+  },
+  {
+   "id": "open-source",
+   "name": "Open source",
+   "kind": "concept",
+   "disambiguation": "Open source = software distributed with source code and broad reuse rights.",
+   "aliases": [
+    "open source",
+    "open-source",
+    "foss",
+    "floss"
+   ],
+   "case_sensitive_aliases": [
+    "Open Source"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "remote-work",
+   "name": "Remote work",
+   "kind": "concept",
+   "disambiguation": "Remote work = distributed employment; ignore remote controls.",
+   "aliases": [
+    "remote work",
+    "work from home",
+    "wfh",
+    "remote-first"
+   ],
+   "case_sensitive_aliases": [
+    "Remote Work"
+   ],
+   "exclude_phrases": [
+    "remote control"
+   ]
+  },
+  {
+   "id": "crdt",
+   "name": "CRDT",
+   "kind": "concept",
+   "disambiguation": "CRDT = a conflict-free replicated data type for collaborative systems.",
+   "aliases": [
+    "crdt",
+    "conflict-free replicated data type",
+    "conflict free replicated data type"
+   ],
+   "case_sensitive_aliases": [
+    "CRDT"
+   ],
+   "exclude_phrases": []
+  },
+  {
+   "id": "rag",
+   "name": "RAG",
+   "kind": "concept",
+   "disambiguation": "RAG = retrieval-augmented generation; ignore rags and cloth.",
+   "aliases": [
+    "rag",
+    "retrieval-augmented generation",
+    "retrieval augmented generation"
+   ],
+   "case_sensitive_aliases": [
+    "RAG"
+   ],
+   "exclude_phrases": [
+    "rag cloth",
+    "rag trade",
+    "rag doll"
+   ]
+  },
+  {
+   "id": "prompt-injection",
+   "name": "Prompt injection",
+   "kind": "concept",
+   "disambiguation": "Prompt injection = attacker-controlled text that hijacks an LLM's instructions.",
+   "aliases": [
+    "prompt injection"
+   ],
+   "case_sensitive_aliases": [
+    "Prompt Injection"
+   ],
+   "exclude_phrases": []
+  }
+ ]
+}

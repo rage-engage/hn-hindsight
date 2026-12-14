@@ -1,0 +1,252 @@
+subject,start,end,stance,view,evidence_ids
+ai-coding-assistants,2021-06,2021-06,positive,"Launch excitement: mind-reading autocomplete praised, with early licensing questions treated as caveats.",27676845 27676939 27677129 27677339 27678088
+ai-coding-assistants,2021-07,2022-05,skeptical,"Hands-on praise appears, yet regurgitation and unclear licences dominate; users are warned they inherit unknown liability.",27737138 29018128 29019121 29150160 29151370
+ai-coding-assistants,2022-06,2025-08,mixed,"Productive for tests and boilerplate, unreliable or distracting on real logic, and legally contested; Cursor gradually outshines Copilot.",31826890 33459862 35261725 39168105 40338748 41984145 42454344 43959710
+ai-coding-assistants,2025-09,2026-05,negative,"Copilot branding saturation, default-on training data, PR ads and credit billing dominate; trust, not capability, is the complaint.",45148167 46268844 47522146 47570269 47575260
+ai-coding-assistants,2026-06,2026-11,mixed,Cursor's valuation and model access are debated; Jev draws interest and hype fatigue; marketplace trust remains shaky.,48554215 49486172 49718120 49802161 50106144 50302513
+api-protocols,2008-07,2014-12,mixed,"Protobuf praised for schemas and speed, but repeatedly compared unfavorably with JSON/Thrift and criticized for slow Python.",239384 244784 498982 767904 1204182 1479872 5482739
+api-protocols,2015-02,2018-12,positive,"gRPC and GraphQL seen as typed, flexible successors to REST/RPC; streaming and client-shaped queries excite.",9114973 9473519 10217887 13998010 14350129 15289676 18394942
+api-protocols,2019-01,2021-12,mixed,Browser gRPC gaps and GraphQL production costs surface; SQL/REST comparisons regain ground.,18863081 19716950 20535857 22892946 23485290 25014582 26466592
+api-protocols,2022-01,2023-12,skeptical,"GraphQL backlash hardens around N+1, auth, caching and tooling; gRPC also called complex.",32366759 32368096 36381764 36382614 38768940
+api-protocols,2024-01,2024-12,negative,Widely read retrospectives declare GraphQL over; gRPC tooling and Protobuf bloat criticized.,40521518 40798740 40812492 40981850
+api-protocols,2025-01,2026-11,mixed,"Protocols judged niche: Protobuf internals still earn respect, GraphQL defended mainly for enterprises.",42434947 44591605 46264704 49891247 50621466
+browser-engine-diversity,2007-03,2009-12,enthusiastic,Firefox and Mozilla Labs seen as champions of the open Web,72802 471193 479977 619647 897754
+browser-engine-diversity,2010-01,2013-12,mixed,"Still credited for Rust, Boot2Gecko and Persona, but codec, memory and speed complaints grow",1072183 1361974 1951514 3717309 4233309
+browser-engine-diversity,2014-03,2014-05,mixed,Prop 8 donation and brief CEO tenure split commenters; both defence and condemnation,7459705 7469507 7525198 7525359
+browser-engine-diversity,2014-05,2016-12,negative,"DRM acceptance, Google revenue reliance and Firefox OS failure dominate",7746585 10698596 12588297
+browser-engine-diversity,2017-01,2019-12,mixed,Quantum and WebAssembly wins praised while Pocket and Google money draw scorn,13746830 14458648 21835749
+browser-engine-diversity,2020-01,2021-12,negative,"Layoffs, executive pay and DoH/Comcast deals seen as betrayals",22057737 22412409 23640523 24120336 24563698
+browser-engine-diversity,2022-01,2025-02,mixed,"Technical work appreciated but pay, strategy and CEO change keep criticism",31596888 32960833 38795308 39302744
+browser-engine-diversity,2025-03,2026-11,negative,"Terms of use, AI pivot and Nova UI read as Mozilla abandoning users",43213612 46288491 46299934 50649926
+bsd-vs-linux,2007-04,2010-12,mixed,Linux usable but hardware and desktop rough; BSD praised on servers; Mac called the best desktop Unix.,17152 88313 131405 255869 1041940 1041956
+bsd-vs-linux,2011-01,2013-12,mixed,"Ubuntu praised for usability but desktop Linux still seen as catching up; ""year of the desktop"" mocked.",2643706 2643717 2643731 5019205 5180103 5180285
+bsd-vs-linux,2014-01,2017-12,skeptical,Systemd fights and desktop fragmentation dominate; Linux strong on servers and BSD comparisons; Microsoft starts embracing Linux.,8639317 11869317 12034277 12313179 13316992
+bsd-vs-linux,2018-01,2021-12,positive,"Proton, WSL2, Asahi and Rust support make Linux increasingly practical; phones and gaming discussed optimistically.",17815892 18327342 22873722 25649719 29485465 26574731
+bsd-vs-linux,2022-01,2024-12,enthusiastic,"Desktop share climbs past 4%; Asahi, Steam Deck and long-lived Arch installs celebrated as Linux ""works"".",32483979 35014677 38853877 41312883 41799068 38852652
+bsd-vs-linux,2025-01,2026-11,mixed,"Windows migration momentum rises, but Rust maintainer conflict, Asahi leadership exit and LLM policy fights divide the community.",42972062 43036904 44580682 46471199 50401867 50698903
+chip-design,2011-01,2013-12,skeptical,ARM's power efficiency is seen as the future; Intel's mobile Atom and power draw are doubted; AMD struggles.,2072545 2086937 2087486 2514575 2514626 3452661 5587501 5398555
+chip-design,2014-01,2019-12,negative,Intel stagnates on 14nm as tick-tock dies; ME and Spectre bugs erode trust; AMD is still behind.,4867099 5867948 9897751 10458318 11069501 11344145 14630183 15298833
+chip-design,2020-01,2021-12,enthusiastic,Apple's M1 makes ARM a credible x86 rival; commentators declare ISA irrelevant and predict Intel's disruption.,23538894 23539712 23539845 24009177 25049079 25049621 25858750 26910193
+chip-design,2022-01,2023-12,mixed,Nvidia rides the AI boom while Apple iterates and Intel wobbles; AMD and ARM are the alternatives discussed.,31644008 32669215 33170608 35277660 35862833 37031451 38078063
+chip-design,2024-01,2026-08,skeptical,"AI capex, circular Nvidia deals, Intel's rescue and memory prices breed doubt despite Apple's strong hardware.",40446010 41446766 41971726 44989773 47180685 50459703 50611576 50730556
+cloud-hosting-costs,2007-11,2010-11,enthusiastic,Heroku admired for eliminating deployment and sysadmin work; hosting Rails apps becomes trivially easy.,78116 111543 184937 577550 1335880
+cloud-hosting-costs,2010-12,2013-12,mixed,"Heroku remains the default but costs, outages and opaque routing draw fire; cheap DigitalOcean and Hetzner praised.",1982489 2487973 3898294 5207162 5215884
+cloud-hosting-costs,2014-01,2018-12,positive,"Cheap SSD VPS, Hetzner Cloud and Netlify normalize low-cost hosting; tutorials make self-managed servers feel approachable.",7353868 7833594 9851938 16212299 15892617
+cloud-hosting-costs,2019-01,2020-12,skeptical,"Provider risk dominates: DigitalOcean account shutdowns, storage outages, layoffs and Hacktoberfest spam temper the cheap-hosting narrative.",20064169 21119860 22076212 22376794 24643894
+cloud-hosting-costs,2021-01,2024-01,mixed,Heroku's stagnation and free-tier removal drive migration talk; Hetzner and newer PaaS alternatives gain mindshare.,26782045 26554504 32423080 32594533 33077118
+cloud-hosting-costs,2024-02,2025-09,skeptical,"Unbounded PaaS bills, Hetzner policy changes and platform-security worries revive caution about cheap hosting.",39520776 42264427 39363499 44502318
+cloud-hosting-costs,2025-10,2026-12,positive,Hetzner emerges as the value default as teams publish large AWS and Heroku savings; Supabase funding and Heroku's sustaining mode confirm the shift.,45614922 45661253 47815774 50712416
+container-runtime-wars,2013-03,2014-08,enthusiastic,"Portable build artifact, faster than VMs; mostly compared with LXC, OpenVZ and jails.",5408002 5408877 5737741 7101216
+container-runtime-wars,2014-12,2015-07,skeptical,"Production pain, bundled Swarm/Machine/Compose, and threads asking why Docker sucks so much.",8699957 8700262 8167928 9015355 9961537
+container-runtime-wars,2015-07,2019-09,mixed,"Kubernetes becomes the orchestration standard; Docker praised as dev tool, doubted as production runtime.",9921897 10438273 12364123 12377457 12872304
+container-runtime-wars,2019-11,2020-06,negative,"Docker Inc sells Enterprise and re-raises; ""containers yes, Docker no""; Kubernetes complexity backlash starts.",19351236 21526284 21528481 22491170
+container-runtime-wars,2021-01,2022-07,mixed,"""You might not need Kubernetes"" against ""you'll rebuild Kubernetes""; Swarm defended as simpler.",22491170 42252336 42226005 47039073
+container-runtime-wars,2025-02,2026-11,dismissive,"Hub pull limits, Bitnami and MinIO image withdrawals, Podman migrations; Docker Inc seen as failing.",43125089 45048419 45137525 45665452 50607194
+cpu-rivalry,2008-01,2016-12,mixed,Intel Core was the default laptop chip; its branding and thermals were mocked and AMD was doubted.,249585 1176809 9289885 11191183 13260883
+cpu-rivalry,2017-01,2020-10,positive,Ryzen's cores per dollar and Intel's stagnation made AMD the favored underdog despite single-core and stability caveats.,13678597 13774485 13776896 15409149 20019343 20377332
+cpu-rivalry,2020-11,2022-05,enthusiastic,"M1 matched high-end x86 at a fraction of the power, so ARM on the Mac was taken seriously overnight.",25052401 25054464 25054531 28909481
+cpu-rivalry,2022-06,2023-09,mixed,M2 looked incremental; 8/16 GB and one external display were seen as stingy while M1 still sufficed.,31644204 31644238 31644508 31644631 31645217
+cpu-rivalry,2023-10,2024-09,skeptical,"M3 Pro's lost P-cores and memory bandwidth made it look like a downgrade, and M1-only comparisons drew fire.",38078680 38078797 38078414 38078364
+cpu-rivalry,2024-10,2025-09,mixed,"Max/Ultra unified memory was celebrated for LLMs, but 8 GB base models and 32 GB caps kept the criticism alive.",41971995 41972151 41972391 41995894 43266839
+cpu-rivalry,2025-10,2026-09,positive,"M5/M6 led single-thread and M5 Ultra reached 512 GB, yet most owners still said their M1 needed no upgrade.",45596586 45597373 45597734 49433353 48169570
+crypto-libraries,2008-05,2013-07,mixed,"OpenSSL is ugly and hard to use, but it is what everyone has; the Debian PRNG bug shows fragility.",190084 914850 1680205 1681221 3670885
+crypto-libraries,2013-08,2014-03,skeptical,"Android PRNG failures, Dual EC, and a defaced site undermined confidence in OpenSSL's testing and infrastructure.",6215969 6949776 6977948
+crypto-libraries,2014-04,2015-12,negative,"Heartbleed confirmed the ""unmaintainable mess"" critique; discussion centered on funding, forks, and alternatives.",7556407 7556613 7558199 8640756
+crypto-libraries,2016-01,2020-12,positive,Let's Encrypt automation and WireGuard's clean design shifted the mood from despair to working alternatives.,10417206 14711153 16577714 17698264 21741133 22434466
+crypto-libraries,2021-01,2024-12,mixed,"OpenSSL 3.0 regressions, root expiry, and certificate-lifetime incidents revived fragility and centralization worries.",23345135 27181374 27450364 33380500 33422837 42191228
+crypto-libraries,2025-01,2026-12,mixed,Shorter certificate lifetimes and repeated OpenSSL flaws keep praise for Let's Encrypt and WireGuard qualified.,46117126 46624352 48594715 50569226 50736464
+css-frameworks,2011-08,2012-01,enthusiastic,"Bootstrap gives non-designers a fast, good-looking MVP toolkit; gratitude and rapid adoption dominate.",2904355 3194428 3222153 3194506
+css-frameworks,2012-02,2012-08,mixed,"Responsive 2.0 praised, but sameness backlash and the semicolon fight sour the tone.",3536291 3584635 3675783 3842713
+css-frameworks,2012-09,2015-12,positive,"Default for backends and internal apps; recurring ""customize it"" advice absorbs criticism.",4571425 4716520 5351632 6239793 7151662 7950559 10086651
+css-frameworks,2016-01,2018-06,mixed,"jQuery dependency, slow 4.0 release and CSS Grid/Flexbox raise ""why a framework"".",11005811 13231709 13260887 13338215 14986617 16179989
+css-frameworks,2018-07,2021-02,mixed,"Tailwind arrives: loved as fast styling, dismissed as inline styles; Bootstrap 5 matures.",18084013 18362493 22422873 24031290 25286564
+css-frameworks,2021-03,2024-02,skeptical,"Debate shifts to feature creep, unreadable class soup and whether plain CSS suffices.",26422286 29501110 33298806 36974975
+css-frameworks,2024-03,2026-09,mixed,"v4 wins some critics; AI drives usage but erodes revenue, ending in layoffs and acquisition.",39617953 42210553 42799136 46527950 49626190
+data-science-workflows,2012-02,2013-07,enthusiastic,"Novel fast technical language; praise for metaprogramming and C interop, nits on indexing and license.",3606380 3606430 3606488 3607142 3607207 3607238
+data-science-workflows,2013-08,2016-04,positive,"Releases, Federal Reserve use and funding build credibility; packaging, breakage and production-readiness complaints persist.",6172751 6749614 7109982 8216321 9516298 10286739 10670138
+data-science-workflows,2016-05,2018-07,mixed,Latency and packaging doubts clash with ecosystem excitement; rebuttals acknowledge issues while 1.0 approaches.,11692155 13673470 15121520 16300978 16331676
+data-science-workflows,2018-08,2019-12,positive,1.0 release and multithreading momentum celebrated; users praise expressiveness and speed while noting ecosystem immaturity.,17719489 17723404 17723549 17724161 18977721 20507628
+data-science-workflows,2020-02,2022-04,mixed,"Steady releases and adoption growth, but recurring latency, tooling and production complaints; PyTorch comparison flatters Julia's design ideas.",22288735 24039559 25820457 26580926 29354474 30337515
+data-science-workflows,2022-05,2024-12,skeptical,"Correctness and composability critique lands; even defenders concede bugs, while startup, tooling and production-readiness doubts dominate.",31396861 31397151 31397272 31397499 38783886 39716161
+data-science-workflows,2025-02,2026-10,mixed,"AOT binaries and commercial backing revive interest; indexing, latency and the 2022 correctness debate keep recurring.",42915786 43118962 45519263 45427021 49642645 50034206
+editor-wars,2007-09,2012-06,positive,"Vim respected as a powerful but steep editor; Emacs rivalry and ""worth learning"" dominate.",54029 118582 230954 2912345 2911930 2936670 2962087
+editor-wars,2012-07,2014-01,mixed,"Sublime/Atom pressure and UX critiques: Vim's cult status, anti-patterns and plugin culture questioned.",3563292 4235876 5244752 5411811 6372461
+editor-wars,2014-02,2021-04,positive,Neovim fork and Vim 8 renew it; Vim praised as universal baseline and composable editing language.,7278214 10488188 12479156 13606568 20481512 20981363 21988968 23689091
+editor-wars,2021-05,2023-07,enthusiastic,"Neovim 0.5's native LSP, treesitter and Lua make the Vim family the exciting frontier.",27291302 27358479 27713358 33037151 35480629
+editor-wars,2023-08,2026-11,mixed,"Bram's death, competing editors and later data-loss disputes temper praise; stewardship and governance debated.",37048722 37074452 41284322 45539609 47519308 47949027 49738879 49867067
+federated-social,2016-05,2017-10,enthusiastic,"Federated microblogging greeted as a promising, open, humane alternative to Twitter.",13303346 13783556 14157801 14417315 15211074
+federated-social,2017-10,2018-06,positive,"Enthusiasm tempered by identity portability, instance choice, and moderation questions.",15053064 15258294 15514987 15978767 16636904
+federated-social,2018-06,2021-12,skeptical,Fediverse praised in principle but doubted as a mainstream Twitter replacement; forks and defederation debated.,17408041 17788060 19456496 20051043 22864029 28207434
+federated-social,2022-01,2022-12,mixed,"Twitter turmoil drove signups, yet usability, retention, and admin burden dominated criticism.",31175527 32696821 33120136 33397677 33495817
+federated-social,2023-01,2025-03,positive,Bluesky's smooth UX and rapid growth made it the favored Twitter alternative.,35050335 35715548 38739130 39471116 40444778 41408738 42150278
+federated-social,2025-04,2026-12,skeptical,"Attention shifted to corporate control, moderation disputes, CEO turnover, and echo-chamber complaints.",43653885 43753651 45507880 45969909 47313884 48733937
+forge-centralization,2008-04,2011-12,enthusiastic,"HN treated GitHub as a fast, social, usable forge and a clear improvement.",160162 160193 402648 402875 1804443 1804648
+forge-centralization,2012-01,2018-05,mixed,"Still the default, but security, DMCA, culture and monoculture critiques made praise conditional.",3663197 3961049 5332012 7408128 8605292 10905212 10905411
+forge-centralization,2018-06,2018-12,negative,"Microsoft acquisition dominated; neutrality, lock-in and product-direction fears drove migration talk.",17221527 17221609 17221835 17221933 17230545
+forge-centralization,2019-01,2020-12,mixed,"Free private repos, Teams and Sponsors were welcomed, but consolidation, ICE, pricing and closed-platform concerns persisted.",18847043 18847366 18849187 19989684 21412600 22594549 22867627 22867924
+forge-centralization,2021-01,2026-12,negative,"Copilot licensing, outages, Actions pricing, CoreAI control, training opt-out and sponsor errors kept trust falling.",26487854 27676266 36526334 44866069 46291939 47548365 50837118
+functional-programming,2007-04,2010-01,enthusiastic,"FP as the coming paradigm: Erlang concurrency, Haskell elegance, Clojure on the JVM",9542 58247 112035 248584 343613
+functional-programming,2010-02,2015-03,mixed,Boosterism meets monad difficulty and Clojure newcomer friction,1144516 1191174 1566847 1960050
+functional-programming,2015-04,2017-04,positive,Elixir/Phoenix and BEAM make FP feel practical and scalable,9426103 9761470 10278416 11449767 13161505
+functional-programming,2017-05,2019-12,mixed,"Productivity claims weighed against tooling, hiring and maintainability costs",14266462 17114308 18160390 20109840
+functional-programming,2020-01,2024-04,skeptical,Haskell's practical costs dominate; even Elixir maintainability questioned,22137120 23283675 23997667 24565019 25699574 30256012
+functional-programming,2024-05,2026-11,mixed,Elixir gradual typing and Haskell ecosystem plans share space with tooling complaints,40444121 48388324 48390194 49975619 50484235
+image-generation,2021-01,2021-07,enthusiastic,First DALL-E demo stuns HN; caveats about cherry-picked demos and limited recursion.,25649557 25650897 25654068 25654757 26256864
+image-generation,2022-04,2022-04,enthusiastic,"DALL-E 2 called mind-blowing; debates on art essence, jobs, safety ride alongside.",30932095 30932476 30932671 30936577 30956162
+image-generation,2022-07,2022-09,enthusiastic,"SD's open, local release plus DALL-E beta pricing make generation cheap and ubiquitous.",32168190 32171303 32555028 32555411 32659249
+image-generation,2022-10,2023-01,mixed,"Consent, copyright and ""is SD really open source"" arguments dominate; lawsuit filed.",33283712 33284514 33726816 33727187 34377910 34378337
+image-generation,2023-07,2024-02,positive,SDXL/SD3 and the A1111/ControlNet ecosystem impress; safety filtering still complained about.,36880756 36886075 37586900 37588359 38368287 39466630
+image-generation,2024-03,2024-12,mixed,Stability turmoil and SD3's malformed outputs temper praise; verbatim reproduction worries.,39768402 40065114 40675326 41918087 42560433
+image-generation,2025-06,2026-06,positive,"Reimplementations and retrospectives treat the models as foundational, learnable, and nostalgic.",44276476 44407160 48421659 48421329 48426170
+infra-as-code,2013-07,2014-06,enthusiastic,"Ansible praised as simple, agentless and fast to adopt; converts share playbooks and rolling updates.",5984193 5984339 5984645 5984760 6246494
+infra-as-code,2014-07,2015-09,positive,"Terraform greeted warmly for plans, imports and multi-provider scope, framed as complementing Ansible.",8098496 8098641 8099302 8100036 9146747
+infra-as-code,2015-10,2017-12,positive,Both tools become default tooling; Ansible's Red Hat acquisition and steady HashiCorp releases reinforce confidence.,10397496 10398406 12214177 12214266 15450594
+infra-as-code,2018-01,2021-06,mixed,"Wide production use and the 1.0 milestone coexist with loud complaints about HCL, state files and upgrades.",19985561 24154889 26812468 27433863 27434563
+infra-as-code,2021-09,2023-07,skeptical,"Community pull-request backlog, state-file fragility and ""golden hammer"" doubts push the tone to skepticism.",28425849 28583258 31537319 32396892 32404679
+infra-as-code,2023-08,2024-04,negative,BUSL relicensing called a bait-and-switch; competitors pledge engineers to an OpenTF fork.,37088591 37262440 37262759 37263254 37267907
+infra-as-code,2024-05,2025-12,mixed,"Oracle adopts OpenTofu, but threads dwell on state scaling, CDKTF's retirement and HCL's limits.",40365198 40366969 45273352 46222165 46222566
+infra-as-code,2026-03,2026-12,negative,"Agent-driven destroy, a HCP Terraform breach and decline headlines dominate; trust in state hosting erodes.",47278720 47279970 48803523 50825254 50828750
+javascript-framework-churn,2007-07,2012-05,enthusiastic,"jQuery seen as liberating, fun and a cure for browser inconsistency.",37382 86176 433631 627823 1053903 1290905
+javascript-framework-churn,2012-06,2014-01,positive,React and Angular debates arrive while jQuery remains the comfortable baseline.,4174550 4174601 4174747 4280175 4280772
+javascript-framework-churn,2014-02,2017-12,mixed,"""You might not need jQuery"" and React-versus-Angular tooling fatigue pull opinions both ways.",7152068 7152245 10836236 10836787 12502947 12503203
+javascript-framework-churn,2018-01,2019-12,skeptical,React's learning curve and SPA bloat become the dominant complaints.,17030865 17032314 17211283 17212163 20021289 20021289
+javascript-framework-churn,2020-01,2021-12,mixed,Vue 3 and Next.js momentum compete with renewed hooks and complexity critiques.,22995928 22995928 24518295 24518637 24908729 24909023
+javascript-framework-churn,2022-01,2024-10,skeptical,"Migration pain, framework flamewars and nostalgia for simple jQuery dominate the debate.",30251115 30252879 37794402 39283811 31434434 31435062
+javascript-framework-churn,2024-11,2026-11,negative,React/Next.js and Vercel lock-in draw heavy criticism; jQuery persists in legacy work.,42279172 42279507 45099922 45100426 45252715 45525132 50537156
+language-shootouts,2011-05,2014-08,dismissive,Rust is a young hobby-time systems experiment; seen as not ready for real work.,2537361 2537414 2539522 5365798 5365845 7023069
+language-shootouts,2014-09,2019-12,mixed,"Rust 1.0 earns respect for safety and speed, but its learning curve and ecosystem keep it niche.",8320968 9551937 13430108 14213220 16322277 17859963 19978200
+language-shootouts,2020-01,2023-02,positive,"Rust becomes the credible systems answer; async, Discord, Microsoft and Linux prove production use.",21473259 22075076 22238335 23509916 27746130 30688208 32578743
+language-shootouts,2023-03,2026-12,mixed,"Adoption keeps growing, but dependency, complexity and compile-time complaints revive ""Rust is too hard"".",34707727 35032561 40172033 41110269 41654871 43824640 43935067 48016880
+lisp-family,2007-04,2009-12,mixed,Powerful but hard to install and use; Scheme-versus-CL debates dominate; Clojure emerges as hope.,153812 153955 48657 75126 343594 440348
+lisp-family,2010-01,2013-12,positive,"Clojure seen as practical Lisp on the JVM; libraries, concurrency and REPL drive enthusiasm.",1615182 1890301 2787851 2928285 3256019 5363003
+lisp-family,2014-01,2017-12,mixed,"Clojure adoption grows, but web-security, tooling, maintainability and “is it dying” complaints temper it.",7472841 7595098 7697955 11883579 14006242 14418013
+lisp-family,2018-01,2020-12,positive,"Portacle, a modern CL homepage and production Lisp stories revive practical-Lisp confidence; Clojure still ships.",16591592 17036497 17946047 18345243 19095952 23231701
+lisp-family,2021-01,2024-12,mixed,"Clojure is mature but niche; scaling, hiring and Racket governance questioned; Common Lisp still praised.",25373831 27054839 27385208 27531508 32288291 39118438
+lisp-family,2025-01,2026-11,positive,HN’s own move to SBCL and fresh CL/Racket essays renew “Lisp is practical” claims; Clojure debates persist.,44099006 45709988 47799142 49399898 49973598 50677861
+llm-landscape,2019-02,2020-05,mixed,"GPT-2 fascinated people, but the ""too dangerous"" framing was mocked as hype",19253907 19256556 20775897 20922414 20776752 20925359
+llm-landscape,2020-05,2021-12,enthusiastic,GPT-3 seen as a striking step; arguments over understanding versus pattern matching,23345454 23345662 23625111 23626766 24907773
+llm-landscape,2021-12,2022-12,mixed,Excitement over GPT-3 applications tempered by shallow context and cost complaints,24907318 24907773 25207081 25820482 25986510
+llm-landscape,2023-03,2023-12,enthusiastic,"GPT-4 treated as a threshold moment, with anxiety about displaced work",35154527 35154674 35155071 35155372 35156031
+llm-landscape,2024-02,2024-12,mixed,"Rapid releases, benchmark skepticism, product confusion and pricing debates",39301495 39302143 39465250 40077533 40078130 42008569
+llm-landscape,2025-02,2025-11,positive,Claude dominated coding; GPT-5 underwhelmed; Gemini 3 earned fresh praise,43163011 43164684 44063703 44826997 45967211
+llm-landscape,2025-11,2026-11,skeptical,"Enthusiasm persists, but every claim meets doubts about benchmarks, nerfing and cost",44826997 48689028 49525378 50535230
+mobile-development,2011-07,2015-12,enthusiastic,New JVM and mobile languages seen as promising; Swift and React Native welcomed.,2784086 2785025 7835099 7835150 8963710 9271337
+mobile-development,2016-01,2018-12,mixed,"Cross-platform gains users but RN pain, Swift/Kotlin complexity and Flutter's arrival dominate.",11930311 12592762 16474327 17348215 17739272 18515789
+mobile-development,2019-01,2021-12,positive,"SwiftUI, Flutter 2 and Kotlin momentum make the tooling feel increasingly credible.",20087168 22253844 23771421 24958392 26332944
+mobile-development,2022-01,2024-12,mixed,"Flutter leads cross-platform, yet RN exits, a Flutter fork and Swift critiques keep doubts alive.",30425988 32485178 41464371 41571606 41975047 42452640
+mobile-development,2025-01,2026-10,positive,Swift cross-platform work and LLM-assisted native rewrites revive enthusiasm for native Swift/Kotlin.,45698570 45837871 46841374 49643982 49714239 50295821
+nosql-vs-sql,2007-03,2009-12,positive,Postgres favored over MySQL on features; Redis and MongoDB debut to curiosity.,4861 33316 52745 640504 682607
+nosql-vs-sql,2010-01,2011-10,enthusiastic,Document stores and Redis dominate discussion; durability doubts voiced but rarely decisive.,1219527 1452636 1495620 1769761 1831838 2052852 2151746
+nosql-vs-sql,2011-11,2016-12,mixed,"MongoDB backlash grows; Postgres gains JSONB, RDS and Jepsen credibility.",5686492 6712703 6733518 7457197 8767475 9178773 9417773 9912842
+nosql-vs-sql,2017-01,2019-12,positive,Postgres becomes the default; MongoDB's IPO and SSPL license draw scorn.,14070930 14232074 15124306 15408800 18229452 18717168 19119991
+nosql-vs-sql,2020-01,2022-12,positive,"Postgres ecosystem expands into serverless, queues and WASM; Mongo still faulted on Jepsen.",23285249 24578166 24944852 31536827 33067962
+nosql-vs-sql,2023-01,2026-12,positive,Postgres treated as universal default; Redis returns to open source; MongoDB's future questioned.,35906604 43859446 45747018 48313530 49879000 50312408
+open-hardware-phones,2017-08,2017-10,enthusiastic,Crowdfunding success and open-phone goals drew strong support despite early spec questions.,15090156 15090359 15436716 15437038
+open-hardware-phones,2018-01,2019-01,mixed,"Support continued, but specs, baseband blobs, certification and delays drew sharper scrutiny.",16175950 16814900 17043816 17725076 18422502 18711599
+open-hardware-phones,2019-02,2019-10,skeptical,"Delays, price and PinePhone comparisons made it a risky purchase rather than a sure win.",19218178 20555463 20887881 21369733 21371156
+open-hardware-phones,2019-11,2021-12,mixed,"Real handsets proved useful and improving, yet not reliable daily drivers; cost debate grew.",21658096 21824962 23849202 25142405 26566373 28877955
+open-hardware-phones,2022-01,2023-12,skeptical,"Hands-on reviews stressed slow performance, short battery life and poor value.",29980722 30760883 31806639 37406746 37999630
+open-hardware-phones,2024-01,2025-12,negative,Daily-driver failures and the PinePhone Pro's discontinuation cemented disappointment.,39145701 39147005 45053872 45054403 45054833
+open-hardware-phones,2026-11,2026-11,dismissive,Librem 5 v2's high price and dated RISC-V specs drew hostile dismissal.,50474926 50536031 50537358 50538155 50538752
+open-weight-models,2023-02,2023-04,mixed,"LLaMA buzz and CPU-inference excitement, checked by weight-access complaints and the mmap credit fight.",34956807 34958278 34958291 35393284 35393615 35412182 35412705
+open-weight-models,2023-07,2023-12,positive,Llama 2's commercial license is a big deal; user caps and use policies still draw freeware objections.,36774627 36774778 36775868 36774769 38560575
+open-weight-models,2024-01,2024-11,positive,Each Llama release feeds practical local-AI work; open-washing complaints persist but stay secondary.,39178886 39179930 39532367 39890262 40077533 41046540 41046953 41391679
+open-weight-models,2024-12,2025-01,mixed,"DeepSeek R1 stuns on claimed cost, while China censorship, hidden-GPU claims and distillation dominate debate.",42557586 42557777 42558117 42823568 42824033 42824373 42824751 42839650
+open-weight-models,2025-04,2025-06,mixed,Llama 4 lands badly while Qwen3 is widely praised; memorization and benchmark doubts keep it uneven.,43595585 43596042 43596619 43604919 43825900 43826124 43827538 44281812
+open-weight-models,2025-07,2025-12,positive,"Qwen and DeepSeek become the default open releases, praised for local speed and price.",44653072 44654073 44977474 45219228 45640594 46108780 46108881 46112460
+open-weight-models,2026-02,2026-09,positive,"Qwen and DeepSeek are everyday local workhorses; users argue over quants, context and real-work reliability.",46872706 48721903 48722311 48724005 49448210 49556072 49556113 49639090
+open-weight-models,2026-10,2026-10,mixed,"DeepSeek stays cheap and popular, but token inefficiency, subsidized subscriptions and no-moat claims split opinion.",50000488 50011180 50013174 50014175 50014745 50020227 50163277 50174410
+oss-sustainability,2007-04,2013-02,enthusiastic,"Open source praised as practical, community-driven and powerful; business-model and usability doubts voiced but optimism dominates.",13744 211556 220733 680869 815681 883721 1002592
+oss-sustainability,2013-03,2015-12,positive,"Major vendors opened flagship code; debates over design, governance, licensing and maintainer sustainability grew alongside praise.",5400004 6582494 7704859 8595905 9680982 10486541
+oss-sustainability,2018-08,2024-03,skeptical,"Skeptical: re-licensing, burnout and log4j-style fragility led many to ask whether open source is sustainable or truly open.",17818407 17822257 18229452 19431444 21759967 29522941 32931992
+oss-sustainability,2024-04,2025-04,negative,"Negative: XZ takeover, EU liability talk and AI scraping made deep OSS dependency look risky and unfair to maintainers.",39902241 39904908 40267666 41047112 41047959 43422413 43423595
+oss-sustainability,2025-05,2026-11,mixed,"Mixed: Redis's AGPL return and AI coding gains cheered, while open-weight mislabelling and AI-code licensing split opinion.",43859446 44522772 44766771 48502347 48511908 50507303 50507574
+p2p-file-sharing,2007-04,2012-12,positive,BitTorrent protocol defended as efficient and legitimate; the company's business model doubted.,17602 116936 264971 382112 397666
+p2p-file-sharing,2013-01,2014-12,mixed,Sync excitement curbed by closed source; early IPFS welcomed as an ambitious technical vision.,5595806 5775648 6071604 8069836 8070713
+p2p-file-sharing,2015-02,2018-08,enthusiastic,IPFS seen as a practical web upgrade and a censorship-resistance tool worth adopting.,9083849 9321209 10187555 14292396 15367531
+p2p-file-sharing,2018-09,2022-09,mixed,"Gateways and browser support praised, yet latency, pinning and permanence complaints pile up.",18005488 18027958 18650375 20137918 28585208
+p2p-file-sharing,2022-10,2026-07,skeptical,"Practitioners report poor performance and hidden centralization; ""solution looking for a problem"" dominates.",31494585 32736239 33147071 39208673 41381593
+p2p-file-sharing,2026-08,2026-12,negative,Maintainer wind-down read as a reckoning; most comments declare IPFS dead or niche.,43301300 46076809 49421489 49424920 49425651
+payments,2007-05,2009-12,mixed,"PayPal is both the default tool and the source of freezes, bad APIs and sandbox pain.",20177 86989 361361 526744 626552 1000829
+payments,2010-02,2011-04,negative,"Account freezes and opaque policies dominate; ""PayPal sucks"" is the running theme.",1597949 1598227 1678582 1834976 1802801 1982730
+payments,2011-09,2011-12,positive,Stripe launches and is praised for a clean API and instant setup without a merchant account.,3053883 3053941 3053944 3053955 3331673
+payments,2012-01,2013-12,mixed,"Stripe is the named alternative, but it is US-only and PayPal keeps producing seizures and destroyed items.",3421882 4633443 6333203 6333609 6450149
+payments,2014-01,2015-01,positive,"Stripe is the darling: currencies, bitcoin, Terminal, generous funding and remote work.",7217667 7481244 9075945 8688667
+payments,2015-02,2016-01,mixed,PayPal's CFPB fine and merchant horror stories sit beside Stripe outages and support complaints.,9576396 9646358 9738717 10365798
+payments,2016-10,2017-12,mixed,"Stripe expands globally, but fees, Atlas friction and refund policies draw critics.",12633146 16960172 18870886 22371330 25072783
+payments,2018-01,2019-12,mixed,Product love persists while Stripe bans and holds become recurring front-page stories.,16279017 18078640 19867120 20361129 21018236
+payments,2020-01,2021-12,mixed,"Refund fees, page tracking, hiring complaints and PayPal's legal fine all erode the halo.",22371330 22936818 28522784 29387264 29933481
+payments,2022-01,2022-11,skeptical,"Founder friction, account shutdowns and overhiring criticism outweigh the earlier praise.",30066969 31517610 32854528 33450753
+payments,2023-01,2023-12,mixed,"Bans and fee debates continue even as Terminal, PayPal support and product expansion land.",34233011 36085536 36970678 37546468 37398921
+payments,2024-01,2025-01,mixed,Praise for engineering and design coexists with refund and account-termination gripes.,40423035 41080018 41258932 42023089
+payments,2025-02,2025-12,skeptical,"The crypto pivot and a reported PayPal bid revive ""Stripe is becoming PayPal"" skepticism.",43298054 45129085 45129554 49462253 49473483
+perl-decline,2007-05,2009-04,enthusiastic,"Perl is the admired duct-tape language; CPAN and expressiveness praised, critics answered with ""learn it"".",19512 51351 123254 156928
+perl-decline,2009-05,2010-12,positive,"Defenders dominate ""Perl is dead"" threads; debate shifts to Perl 6 and parsing philosophy.",626921 761103 926666 963341 1279238 1337668
+perl-decline,2011-01,2012-12,mixed,Readability and hiring complaints share space with Moose and Modern Perl praise; community friction noted.,2099629 2192680 2478365 3645219 4156367
+perl-decline,2013-01,2015-11,skeptical,"Perl 6 delays become the story; decline framed as structural, with nostalgia for text processing.",6133530 6159752 6511251 7288884 7866834
+perl-decline,2015-12,2019-07,mixed,"Perl 6 release draws praise, but threads ask why it hasn't taken off; features debated.",10341832 10795302 12888784 15004216 17558095 20374633
+perl-decline,2019-08,2026-11,dismissive,"Rename to Raku and recurring ""still alive?"" threads; nostalgia and ""just use Python"" dominate.",20829089 21180154 45977900 46175112 46546156 50459745
+php-legacy,2007-04,2011-10,mixed,"Ubiquitous and productive but mocked; defenders cite hosting, deployment and speed against Ruby/Python hype.",12335 181513 195914 211782 1818954 3077031
+php-legacy,2012-04,2013-10,negative,Criticism dominates; the fractal essay becomes the standard reference and frameworks the only defense.,3820431 4176075 3090868 4198271
+php-legacy,2014-03,2019-12,mixed,PHP 7 performance plus Composer and Laravel soften the tone while legacy-code and inconsistency complaints persist.,7339908 10661997 20475737 19917655
+php-legacy,2020-01,2025-11,positive,Modern PHP accepted as mature and pragmatic; critics increasingly concede the improvements.,23463944 25220674 26825468 29889705 34411018 40256096 44794271
+php-legacy,2026-10,2026-10,negative,Critical RCE revives the insecurity narrative and dominates discussion.,50180873 50181120 50181203 50182497 50188948
+privacy-messengers,2007-01,2014-08,dismissive,"Name collisions dominate: Signal vs Noise, the film, math matrices; no messenger consensus forms.",282904 554794 1012025 3341904 4947029
+privacy-messengers,2014-09,2016-06,enthusiastic,"Matrix launch and Signal 2.0 draw praise as open, usable secure messaging; protocol adoption celebrated.",8267610 8997844 9133344 10498671 11431108 11871527
+privacy-messengers,2016-07,2018-07,mixed,"Real adoption, but phone-number identifiers, federation, contact discovery and desktop bugs draw sharp criticism.",12055375 12635848 12880520 15340729 16431800 17096022
+privacy-messengers,2018-08,2020-01,mixed,"Sealed sender and Matrix 1.0 praised, while centralized trust and the Matrix.org breach are questioned.",17723973 18331991 19642554 20157809 21744274
+privacy-messengers,2020-02,2021-03,positive,Mainstream adoption and EARN IT defiance praised; usability and outage complaints remain in the threads.,22326731 22825344 23424245 24638438 25793483
+privacy-messengers,2021-04,2022-09,skeptical,"MobileCoin, privacy bugs and outages erode enthusiasm; Matrix bridging and hosting decisions criticised.",26713827 26724237 27950763 28667164 28997898
+privacy-messengers,2022-10,2024-01,negative,SMS removal and Stories disappoint Signal users; Matrix relicense and Libera bridge shutdown sour its community.,33179047 33508536 35057516 36386884 38162514 38451920
+privacy-messengers,2024-02,2026-11,mixed,"Signal usernames/backups and Matrix government rollouts sustain use, but metadata, funding and trust fights persist.",39444500 41200028 42032387 42780816 45170515 45987179 49689048 50558533
+relational-db-default,2007-03,2009-12,mixed,MySQL leads adoption via LAMP; Postgres praised for integrity; replication gap favors MySQL.,4862 4892 52787 620099 620225 671140
+relational-db-default,2010-01,2012-12,positive,Postgres 9.0 replication and feature work close gaps; MySQL data-loss critiques dominate.,1474850 1539417 4268684 4269120 3911309
+relational-db-default,2013-01,2015-12,positive,"JSONB, steady releases and upsert cement Postgres; SQLite praised as application file format.",6353207 7457307 9509918 7317519 6280826
+relational-db-default,2016-01,2017-12,mixed,Uber's migration forces honest comparison; Postgres favored but write costs and replication acknowledged.,12167149 12201779 15172349 15409881
+relational-db-default,2018-01,2020-12,positive,Postgres becomes the assumed default; SQLite expands; MySQL 8 improves but reputation lags.,18044206 18248286 19126824 19817882 24579040
+relational-db-default,2021-01,2023-12,enthusiastic,"""Just use Postgres"" spreads to queues, search and files; SQLite gains server-side advocates.",26581768 28706034 31319133 32054151 35909551
+relational-db-default,2024-01,2025-12,positive,"Postgres absorbs caching, queues and workflows; critiques of UUID keys, NOTIFY and SQLite-in-C surface.",40209833 40885761 41273683 45382732 45747667 45586284
+relational-db-default,2026-01,2026-11,mixed,"Postgres 19 slips after AI review finds many bugs; sharding, planner experiments and QA debated.",49650339 49733010 50053153 50332770 50331824
+remote-work-culture,2007-10,2013-01,mixed,"Remote work seen as viable for focused developers and startups, but isolation and weaker communication cited.",163132 282941 460714 952303 952313 610351
+remote-work-culture,2013-02,2020-02,positive,WFH treated as a normal perk; Yahoo's ban criticized; open offices blamed for driving people remote.,5279009 5279020 5279029 5279218 6450561 9367897 15604908
+remote-work-culture,2020-03,2022-09,enthusiastic,Pandemic makes remote the default; SF exodus and remote-first hiring celebrated.,24164128 24164628 24177285 24180157 24181203 24182555
+remote-work-culture,2022-10,2026-12,mixed,"RTO, location pay and trust debates; WFH still defended as the default preference.",33259569 35426235 35426563 33544878 39037923 47884378 47884500
+repairable-laptops,2021-02,2021-07,positive,"Repairable-by-design laptop greeted warmly; founder answers pricing, Linux support and open module specs.",26263508 26263904 26264303 26264167 27926425 27926682
+repairable-laptops,2021-09,2022-01,mixed,"Owners praise modularity, but battery life, suspend drain and Linux drivers become recurring complaints.",28606962 28607605 28608105 29806430 29807585 30167061
+repairable-laptops,2022-02,2022-09,mixed,"Series A and mainboard reuse celebrated; Chromebook, limited AMD and quality-control questions persist.",30165724 31089677 32926369 32927058 32814453 32814644
+repairable-laptops,2022-10,2023-01,skeptical,A kernel developer's bug catalogue and blame-Intel replies make Linux support feel like a project.,33322143 33323344 33323419 33328092
+repairable-laptops,2023-03,2023-07,enthusiastic,"AMD 7040, the 16-inch Expansion Bay and QMK input modules turn the chorus into pre-orders.",35277660 35277693 35282752 35802210 36773107 36774581
+repairable-laptops,2023-10,2024-04,mixed,"Firmware delays, QC gaps and business support temper praise; Framework publicly acknowledges falling short.",39104363 39105263 40039450 40040164 40040191 40043540
+repairable-laptops,2024-06,2025-06,mixed,"MacBook comparisons dominate; buyers value repair but call it expensive, hot and unfinished.",40745466 42163518 44310583 43176314 43176569
+repairable-laptops,2025-08,2025-12,mixed,Battery drain and memory-price hikes spark debate; repairability is still defended as worth the premium.,45332859 45342356 46245331 46246481
+repairable-laptops,2026-11,2026-11,negative,Support failure becomes the story; even early customers advise against buying.,50576855 50577422 50578502 50577614
+scientific-ml,2018-12,2020-01,positive,CASP13 win is a landmark; experts ask how it works and whether structures help pharma.,18585950 18587945 18648321 22088481 22089255
+scientific-ml,2020-11,2021-10,enthusiastic,"CASP14 called an ImageNet moment; open weights, paper and multimer release follow.",25255722 25255773 25257838 27848935 27849568 28783667
+scientific-ml,2022-01,2022-04,mixed,"Structure work is useful, but drug payoff is distant and mutation prediction fails.",30069989 30070676 30073080 31015735 31017972
+scientific-ml,2022-07,2023-04,skeptical,Experts call it 2x homology modelling with no folding insight; drug discovery claims contested.,32265319 32265767 32269647 32945190 33438216 35521536 35655792
+scientific-ml,2024-01,2024-11,positive,"Utility is broadly accepted; complaints focus on licensing and closed weights, not accuracy.",39052055 40299451 40299509 40954497 41451095
+scientific-ml,2026-12,2026-12,mixed,"""No medicine yet"" dismissal answered by claims of daily pharma use; long-run impact unproven.",50840460 50840657 50840904 50841973
+sqlite-everywhere,2007-08,2013-11,positive,Embedded database and file format praised for testing and speed; explicitly not a MySQL replacement,38310 246605 633155 5758668 6815321
+sqlite-everywhere,2014-03,2020-12,positive,"Ubiquitous, fast, reliable app-file-format and production use; recurring single-writer and weak-typing caveats",8033210 14550060 17764340 22367104 23508923 24531085
+sqlite-everywhere,2021-02,2021-12,enthusiastic,"Server-side SQLite tools, static-hosted SQLite over HTTP ranges, and ""Consider SQLite"" take off",26151302 26580614 27016630 28012829 29727707
+sqlite-everywhere,2022-01,2023-12,positive,"Distributed/edge SQLite debated and WordPress adopts it; strong praise paired with ""use Postgres for multi-writer""",31318708 33081159 34812527 36884806 39975596
+sqlite-everywhere,2024-01,2026-11,enthusiastic,"SQLite everywhere: WASM, executable formats, documentation, agent memory, distributed server-side use",40206752 41851051 45584464 49712278 50217500 50557537
+vcs-migrations,2007-01,2009-02,enthusiastic,"Early DVCS excitement: Git defended as viable, Mercurial praised, Subversion still the default.",34681 34826 82052 108172 132901 145223 270522
+vcs-migrations,2009-03,2011-09,mixed,"Mercurial vs Git rivalry: Hg wins on UX and adoptions, Git on power; Subversion still defended.",538619 538625 577876 862855 1114804 1148157 2455793
+vcs-migrations,2011-10,2016-12,positive,Git becomes the default; hosting and corporate adoption outweigh recurring UI complaints.,3066828 3171322 5140697 5232415 7813820 9328518 11777472
+vcs-migrations,2017-01,2019-12,mixed,"Git is critical infrastructure at monorepo scale, but complexity, SHA-1 and UX critiques sharpen.",13559662 13719368 14411126 15902995 16806114 19006036 20745393
+vcs-migrations,2020-01,2024-09,skeptical,"""Git is too hard"" dominates; Mercurial declines while Jujutsu and Sapling emerge as Git-compatible alternatives.",21974942 25121416 29125934 30398662 31984450 33612410 36178720
+vcs-migrations,2024-10,2026-12,mixed,"Git 3.0 fights (SHA-256, Rust, main) run alongside growing interest in jj and Sapling front-ends.",41881204 44641961 45083952 45312696 46031025 49525297 49924179
+web-platform,2011-07,2014-12,enthusiastic,WebRTC greeted as a browser revolution; only early-implementation caveats noted.,2749179 3275784 4377165 4350954 8683500
+web-platform,2015-06,2017-02,enthusiastic,WebAssembly hailed as a shared bytecode freeing the web from JavaScript monoculture.,9733039 9732827 9733198 9733694 9733744
+web-platform,2017-08,2019-12,mixed,"Excitement at standardization coexists with ""is this just Java/Flash again"" worries.",14971389 17616459 14458648 18168400 18277091
+web-platform,2020-01,2022-05,mixed,"Benchmark scepticism, GC/DOM gaps and JVM comparisons debated; production uses noted.",19023413 20458173 21803489 26803155 29459499
+web-platform,2022-06,2023-12,skeptical,"Recurring objections: no DOM, hype over another bytecode, questionable performance payoff.",31086217 32898210 33320530 37663270
+web-platform,2024-01,2026-09,mixed,"Wasm 3.0 features and real adopters acknowledged, while DOM/component-model friction persists.",38744168 44655921 45279384 46110842 46977327
+web-servers,2007-11,2009-12,mixed,"Apache is the respected default, but nginx is already the leaner choice for static files and Rails proxies",180435 518885 519132 519274 519463
+web-servers,2010-02,2013-07,enthusiastic,"Nginx is celebrated as the reliable, low-memory workhorse, with 1.0 and corporate backing seen as milestones",1147166 1147197 1147321 2436536 2438756 2752136 2759596
+web-servers,2013-08,2018-12,mixed,"Nginx stays dominant, but its open-core paywall and Caddy's ad/telemetry licensing tactics draw sharp criticism",6255592 6255687 6255781 7640167 9452606 15237923 15238525
+web-servers,2019-03,2021-10,skeptical,"The F5 acquisition and nginx Plus paywall breed doubt, while Caddy 2 is praised as an easier alternative",19362326 19362509 19364040 23070567 23071188 24004345
+web-servers,2021-11,2024-01,positive,Caddy's defaults win converts; nginx's return-to-open-source pledge is welcomed but met with some cynicism,29378030 29380995 31170280 32572153 32572584 32573098
+web-servers,2024-02,2026-04,mixed,"Nginx ships ACME and forks multiply, while Caddy is widely recommended and nginx's C codebase is questioned",39373327 39374312 44889941 45598590 45214508 43070025
+web-servers,2026-05,2026-11,negative,A run of memory-safety RCEs in nginx and Apache makes Caddy and memory-safe rewrites the default recommendation,48138268 50462177 50547374 50552439 50553628 50549842

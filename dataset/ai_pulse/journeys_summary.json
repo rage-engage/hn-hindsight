@@ -1,0 +1,180 @@
+{
+ "built": "2026-12-13 02:19 UTC",
+ "k_min": 20,
+ "shards": 60,
+ "people_with_journeys": 2073,
+ "transitions": 9949,
+ "overall": {
+  "considered": 1051,
+  "left": 164,
+  "left_share": 0.156,
+  "left_within_180d": 124,
+  "median_days_to_leave": 60,
+  "returned_after_leaving": 24,
+  "return_share": 0.146
+ },
+ "per_provider": {
+  "openai": {
+   "considered": 260,
+   "left": 35,
+   "left_share": 0.135,
+   "left_within_180d": 21,
+   "median_days_to_leave": 129,
+   "returned_after_leaving": null,
+   "return_share": null
+  },
+  "anthropic": {
+   "considered": 541,
+   "left": 94,
+   "left_share": 0.174,
+   "left_within_180d": 76,
+   "median_days_to_leave": 56,
+   "returned_after_leaving": null,
+   "return_share": null
+  },
+  "google": {
+   "considered": 103,
+   "left": null,
+   "left_share": null,
+   "left_within_180d": null,
+   "median_days_to_leave": null,
+   "returned_after_leaving": null,
+   "return_share": null
+  },
+  "microsoft": {
+   "considered": 72,
+   "left": null,
+   "left_share": null,
+   "left_within_180d": null,
+   "median_days_to_leave": null,
+   "returned_after_leaving": null,
+   "return_share": null
+  },
+  "other": {
+   "considered": 35,
+   "left": null,
+   "left_share": null,
+   "left_within_180d": null,
+   "median_days_to_leave": null,
+   "returned_after_leaving": null,
+   "return_share": null
+  }
+ },
+ "per_year": {
+  "2023": {
+   "considered": 73,
+   "left": null,
+   "left_share": null,
+   "left_within_180d": null,
+   "median_days_to_leave": null,
+   "returned_after_leaving": null,
+   "return_share": null
+  },
+  "2024": {
+   "considered": 82,
+   "left": null,
+   "left_share": null,
+   "left_within_180d": null,
+   "median_days_to_leave": null,
+   "returned_after_leaving": null,
+   "return_share": null
+  },
+  "2025": {
+   "considered": 224,
+   "left": 46,
+   "left_share": 0.205,
+   "left_within_180d": 26,
+   "median_days_to_leave": 129,
+   "returned_after_leaving": null,
+   "return_share": null
+  },
+  "2026": {
+   "considered": 664,
+   "left": 96,
+   "left_share": 0.145,
+   "left_within_180d": 89,
+   "median_days_to_leave": 33,
+   "returned_after_leaving": null,
+   "return_share": null
+  }
+ },
+ "left_flows": [
+  {
+   "src": "anthropic",
+   "dst": "openai",
+   "people": 214
+  },
+  {
+   "src": "openai",
+   "dst": "anthropic",
+   "people": 113
+  },
+  {
+   "src": "openai",
+   "dst": "google",
+   "people": 52
+  },
+  {
+   "src": "anthropic",
+   "dst": "other",
+   "people": 52
+  },
+  {
+   "src": "anthropic",
+   "dst": "google",
+   "people": 36
+  },
+  {
+   "src": "google",
+   "dst": "openai",
+   "people": 33
+  },
+  {
+   "src": "microsoft",
+   "dst": "other",
+   "people": 29
+  },
+  {
+   "src": "other",
+   "dst": "anthropic",
+   "people": 28
+  },
+  {
+   "src": "anthropic",
+   "dst": "local",
+   "people": 25
+  },
+  {
+   "src": "google",
+   "dst": "anthropic",
+   "people": 24
+  },
+  {
+   "src": "anthropic",
+   "dst": "deepseek",
+   "people": 24
+  },
+  {
+   "src": "microsoft",
+   "dst": "anthropic",
+   "people": 22
+  },
+  {
+   "src": "openai",
+   "dst": "local",
+   "people": 21
+  },
+  {
+   "src": "openai",
+   "dst": "other",
+   "people": 20
+  }
+ ],
+ "left_any_people": 895,
+ "parse": {
+  "lines": 10110,
+  "bad_tag": 2,
+  "bad_state": 159,
+  "bad_ids": 4
+ }
+}

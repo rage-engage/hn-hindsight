@@ -1,0 +1,201 @@
+name,kind,group,what,evidence_ids,found_by_keywords
+GPT-5.6 Sol,model,OpenAI frontier models,next-generation GPT-5.6 model,48689028,true
+GPT-Live,product,OpenAI products and APIs,live GPT product,48834405,false
+ChatGPT Work,product,OpenAI products and APIs,workplace ChatGPT product,48849059 49504625,true
+GPT-5.6,model,OpenAI frontier models,flagship GPT-5.6 release,48849066 49112867,true
+GPT-5.6 Luna,model,OpenAI frontier models,cheaper GPT-5.6 variant,49703003,true
+GPT-6 Astra,model,OpenAI frontier models,next GPT-6 model rolled out,49554273 49554643 49555691,true
+GPT-6 Sol,model,OpenAI frontier models,GPT-6 variant,49805509,false
+GPT-6 Luna,model,OpenAI frontier models,GPT-6 variant,49805509,false
+GPT-6.1 Terra,model,OpenAI frontier models,GPT-6.1 model,50248124,false
+GPT-6.2 Astra,model,OpenAI frontier models,GPT-6.2 update,50535230,false
+GPT-6.2 Sol,model,OpenAI frontier models,GPT-6.2 update,50535230,false
+ChatGPT Images 2.5,product,OpenAI products and APIs,image-generation product,49614720,true
+Images 2.6,product,OpenAI products and APIs,image-generation update,50372945,false
+OpenAI Agents API,product,OpenAI products and APIs,API for building agents,49649213,true
+OpenAI CLI,product,OpenAI products and APIs,command-line OpenAI client,50191507,true
+Jalapeño,product,AI hardware and infrastructure,OpenAI accelerator claimed better than Blackwell,49434378 49761432,true
+mcpfs,product,OpenAI products and APIs,MCP filesystem tools,50773105,true
+Sponsored Agents,product,OpenAI products and APIs,ad format inside ChatGPT,49727041,true
+Fable 5?,model,Anthropic Claude models,early Fable model,48511072,false
+Mythos 5?,model,Anthropic Claude models,early Mythos model,48511072,false
+Claude Fable 5.1,model,Anthropic Claude models,Claude Fable update,49525378,true
+Claude Mythos 5.1,model,Anthropic Claude models,Claude Mythos update,49525378,true
+Claude Opus 5.5,model,Anthropic Claude models,Opus model release,49803863 49803892 50422069,true
+Claude Sonnet 5.5,model,Anthropic Claude models,Sonnet model release,49881850,true
+Claude Haiku 5.5,model,Anthropic Claude models,Haiku model release,49996437,true
+Claude Fable 5.2,model,Anthropic Claude models,Fable update,50429068 50429906,true
+Claude Mythos 5.2,model,Anthropic Claude models,Mythos update,50429068 50429906,true
+Claude Duet,product,Anthropic Claude products,personal-assistant harness,50186037 50292727,true
+Claude Cowork,product,Anthropic Claude products,coworking Claude product,,true
+Claude Meetings,product,Anthropic Claude products,meeting product,50491097,true
+Claude Whiteboards,product,Anthropic Claude products,whiteboard product,50443716,true
+Claude Sheets,product,Anthropic Claude products,spreadsheet product,50443716,true
+Claude Data,product,Anthropic Claude products,data product,50443716,true
+Claude Explore,product,Anthropic Claude products,Claude artifacts app store,50829443,true
+Gemini 3.6 Flash,model,Google Gemini models,Gemini Flash model,48993414,true
+Gemini 3.5 Flash-Lite,model,Google Gemini models,lightweight Flash model,48993414,true
+Gemini 3.5 Flash Cyber,model,Google Gemini models,cyber-focused Flash model,48993414,true
+Gemini 3.7 Flash,model,Google Gemini models,Flash update,49289112,true
+Gemini 3.8 Flash,model,Google Gemini models,Flash update,49537553,true
+Gemini 3.8 Flash Cyber,model,Google Gemini models,cyber Flash update,49537553,true
+Gemini 3.8 Live,model,Google Gemini models,live Gemini model,49715947,true
+Gemini 3.8 Live Extended Thinking,model,Google Gemini models,live model with extended thinking,49715947,true
+Gemini 4 Argon,model,Google Gemini models,Gemini 4 model,49913571 50073879,true
+Gemini 4 Carbon,model,Google Gemini models,Gemini 4 model,50276792 50288019,true
+Gemini 4 Hydrogen,model,Google Gemini models,Gemini 4 model,50471431,true
+Gemini 4 Neon,model,Google Gemini models,Gemini 4 model,50552424,true
+Gemini Omni 1.1 Flash,model,Google Gemini models,multimodal Flash model,49467922,true
+Gemini Omni 1.2 Flash,model,Google Gemini models,multimodal Flash update,50392118,true
+Gemini-3.5-Transcribe,model,Generative media and speech models,transcription model,49468818,true
+Gemini Transcribe 1,model,Generative media and speech models,transcription model,50841026,true
+Gemini Decisions API,product,Google AI products and platforms,API for decision models,50456791,true
+Google Antigravity,product,Google AI products and platforms,agentic development platform,49548452 50496811,false
+AX,product,Google AI products and platforms,open agentic orchestrator,49780797,false
+Genie 4,model,Google Gemini models,world model,50261319 50550415,false
+TPU 8tx,product,AI hardware and infrastructure,TPU hardware,50432831,false
+TPU 8i Max,product,AI hardware and infrastructure,TPU hardware,50432831,false
+DeepMind Institute,company,AI companies and labs,new DeepMind institute,49727659,true
+Qwen 3.6 27B,model,Open-weight model families,local-development Qwen model,48721903,true
+Qwen3.8-27B,model,Open-weight model families,27B open-weight model,49299684 49407507 49529132,true
+Qwen3.8-Flash-Next,model,Open-weight model families,125B A6B Flash model,49432317 49448210,true
+Qwen4-Max,model,Open-weight model families,Qwen 4 Max model,50513215,false
+Qwen4-35B-A3B,model,Open-weight model families,35B MoE model,50755448,false
+Qwen 3.8 Omni Flash,model,Open-weight model families,omni-modal Flash model,49747925,true
+Qwen Image 2.1,model,Generative media and speech models,image model,49775499,true
+Qwen-SVG,model,Generative media and speech models,SVG generation model,50837516,true
+GLM-5.3,model,Open-weight model families,coding model with cyber capabilities,49294997 49410097 49479878,true
+GLM-5.3-Flash,model,Open-weight model families,Flash GLM model,49449507 49450353,false
+GLM-5.4,model,Open-weight model families,loop-transformer GLM,50609685,false
+Ox Alpha,model,Open-weight model families,new GLM-series model,49446422,false
+GLM-Legal,model,Open-weight model families,legal-domain GLM,50058507,false
+Kimi K2.7-Code,model,Open-weight model families,coding model with token efficiency,48502347,true
+Kimi K3,model,Open-weight model families,technical-report model,49070985,true
+Kimi K3.1 Pro,model,Open-weight model families,Pro model,50212065,true
+Kimi K3.1 Pro Highspeed,model,Open-weight model families,high-speed Pro variant,50212065,true
+K2 Horizon,model,Open-weight model families,connected fleet of six open models,49551760,false
+DeepSeek v4.1 Flash,model,Open-weight model families,Flash model,49624603 49639090,true
+DeepSeek v4.1 Flash 1017,model,Open-weight model families,dated Flash update,50129045 50148452,true
+DeepSeek Elastic Compute (DSec),product,AI hardware and infrastructure,elastic compute product,49859112,true
+abliterated DeepSeek?,model,Open-weight model families,refusal-suppressed DeepSeek variant,50254836,true
+MiniMax M3.1 Flash,model,Open-weight model families,Flash model,50154540,false
+MiniMax-M4,model,Open-weight model families,multimodal MoE model,50747624,false
+Mistral Large 4,model,European and sovereign models,large model,49977979 49978116,true
+Mistral Vibe,product,Agent harnesses and coding agents,coding agent for large codebases,50774578,true
+Timestral,model,European and sovereign models,time-series foundation model,50150434,true
+Voxtral 3,model,Generative media and speech models,speech model,50168396,false
+Gemma 4 12B,model,Open-weight model families,unified encoder-free multimodal model,48385906,true
+Tencent Hy4,model,Open-weight model families,Hy4 model,50365780 49492632,false
+Tencent Hy4 Flash,model,Open-weight model families,Flash Hy4 model,50538184,false
+Baidu ERNIE 5.5 Flash Base,model,Open-weight model families,ERNIE Flash base model,50377078,false
+Step 5 Preview,model,Open-weight model families,1M-context MoE preview,49772532 50007764,false
+Inkling 2 Small,model,Small and local models,small Inkling model,50386338,false
+Inkling 2 Mini,model,Small and local models,small Inkling model,50581260,false
+Caveling-2-Mini,model,Small and local models,post-trained Inkling-2-Mini,50721160,false
+LFM2.5-24B-A2B,model,Small and local models,on-device agent model,50097369,false
+LFM3,model,Small and local models,every-modality model family,50262229,false
+Amazon Ergo,model,Open-weight model families,Amazon open-weight model,50718402 50718410,false
+Nvidia Nemotron 3.5 Transcribe,model,Generative media and speech models,open ASR model,50275128,false
+Ripple-65B Preview,model,Open-weight model families,US open-weight agentic coding model,50369925,false
+Quasar 438B,model,European and sovereign models,Europe's leading AI model,49534132,false
+Ember-1,model,Open-weight model families,Ember model,49868830,false
+Bonsai 2 27B,model,Weight-space and compression models,near-lossless 9x-smaller model,49746618,false
+Ternary Bonsai 2.5 27B,model,Weight-space and compression models,ternary Bonsai model,50633922,false
+DaisyRose-27B,model,Open-weight model families,27B model,50551046,false
+Prelude 9B,model,European and sovereign models,open European model,50749376,false
+Kolibri,model,European and sovereign models,sovereign German open-weight model,49942706 49943034,false
+Beam,model,Open-weight model families,501B open-weight model,49969183,false
+Theta,model,Weight-space and compression models,foundation model trained on neural weights,50823377,false
+Pangram Image 1.0,model,Generative media and speech models,image detection model,50383294,false
+FLUX 3 Image,model,Generative media and speech models,image model,49925974,false
+FLUX 3 Image Klein,model,Generative media and speech models,image model variant,50123580,false
+Krea 3,model,Generative media and speech models,image editing model,50105648,false
+Nano Banana 3,model,Generative media and speech models,image model,50810966,false
+YuE2,model,Generative media and speech models,symbolic-planning music model,49652028,false
+Dessa,model,Generative media and speech models,conversation model trained only on speech,50213925,false
+Cohere Transcribe 2,model,Generative media and speech models,open-weight speech recognition,50799662,true
+MAI Transcribe 2.5,model,Generative media and speech models,speech recognition model,50780836,false
+MAI Code 2,model,Open-weight model families,code model,50535885,false
+MAI Code 2 Flash,model,Open-weight model families,faster code model,50535885,false
+Mercury 2.5,model,Small and local models,high-throughput model,49616354 49823348,false
+Mercury 3,model,Generative media and speech models,diffusion-at-scale model,50155245,false
+Muse Spark 1.3,model,Meta Muse,Muse model,49541256,false
+Muse Spark Open,model,Meta Muse,open Muse model,50107379,false
+Muse Wonder,model,Meta Muse,Muse model,50059115,false
+Muse Ember,model,Meta Muse,small efficient Muse model,50429024,false
+Muse Gadgets,product,Meta Muse,Muse hardware product,49937504,false
+Muse,product,Meta Muse,personal AI agent,49615537,false
+Pi 1.0,model,Small and local models,Pi model release,49926069,false
+Pi Durable,product,AI consumer products,durable Pi product,49925969,false
+Jev,model,Decision models and tooling,decision model,49717558,false
+Jev 1.14.0,model,Decision models and tooling,Jev release with experimental features,50095353,false
+Kev,model,Decision models and tooling,tiny Jev-like family on Qwen3.5,49783999,false
+Jeff,model,Decision models and tooling,Jev-compatible 0.8B home-trained models,49883844,false
+Clef,model,Decision models and tooling,open-weight decision models,49923692,false
+Ollaya,product,Decision models and tooling,Ollama-style runner for decision models,49848269,true
+Strands Decider,model,Decision models and tooling,decider model used by Amazon,50436640,true
+Strands Decider 2B,model,Decision models and tooling,small open decision model,49987076,false
+Perplexity Decider v1.3,model,Decision models and tooling,decider model,50488464,true
+Flide,product,Decision models and tooling,makes Jev-like models faster,50421155,false
+Jev-Leftpad,other,Decision models and tooling,tiny Jev-style wrapper,49784706,false
+JevBench,benchmark,AI benchmarks and indices,benchmark for typed decision models,49800574,false
+System One Models,company,AI companies and labs,company behind Jev,49717558,false
+Munder Difflin,product,Agent harnesses and coding agents,harness to run an office of clones,49398152,false
+Headlong,product,Agent harnesses and coding agents,microharness for persistent agents,49428882,false
+Prospero,product,Agent harnesses and coding agents,coding harness,50315226,false
+Drawgent,product,Agent harnesses and coding agents,coding agent on Excalidraw canvas,49857729,false
+Agent SDK,product,AI developer platforms and APIs,SDK for agents,50273731,false
+Cf,product,AI developer platforms and APIs,agentic CLI for Cloudflare API,49879577,false
+OpenSpec,product,AI developer platforms and APIs,configurable AI spec framework,49734264,false
+Atuin Threads,product,Agent harnesses and coding agents,agent sessions across machines,50453637,false
+AgentRun,product,Agent harnesses and coding agents,self-improving managed agents,50471650,false
+Momentic,company,AI companies and labs,agents that catch bugs by using apps,50339913,false
+Sphinx,product,Agent harnesses and coding agents,hook that quizzes you on AI code,50137950,false
+Docker Agent,product,Agent harnesses and coding agents,Docker agent product,49996259,false
+Unreal Agent,product,Agent harnesses and coding agents,agent for Unreal,49805748,false
+OpenCode 2.0,product,Agent harnesses and coding agents,coding agent major release,50094994,false
+Moat,product,AI developer platforms and APIs,OpenRouter replacement,50652184,false
+llmspeed,product,AI consumer products,preview local LLM speed before buying hardware,50127979,false
+TinyAIArena,product,AI consumer products,watch AI agents battle,49867775,false
+Uncracked City,product,AI consumer products,detective game with lying LLM suspects,50358352,false
+Cartesian,company,AI companies and labs,AI 3D modeling for design,49713999,false
+Subvocal,product,AI consumer products,talk to computer without noise,50340088,false
+StemDeck,product,AI consumer products,local AI stem separator,49486081,false
+Yogurt,product,AI consumer products,private open-source meeting-notes app,50454625,false
+Survival LLM,product,AI consumer products,offline AI assistant and emergency library,50264853,false
+Artificial Analysis Intelligence Index v4.2,benchmark,AI benchmarks and indices,model intelligence index,49571632,false
+Artificial Analysis Intelligence Index v5,benchmark,AI benchmarks and indices,model intelligence index,50288019,true
+Models Engineering Index,benchmark,AI benchmarks and indices,benchmark for models engineering,50568130,true
+SlopCodeBench,benchmark,AI benchmarks and indices,coding benchmark,50108717,true
+MaxxBench,benchmark,AI benchmarks and indices,benchmark questioning DeepSWE scores,50406222,false
+Real-SWE,benchmark,AI benchmarks and indices,private enterprise-code benchmark,49676820,false
+Terminal-Bench-Science,benchmark,AI benchmarks and indices,benchmark for science workflows,49472820,false
+Brood War Bench,benchmark,AI benchmarks and indices,StarCraft benchmark,49766966,false
+RuneScape Bench,benchmark,AI benchmarks and indices,MMO benchmark for agents,50136126,false
+HarnessTax,benchmark,AI benchmarks and indices,measures harness impact on coding agents,49733726,false
+NanoGPT Speedrun Frontier,benchmark,AI benchmarks and indices,speedrun benchmark,49404380,false
+Intelligence per Watt,benchmark,AI benchmarks and indices,measures local-AI intelligence efficiency,49694035,false
+Dayjob: Tax,benchmark,AI benchmarks and indices,benchmark for tax assignments,50275626,false
+Decision models,technique,AI techniques and architectures,small typed models between classifiers and LLMs,49717558 49933476,false
+Harness engineering,technique,AI techniques and architectures,treating the harness as the agent's body,50151390 49409092,false
+Weight-space programming,technique,AI techniques and architectures,programming models through their weights,50452655 49969183,false
+Next-Concept Modeling,technique,AI techniques and architectures,parallel coarse-to-fine text generation,50422168,false
+Infinite-Parameter LLMs,technique,AI techniques and architectures,generating and adapting weights from live data,49743483,false
+Sleep framework,technique,AI techniques and architectures,LLM knowledge retention via sleep-like updates,50272479,false
+Continuous Diffusion Language Models (CDLMs),technique,AI techniques and architectures,continuous diffusion for language,49502611 49503956,false
+Hybrid Reasoning Agents,technique,AI techniques and architectures,agents think in latent space and act through text,50145337,false
+Dream-RSI,technique,AI techniques and architectures,recursive self-improvement through evolving worlds,49726955,false
+E-means,technique,AI techniques and architectures,k-means alternative,50429734,false
+MACaQ,technique,AI techniques and architectures,internal quantizer for local inference,50458166,false
+agent.md,technique,AI techniques and architectures,instructions file for LLM-assisted code quality,49410932,false
+Qwenputer,other,Weight-space and compression models,RISC-V CPU embedded inside Qwen3.5,50282838,false
+Memdoor,other,Multi-model systems,team of Qwen models beating Fable 5,50320995,false
+Nvidia Kubernetes Engine (NVKE),product,AI hardware and infrastructure,Kubernetes engine product,50387738,false
+DeepX,company,AI hardware and infrastructure,inference hardware claiming 100B parameters under 5W,50429545,false
+RTX Spark,product,AI hardware and infrastructure,Nvidia platform slowed on Linux,50362905,false
+Qualcomm Cloud AI 100 Ultra,product,AI hardware and infrastructure,150W 128GB AI accelerator,50370654,false
+Intel D270 GPU AI Accelerator,product,AI hardware and infrastructure,AI accelerator with LPDDR5X,50063365,false
+Hetzner Inference API,product,AI hardware and infrastructure,inference API,50712416,false
+DeepSeek search and fetch,product,AI hardware and infrastructure,paid search and fetch API,50138531,true
+Foundation Models framework,product,AI developer platforms and APIs,Apple foundation-models framework,50474361,false
+Nvidia auto-ontology,product,AI developer platforms and APIs,open-source auto-ontology,50348962,false

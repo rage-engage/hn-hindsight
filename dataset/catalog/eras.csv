@@ -1,0 +1,12 @@
+name,start,end,description
+The self-referential founding era,2006-10,2009-12,"Self posts, startup essays, early web tooling, and the first debates over HN itself."
+"Gadgets, frameworks and the first Bitcoin sightings",2010-01,2011-12,"iPad and iPhone churn, Bootstrap, Node.js, Bitcoin's first appearances, and a surge of Show HN launches."
+"Raspberry Pi, Rust and Docker arrive",2012-01,2013-12,"Raspberry Pi, 3D printing, Go and Rust, Docker's arrival, and Bitcoin's first bubbles."
+"Containers, microservices and deep learning",2014-01,2015-12,"Containers, microservices, Rust 1.0, deep learning, Apple Watch, Slack, Signal, and remote-friendly tooling."
+"AlphaGo, WebAssembly and platform fatigue",2016-01,2017-12,"AlphaGo, TensorFlow, WebAssembly, Electron fatigue, crypto mania, and a wave of security and privacy stories."
+"Privacy, self-hosting and the platform-power backlash",2018-01,2019-12,"WireGuard, Matrix and Mastodon, Rust and Deno, Apple Silicon rumors, and growing unease with big platforms."
+"Remote work, M1 Macs and the homelab boom",2020-01,2021-12,"Remote work, M1 Macs, Home Assistant, Tailwind, Svelte, Rust in the kernel, and the homelab boom."
+The generative AI shock,2022-01,2023-12,"Stable Diffusion, ChatGPT, GPT-4, Llama, Claude, Gemini, and the normalization of LLM talk in every thread."
+AI everywhere and the platform backlash,2024-01,2024-12,"Vision Pro, AI PCs, open-weight models, Rust in the kernel, Postgres, self-hosting, and supply-chain attacks."
+"Reasoning models, agents and open weights",2025-01,2025-12,"Reasoning models, agents, MCP, DeepSeek, Qwen, Claude and Gemini releases, post-quantum warnings, and RAM shortages."
+The AI-saturated front page,2026-01,2026-12,"An AI-saturated front page: GPT-6, Claude Opus and Fable, Gemini 4, Jev, Nvidia turmoil, post-quantum panic, and self-hosting."

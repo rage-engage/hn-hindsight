@@ -1,0 +1,353 @@
+arm,subject,issue,description,first_seen,last_seen,status,evidence_ids
+C,cloud-hosting-costs,heroku-expensive-pricing,Heroku pricing seen as uncompetitive and too costly versus VPS or AWS.,2010-02,2026-02,still_open,1133107 2513198 9296442 26782045 32594533 46920080
+C,cloud-hosting-costs,heroku-reliability-outages,Repeated Heroku outages and broken status pages frustrate paying customers.,2010-10,2025-06,recurring,1835779 4079620 4964996 30177907 44233923
+C,cloud-hosting-costs,hetzner-support-quality,"Slow, scripted or dismissive Hetzner support across billing, abuse and hardware tickets.",2011-10,2025-10,recurring,3165984 7185759 12405214 39450758 42368914 50146553
+C,cloud-hosting-costs,hetzner-us-locations,Requests for Hetzner servers or datacenters in the United States.,2012-04,2026-04,still_open,3898693 6020013 29039843 47817435
+C,cloud-hosting-costs,heroku-stagnation-support-decline,Heroku seen as stagnating with declining support and unclear future under Salesforce.,2013-02,2026-02,still_open,5230891 26782045 31183573 46913903 46983196
+C,cloud-hosting-costs,buildpacks-pain,"Buildpacks are opaque, slow and hard to customize for non-standard dependencies.",2014-06,2025-02,recurring,7934496 19569874 32502841 34682777
+C,cloud-hosting-costs,hetzner-network-quality,"Hetzner network described as lossy, congested or unreliable at times.",2011-10,2021-09,faded,3165984 5994555 28422255
+C,cloud-hosting-costs,heroku-missing-platform-features,"Long-standing requests for Heroku websockets, IPv6, HTTP/2 and object storage.",2013-05,2022-04,faded,5645901 8548979 31185381 31185500
+C,cloud-hosting-costs,ipv6-support-gaps,Major hosting and platform providers still lack complete IPv6 support.,2014-05,2024-02,faded,7724001 8548979 17094285 39231068
+C,cloud-hosting-costs,hetzner-id-verification,Hetzner demands passport or photo ID and rejects or locks accounts without appeal.,2018-04,2026-04,still_open,16858994 31220804 45481234 47085913 47821211
+C,cloud-hosting-costs,hetzner-ip-reputation,"Hetzner IP ranges blocked or blacklisted by Google, Microsoft, Plex and spam lists.",2018-04,2026-04,still_open,16859032 31397525 37517216 41585249 45142097 47818462
+C,cloud-hosting-costs,digitalocean-account-suspension,DigitalOcean locks or deletes accounts and data with little warning or recourse.,2014-04,2022-03,recurring,7661456 11039219 20064169 30784798
+C,cloud-hosting-costs,aws-complexity-ux,"AWS interfaces, IAM and documentation widely criticised as confusing and hostile.",2018-11,2026-05,still_open,18513505 23311349 26257965 41226880 48073201
+C,cloud-hosting-costs,netlify-billing-changes,"Netlify pricing tiers and billing model changes surprise customers, sometimes hugely.",2019-10,2025-09,recurring,20934483 31937401 39520776 45129515
+C,cloud-hosting-costs,vercel-nextjs-vendor-lockin,"Next.js features and hosting push customers toward Vercel, complicating portability.",2020-04,2025-09,recurring,22934166 29191096 44255911 45099922
+C,cloud-hosting-costs,supabase-rls-insecure-defaults,"Supabase tables and keys are permissive by default, exposing data when RLS is missed.",2022-05,2026-11,still_open,31329969 38935446 44502318 46355345 50499017
+C,cloud-hosting-costs,hetzner-cloud-instability,"Hetzner Cloud outages, stuck instances and data-loss incidents reported over years.",2022-04,2026-04,still_open,31015840 44038591 44924165 47872776
+C,cloud-hosting-costs,no-hard-spend-limits,Customers want hard spending caps; cloud bills can spike without them.,2021-05,2025-06,recurring,27044371 39520776 39557708 42133700 48693876
+C,cloud-hosting-costs,vercel-pricing-bandwidth,Vercel bandwidth and usage pricing seen as very expensive compared to alternatives.,2021-12,2025-07,recurring,29691934 35507814 40682711 43687431
+C,cloud-hosting-costs,nextjs-complexity,"Next.js app router, caching and middleware described as confusing, bloated and unstable.",2022-12,2026-05,still_open,34190993 36472166 40828610 45099922 48274077
+C,cloud-hosting-costs,hetzner-account-termination,Hetzner locks or cancels accounts and servers abruptly over abuse heuristics.,2022-08,2025-10,recurring,32318524 41419117 42365295 44339035 45630959
+C,cloud-hosting-costs,hetzner-managed-db-missing,Requests for Hetzner managed databases and managed Kubernetes.,2022-02,2025-02,recurring,30398848 30949508 33863805 43150504
+C,cloud-hosting-costs,digitalocean-ddos-nullroute,DigitalOcean null-routes or cuts off servers during DDoS or abuse events.,2015-12,2018-11,faded,10808031 18144401 18546737
+C,cloud-hosting-costs,flyio-dx-config,"Fly.io configuration, documentation and debugging seen as rough and incomplete.",2023-01,2025-10,recurring,34233401 34240121 34954605 45468419
+C,cloud-hosting-costs,hetzner-price-increases,Repeated Hetzner price and billing changes anger long-term customers.,2024-02,2026-06,still_open,39547940 42264427 47121029 48542064 48540844
+C,cloud-hosting-costs,flyio-missing-managed-db,Fly.io lacks a fully managed Postgres with point-in-time recovery.,2022-01,2024-06,faded,30023304 31270317 38653363 40696013
+C,cloud-hosting-costs,flyio-reliability,"Fly.io outages, inaccurate status page and slow incident communication.",2023-02,2025-03,recurring,34742946 33371033 42245352 34953298 35174574
+C,cloud-hosting-costs,supabase-docs-gaps,"Supabase documentation incomplete, especially around auth tables, SDKs and migrations.",2024-04,2025-12,still_open,40046581 43768537 46357298
+C,cloud-hosting-costs,hetzner-object-storage,"Hetzner object storage criticized as incompatible, slow and unreliable.",2026-04,2026-12,still_open,47738071 50713123 50715101
+C,cloud-hosting-costs,heroku-security-incidents,Heroku OAuth token theft and secret exposure triggered password resets.,2022-04,2022-05,faded,31046791 31255450 31269062 31417993
+C,cloud-hosting-costs,vercel-security-incidents,Vercel plugin data collection and an April 2026 platform breach alarmed users.,2026-04,2026-04,still_open,47704881 47706385 47824463 47824976 47851634
+A,cloud-hosting-costs,heroku-pricing-and-cost,"Dyno, add-on and Postgres pricing is high and unpredictable.",2010-02,2026-02,still_open,1133107 8359613 17299612 34599593 46920080
+A,cloud-hosting-costs,heroku-outages-uptime-and-dependencies,"Repeated outages, weak status reporting and S3 dependency.",2010-10,2026-02,recurring,1836118 26581993 29648325 44234334 46984712
+A,cloud-hosting-costs,hetzner-network-and-infrastructure-reliability,"Network instability, outages, hardware issues and poor status transparency.",2011-10,2026-04,still_open,3165984 6580445 31024560 44039688 47816247
+A,cloud-hosting-costs,hetzner-support-and-account-administration,"Slow, scripted support plus opaque billing and account administration.",2013-02,2026-12,still_open,5330391 33864546 41419189 45487644 50716430
+A,cloud-hosting-costs,hetzner-account-verification-bans-and-abuse,"KYC checks, abrupt bans and opaque abuse enforcement.",2013-04,2026-12,still_open,5517910 16858994 30346145 44339035 50825433
+A,cloud-hosting-costs,digitalocean-network-ipv6-and-performance,"Network instability, missing IPv6 and poor IP reputation.",2013-06,2026-02,still_open,5817897 10808031 17094285 38408267 46034955
+A,cloud-hosting-costs,hetzner-managed-services-and-object-storage-gaps,Missing managed services and unreliable S3-compatible object storage.,2015-11,2026-12,still_open,10620135 33863805 39543131 47711677 50713123
+A,cloud-hosting-costs,managed-paas-serverless-cost-versus-vps,Managed platforms and serverless cost far more than VPS capacity.,2018-04,2026-09,still_open,16900313 25213838 33807771 45661253 47834719
+A,cloud-hosting-costs,self-hosted-heroku-like-paas-and-alternatives,"Users want a portable, mature Heroku-like developer experience.",2018-04,2026-09,still_open,16773478 23460976 26554809 48088294
+A,cloud-hosting-costs,cloud-egress-and-bandwidth-costs,Outbound bandwidth pricing is excessive and opaque across clouds.,2018-10,2026-10,still_open,18202932 26782398 39640366 48087746
+A,cloud-hosting-costs,cloud-and-kubernetes-complexity,Cloud and Kubernetes setup remains too complex for small teams.,2018-09,2026-10,still_open,18092770 25353016 30184794 48083449
+A,cloud-hosting-costs,cloud-billing-surprises-and-missing-spend-caps,Confusing bills and no hard spend caps cause runaway costs.,2020-12,2026-09,still_open,25270812 39521028 41032764 47795924 48693705
+A,cloud-hosting-costs,supabase-rls-auth-and-security-defaults,"Permissive defaults, RLS misconfiguration and leaked keys expose data.",2022-05,2026-11,recurring,31329969 38935388 44502318 47483401 50505710
+A,cloud-hosting-costs,nextjs-vercel-coupling-and-complexity,Next.js complexity and Vercel ecosystem steer users into lock-in.,2022-03,2026-05,still_open,30721703 34616921 44703877 44500602 48275085
+A,cloud-hosting-costs,supabase-self-hosting-docs-and-sdk,Self-hosting is heavy and docs/SDKs are incomplete.,2022-03,2026-10,still_open,30769362 35534280 40042443 48992898 50090956
+A,cloud-hosting-costs,vercel-netlify-pricing-and-lock-in,"Static-host pricing, bandwidth limits and platform lock-in.",2016-04,2026-09,still_open,11441825 25553869 35627246 45108039 48841151
+A,cloud-hosting-costs,heroku-platform-limitations-and-deployment,"Ephemeral filesystem, missing features and constrained deployment model.",2010-03,2022-08,faded,1182082 7934853 16454028 32347299
+A,cloud-hosting-costs,heroku-postgres-and-addons,"Postgres and add-on tiers throttle, surprise on billing and lack clarity.",2013-04,2024-10,faded,5475885 7669957 16230386 40540898
+A,cloud-hosting-costs,digitalocean-platform-feature-gaps,"Private networking, images, IAM and Kubernetes features lag.",2013-04,2023-10,faded,5519969 5960452 26262465 32305419 34660430
+A,cloud-hosting-costs,digitalocean-control-plane-and-platform-reliability,"API failures, regional outages and weak production support.",2015-07,2024-02,faded,9855119 14255828 16286852 35605824 39368399
+A,cloud-hosting-costs,digitalocean-abuse-account-actions-and-support,"Account locks, takedowns and opaque billing communication.",2014-04,2023-12,faded,7662299 12011163 24644086 30784797 38410209
+A,cloud-hosting-costs,hetzner-ip-and-email-reputation,IP ranges are widely blocked and outbound mail is rejected.,2016-08,2025-11,faded,12282638 31399148 37518750 45108704
+A,cloud-hosting-costs,email-deliverability-and-ip-blacklists,VPS and self-hosted email struggle with blacklists and big providers.,2021-02,2026-02,still_open,26085260 31181639 38408267 47035896
+A,cloud-hosting-costs,managed-postgres-affordability-and-portability,"Affordable managed Postgres with backups, failover and portability is missing.",2018-07,2022-08,faded,17490227 19164859 25142237 32599262
+A,cloud-hosting-costs,object-storage-cost-and-ux,"Object storage is expensive or awkward across S3, Spaces and B2.",2018-08,2020-09,faded,17829442 21630094 24478590
+A,cloud-hosting-costs,static-site-jamstack-tooling-complexity,Static-site and JAMstack workflows are fragmented and overcomplicated.,2019-05,2021-09,faded,20008015 23311550 25806171 28494843
+A,cloud-hosting-costs,global-regions-and-latency,Limited regions and edge-to-database latency hurt global users.,2019-06,2021-10,faded,20117275 23508948 27906273 29040805
+A,cloud-hosting-costs,vendor-lock-in-and-portability,"Providers make data, disks and services hard to migrate.",2020-04,2022-01,faded,22934166 24637097 27025085 30023304
+A,cloud-hosting-costs,flyio-platform-features-docs-and-support,"Missing features, incomplete docs and unresponsive support.",2017-10,2024-09,faded,15533717 31390980 34232075 39205530 41448710
+A,cloud-hosting-costs,flyio-reliability-and-status,"Outages, misleading status pages and poor incident communication.",2022-10,2025-10,recurring,33371033 34240679 36809852 42245352 44166200
+A,cloud-hosting-costs,flyio-pricing,Pricing is expensive and free-tier/overage clarity is poor.,2022-10,2025-02,faded,33301343 40874366 43054146
+A,cloud-hosting-costs,supabase-platform-maturity-and-features,"Dashboard, Realtime, local dev and feature gaps show immaturity.",2022-05,2023-10,faded,31329969 32486073 34026702 37933453
+A,cloud-hosting-costs,supabase-pricing-and-operational-burden,Per-project pricing and operational costs burden users.,2022-03,2025-12,still_open,30731755 44382736 46149785 46368771
+A,cloud-hosting-costs,vercel-reliability-support-security,"Build timeouts, weak support, account terminations and security breaches.",2022-05,2026-04,still_open,31470057 37352907 45539442 47825592 47708045
+A,cloud-hosting-costs,netlify-cms-and-build-ux,CMS/Decap and monorepo builds are hard to use and maintain.,2022-02,2024-02,faded,30439461 30547925 37990624 39470071
+A,cloud-hosting-costs,netlify-account-support-and-dmca,Account lockouts and DMCA process lack clear support recourse.,2023-07,2024-10,faded,36872876 36877021 42007219 42009082
+A,cloud-hosting-costs,hetzner-pricing-and-traffic,"Fair-use limits, traffic pricing and server price increases.",2022-03,2026-08,still_open,30764360 32244146 42264427 48544751
+A,cloud-hosting-costs,hosting-cost-inflation-and-ram-prices,AI-driven RAM demand raises VPS and cloud hosting costs.,2025-12,2026-08,still_open,46419742 48300354 49132178
+A,cloud-hosting-costs,digitalocean-price-value-decline,No longer price-competitive versus Hetzner and OVH.,2026-03,2026-05,still_open,47578483 47580002 48083450
+A,cloud-hosting-costs,digitalocean-llm-serving-broken,"Badly quantized models, tiny context and broken tool calls.",2026-09,2026-09,still_open,49657590 49660828 49661936
+B,cloud-hosting-costs,heroku-expensive-pricing,"Heroku pricing seen as uncompetitive versus VPS, AWS, or cheaper PaaS.",2010-02,2026-02,still_open,1133107 8359613 25213838 45662835 46920080
+B,cloud-hosting-costs,heroku-reliability-outages,Repeated outages and broken status pages frustrate paying Heroku customers.,2010-10,2026-02,still_open,1836118 4079707 33387588 44234334 46984712
+B,cloud-hosting-costs,hetzner-support-quality,"Hetzner support seen as slow, scripted, dismissive across billing, abuse, hardware.",2011-10,2026-12,still_open,3165984 7186209 32244331 41766998 50146553 50713123
+B,cloud-hosting-costs,hetzner-us-locations,"Requests for Hetzner US servers or datacenters, especially dedicated capacity.",2012-04,2026-04,still_open,3898693 6020013 8107585 29040805 33870271 47816247
+B,cloud-hosting-costs,heroku-stagnation-support-decline,Heroku seen as stagnating under Salesforce with declining support and uncertain future.,2013-03,2026-04,still_open,5381865 25213838 31356546 32596641 46984712 47942105
+B,cloud-hosting-costs,buildpacks-pain,"Buildpacks opaque, slow and hard to customize; users prefer Docker or Nixpacks.",2014-06,2023-02,faded,7936348 8174228 10566027 17796360 30325400 32502841 34682777
+B,cloud-hosting-costs,hetzner-network-quality,"Lossy, congested or unreliable Hetzner network, varying by location and time.",2011-10,2026-04,still_open,3165984 5994555 15656022 28422255 31220694 44039688 45615379 47872776
+B,cloud-hosting-costs,heroku-missing-platform-features,"Heroku lacks websockets, IPv6, HTTP/2 and object storage; users cite stagnation.",2013-03,2024-05,faded,5381865 8548979 26555344 31185381 34745891 39231068 40541012
+B,cloud-hosting-costs,ipv6-support-gaps,Many hosts and platforms still lack complete IPv6; IPv6-only remains painful.,2013-05,2026-04,still_open,5648344 5960452 7724001 8548979 17094285 33895922 45108704 47601357
+B,cloud-hosting-costs,hetzner-id-verification,"Passport or photo ID required; accounts rejected or locked, often without appeal.",2013-06,2026-10,still_open,5833719 16858994 30346145 39442124 42369507 45481234 47085913 50139552
+B,cloud-hosting-costs,hetzner-ip-reputation,"Hetzner IP ranges blocked by Google, Microsoft, Plex and spam lists",2017-04,2026-04,still_open,14039933 28517901 37561523 41585459 45137098 47818462
+B,cloud-hosting-costs,digitalocean-account-suspension,DigitalOcean locks or deletes accounts and data with little warning or recourse,2014-04,2023-06,faded,7661456 11039219 30784798 36337704
+B,cloud-hosting-costs,aws-complexity-ux,"AWS console, IAM and documentation widely criticised as confusing and hostile",2015-11,2026-10,still_open,10624618 18513505 33095823 41391694 49917119
+B,cloud-hosting-costs,netlify-billing-changes,"Netlify pricing tiers and billing model changes surprise customers, sometimes hugely",2016-08,2026-09,still_open,12309340 21617161 31937401 39520776 45129906 49571665
+B,cloud-hosting-costs,vercel-nextjs-vendor-lockin,"Next.js features and hosting push customers toward Vercel, complicating portability",2021-11,2026-03,still_open,29191096 30721703 38050483 42226390 44261798 47361658
+B,cloud-hosting-costs,supabase-rls-insecure-defaults,Supabase ships permissive defaults; missed RLS exposes tables and keys.,2022-05,2026-11,still_open,31329969 38935446 40045330 46676923 50505710
+B,cloud-hosting-costs,hetzner-cloud-instability,"Hetzner outages, unreliable instances and data loss recur across years.",2013-02,2026-12,still_open,5211683 18124193 24819913 33869130 44039688 48092653 50826507
+B,cloud-hosting-costs,no-hard-spend-limits,Developers want hard spend caps; surprise bills and overages run unbounded.,2021-11,2026-09,still_open,29346583 31419738 35531181 39521028 42134059 45129906 49576204
+B,cloud-hosting-costs,vercel-pricing-bandwidth,Vercel bandwidth and usage pricing far above alternatives; bills spike.,2021-12,2026-09,still_open,29691934 38063910 39521028 42199421 49576204
+B,cloud-hosting-costs,nextjs-complexity,"Next.js App Router, caching and middleware confusing, unstable and bloated.",2021-08,2026-04,still_open,28160613 34190993 37352907 43453982 45525620 47361658 47763327
+B,cloud-hosting-costs,hetzner-account-termination,Accounts and servers locked or cancelled abruptly over opaque abuse heuristics,2013-04,2026-12,still_open,5519068 16212907 24819913 33869130 42368914 50825433
+B,cloud-hosting-costs,hetzner-managed-db-missing,Requests for Hetzner managed databases and Kubernetes; no later mentions,2018-01,2025-02,faded,16212881 30398848 30400309 33863805 37559387 43150504
+B,cloud-hosting-costs,digitalocean-ddos-nullroute,DigitalOcean null-routed or took droplets offline during DDoS attacks,2015-12,2018-11,faded,10808031 12377297 18144401 18546737
+B,cloud-hosting-costs,flyio-dx-config,"Fly.io config, docs and debugging were repeatedly called rough",2022-05,2025-10,faded,31391907 32593840 34240121 34954605 39205530 45468419
+B,cloud-hosting-costs,hetzner-price-increases,Repeated Hetzner price and billing changes anger long-term customers,2021-10,2026-08,still_open,28925018 32244331 33865370 42279988 48657719 49132178
+B,cloud-hosting-costs,flyio-missing-managed-db,Fly Postgres unmanaged; no PITR; docs/support gaps,2022-09,2024-09,faded,32953749 32953861 38653363 40696013 41447815
+B,cloud-hosting-costs,flyio-reliability,Outages; status page inaccurate/lagging; slow incident communication,2022-10,2025-06,faded,33371677 33376214 34742947 34747833 42254999 44166200
+B,cloud-hosting-costs,supabase-docs-gaps,"Auth/User table, SDK and migration docs missing or stale",2022-03,2025-12,still_open,30771434 37081136 40046581 40046663 43768537 46357298
+B,cloud-hosting-costs,hetzner-object-storage,"S3 incompatibility, timeouts, slowness, outages, lost object versions",2026-04,2026-12,still_open,47711677 47738071 50712558 50713123 50715101
+B,cloud-hosting-costs,heroku-security-incidents,OAuth token theft exposed secrets and forced password resets,2022-04,2022-05,faded,31046791 31047283 31255450 31256277 31269062 31417993 31510476
+B,cloud-hosting-costs,vercel-security-incidents,Plugin prompt data collection and April 2026 breach alarmed Vercel users.,2026-04,2026-04,still_open,47708045 47708540 47825592 47828551 47853567
+C,vcs-migrations,git-cli-ux-terrible,"Git CLI is inconsistent, unintuitive, and hard to learn.",2008-11,2026-11,still_open,373995 489143 4341162 25121416 37799890 47877664 50483843
+C,vcs-migrations,git-submodules-awful,"Submodules are painful, fragile, and poorly integrated with Git.",2009-03,2026-06,still_open,538709 1272355 31792303 42292654 47053930 48632118
+C,vcs-migrations,git-windows-experience-poor,Git on Windows is slow and poorly integrated with native tooling.,2009-08,2025-11,faded,765555 1149680 2292525 3519998 5145876 18786125 45887137
+C,vcs-migrations,mercurial-superiority-lament,Mercurial felt superior but lost to Git and GitHub.,2010-02,2026-04,still_open,1148157 22731928 38372981 47761676
+C,vcs-migrations,git-command-naming-inconsistent,"Command names and semantics are inconsistent, especially checkout and reset.",2010-02,2026-09,still_open,1116826 1343106 3753494 25123014 34966029 47879130 49526987
+C,vcs-migrations,git-index-staging-confusing,Index/staging area is confusing and badly named.,2010-05,2026-06,still_open,1343106 25122526 33613944 41884322 48575414
+C,vcs-migrations,git-large-binary-files-lfs-poor,Large binary assets and Git LFS remain painful.,2010-05,2026-06,still_open,1355224 3298369 20273279 41302231 44927706 48573458
+C,vcs-migrations,git-checkout-reset-destructive,Checkout/reset can silently destroy uncommitted work.,2010-05,2026-08,still_open,1342750 1343106 2364711 27580478 45093852 49296928
+C,vcs-migrations,git-requires-internals-knowledge,Using Git requires understanding its internals.,2010-05,2026-11,still_open,1343005 10975684 25121770 37515760 50483843
+C,vcs-migrations,git-rename-tracking-poor,"Rename/copy tracking is unreliable, harming merges and blame.",2010-07,2026-06,still_open,1516749 19007109 23107974 38127867 48632096
+C,vcs-migrations,git-rebase-confusing-dangerous,"Rebase is confusing, conflict-prone, and dangerous.",2011-03,2026-07,still_open,2302280 30525990 40768536 46161028 49053385 49068665
+C,vcs-migrations,git-sha1-to-sha256-migration,SHA-1 to SHA-256 migration has been painfully slow.,2011-09,2026-10,still_open,2949636 13742409 22233295 39839191 49924179
+C,vcs-migrations,git-file-locking-missing,No built-in file locking for binary assets.,2012-05,2026-03,still_open,3917001 21979692 31572164 47491088
+C,vcs-migrations,git-case-insensitive-filesystem-issues,Case-insensitive filesystems cause checkout and merge problems.,2012-09,2026-09,still_open,4587661 8769667 26406905 49686501
+C,vcs-migrations,hosted-forge-outages-disrupt,Hosted forge outages disrupt development.,2012-12,2026-10,still_open,4957935 23817794 42691184 46946827 49994027
+C,vcs-migrations,git-documentation-unhelpful,Git documentation and help text are unhelpful.,2012-03,2020-11,faded,3683337 9145543 12290714 25121770
+C,vcs-migrations,distributed-issue-tracking-wanted,Issues and discussions should live inside Git repositories.,2014-05,2026-08,still_open,7691202 24559727 33771595 43996550 49331186
+C,vcs-migrations,fossil-immutable-history-no-rebase,Fossil's immutable history forbids rebase and squash.,2015-12,2026-09,still_open,10738929 26579818 29151425 49680325 49681062
+C,vcs-migrations,github-centralization-lock-in,GitHub centralization creates lock-in despite Git being distributed.,2017-08,2026-08,still_open,14975217 17240916 24920370 41490161 47712656 49135958
+C,vcs-migrations,git-path-level-permissions-missing,Git lacks path-level permissions for monorepos.,2017-11,2026-06,still_open,15724490 48571625 48632609
+C,vcs-migrations,github-pr-review-tooling-poor,GitHub pull-request review tooling is weak for patch series and stacked diffs.,2018-02,2026-07,still_open,16400216 23549552 39479429 47757495 49112232
+C,vcs-migrations,git-large-repo-scaling,Git struggles with very large repositories and monorepos.,2019-01,2026-08,still_open,19006435 22021014 24720808 49231591 49383772
+C,vcs-migrations,git-partial-clone-sparse-checkout-needed,Partial clone and sparse checkout workflows remain clunky.,2019-01,2026-04,still_open,19006435 22579408 29190281 47759444
+C,vcs-migrations,git-hooks-sharing-annoying,Hooks are hard to share and slow to run.,2019-08,2026-04,still_open,20810319 46617391 47874767
+C,vcs-migrations,git-master-main-rename-pain,Default branch rename from master to main caused confusion.,2020-06,2025-11,faded,23500093 39403647 46031025
+C,vcs-migrations,jj-git-interop-gaps,Jujutsu still has Git interop and feature gaps.,2024-07,2026-07,still_open,40912294 41503834 45567035 48906145
+C,vcs-migrations,github-actions-ci-pain,GitHub Actions is unreliable and frustrating to debug.,2025-03,2026-10,still_open,43419701 50153934 50307723
+A,vcs-migrations,git-cli-ux,"Git CLI is inconsistent, overloaded, and hostile; users struggle to learn it.",2008-08,2026-11,still_open,270758 10011920 14379398 24760752 33533507 44359330 48787305
+A,vcs-migrations,git-submodules,"Submodules are fragile, opaque, and painful to update, remove, or resolve.",2009-03,2026-10,still_open,538709 11213518 15889691 25002686 35007732 39099372 49924746
+A,vcs-migrations,git-windows-support,"Git on Windows is slow and awkward due to MSYS, filesystems, and tooling.",2009-08,2026-02,still_open,765555 7808768 10080214 14259789 29895569 46915832
+A,vcs-migrations,forge-centralization-lockin,"GitHub-style forges centralize Git and create lock-in, outages, and self-hosting pain.",2010-05,2026-11,still_open,1392861 11038584 20374106 24920370 29797155 40428175 49353915
+A,vcs-migrations,git-large-files-lfs,Large and binary files bloat repos; LFS is fragile and lacks locking.,2010-04,2026-06,still_open,1246089 6308413 10318313 15468827 24910977 33971109 48632609
+A,vcs-migrations,fossil-integrated-scm-gaps,Fossil's integrated SCM is appealing but lacks flexible workflows and interoperability.,2009-09,2025-05,faded,811091 1433669 8698513 14411228 19490672 30816234 43272275
+A,vcs-migrations,git-gui-visualization,Git GUIs and visual history are incomplete; CLI alone is inadequate.,2010-05,2025-12,still_open,1342682 10048975 19568776 27278958 33533507 46266892
+A,vcs-migrations,mercurial-lost-to-git,Mercurial is often friendlier but lost to Git network effects and hosting.,2012-01,2026-11,still_open,3437928 12738086 19878899 24760912 29992454 41490810 49526806
+A,vcs-migrations,git-destructive-undo,Destructive checkout/reset/clean and weak undo make Git mistakes costly.,2010-05,2025-02,faded,1343106 6790905 20746168 25121715 36958044 43024893
+A,vcs-migrations,git-docs-learning,"Git docs, man pages, and tutorials fail to build a clear mental model.",2009-06,2023-11,faded,670616 5938373 11680541 19114177 25326050 35709841
+A,vcs-migrations,git-staging-index,"The staging area is confusing, inconsistently named, and should be optional.",2010-12,2025-03,faded,1980434 8126733 14538150 33614341 43275945
+A,vcs-migrations,git-large-repo-scaling,Large repositories and monorepos are slow; partial clone and sparse checkout are weak.,2013-04,2026-11,still_open,5521038 14416197 19599835 24720808 31758783 39455653 49196292
+A,vcs-migrations,git-merge-conflict,"Merge conflicts are painful, heuristic, and hard to resolve or recover from.",2013-04,2026-09,still_open,5522067 15605541 29997019 39595715 49570853
+A,vcs-migrations,git-history-rewrite-rebase,"Rebase and history rewriting are risky, repeat conflicts, and can lose work.",2013-04,2026-09,still_open,5631621 11407827 14967472 24686700 31924875 44355218 49570853
+A,vcs-migrations,mercurial-python-performance,"Mercurial's Python runtime causes slow startup, latency, and porting pain.",2013-12,2026-11,still_open,6990835 10470980 14494887 45610201 49526806
+A,vcs-migrations,git-issues-in-repo,Issue tracking and wikis remain external to Git instead of travelling with repos.,2014-05,2026-05,still_open,7691266 30372449 33771595 41303210 46954707
+A,vcs-migrations,mercurial-branching-model,"Mercurial named branches, bookmarks, and multiple heads confuse users.",2009-07,2020-03,faded,719890 7019983 10971598 14000534 21991736
+A,vcs-migrations,git-locking-permissions,Git lacks file locking and per-directory permissions for binaries and monorepos.,2015-12,2026-06,still_open,10718398 14416197 20273279 47053930 48571625
+A,vcs-migrations,git-hash-integrity,"SHA-1 weakness and slow SHA-256 migration disrupt hosts, signing, and supply-chain integrity.",2017-02,2026-10,still_open,13722500 16119378 21980387 39840122 49924738 49929971
+A,vcs-migrations,fossil-immutable-workflow,"Fossil rejects rebase and enforces immutable history, limiting flexible workflows.",2017-05,2026-09,still_open,14411228 26579818 43272275 49331274
+A,vcs-migrations,git-config-credentials,"Credential, identity, proxy, and default configuration are awkward and error-prone.",2015-11,2025-02,faded,10590022 37902173 39589234 43178600
+A,vcs-migrations,git-non-code,"Git is awkward for artists, documents, CAD, and other non-code assets.",2016-04,2025-03,faded,11410803 29807443 40130207 43230734
+A,vcs-migrations,git-branch-semantics,Branches are mutable pointers without durable history; detached HEAD confuses.,2017-12,2026-02,still_open,15851356 34965567 39237055 43170030 46849942
+A,vcs-migrations,pull-request-review-workflow,"Pull-request review lacks stacked diffs, range diffs, and durable metadata.",2019-12,2026-04,still_open,21836700 27517044 31174047 38369433 39478904 47761360
+A,vcs-migrations,git-rename-tracking,"Rename and copy detection is heuristic, causing false conflicts and bad merges.",2018-01,2023-11,faded,16057018 16807818 37842245 38112951
+A,vcs-migrations,vcs-alternatives-stagnation,"Developers seek a Git successor, but alternatives lack adoption and tooling.",2022-01,2026-11,still_open,29992302 39232456 49135958 50588697
+A,vcs-migrations,default-branch-rename,Renaming master to main is contentious and breaks workflows and tooling.,2020-06,2025-02,faded,23501602 23522275 39403532 43170030
+A,vcs-migrations,jujutsu-adoption-gaps,"Jujutsu lacks Git features, tooling, and clear interop, slowing adoption.",2022-02,2026-09,still_open,30400533 40912294 41503834 45085587 45567035 49529872
+A,vcs-migrations,email-patch-workflow,Mailing-list patch review is painful compared with forge line comments.,2020-10,2023-10,faded,24661348 26847269 37859219 37862224
+A,vcs-migrations,git-commit-message-tooling,"Commit messages are hard to write, surface, and retrieve in tooling.",2022-04,2025-03,faded,31173484 39218538 41303167 43488089
+A,vcs-migrations,git-hooks,"Hooks are per-clone, insecure by default, slow, and hard to manage.",2024-01,2026-04,still_open,39099372 43437060 45975851 47875419
+A,vcs-migrations,pijul-patch-theory,Patch-based VCS promises better merges but faces usability and reliability doubts.,2019-02,2020-09,faded,19093994 19100722 22021743 24603694
+A,vcs-migrations,svn-to-git-migration,"Teams moving from SVN struggle with Git training, workflow changes, and lost simplicity.",2010-12,2012-06,faded,2028270 3306141 3847782 4164321
+A,vcs-migrations,git-bisect,Bisect is valuable but stateful and lacks bisectable commit markers.,2024-03,2025-01,faded,39880554 40722456 42268534 42685317
+A,vcs-migrations,semantic-diff,Diffs and blame are line-based; semantic change tracking is wanted.,2022-06,2022-10,faded,31804074 31989366 33393302
+A,vcs-migrations,fossil-adoption,Fossil is liked technically but loses to Git on hosting and network effects.,2025-12,2026-04,still_open,46305720 46587091 47941747
+A,vcs-migrations,ai-agents-git-changes,"AI agents make unwanted, destructive, or unauthorized Git changes.",2026-08,2026-11,still_open,49296928 50287671 50590188
+B,vcs-migrations,git-cli-ux-terrible,"Git CLI is inconsistent, unintuitive, and hard to learn.",2012-11,2026-11,still_open,4747756 9682586 25122525 37045382 50673216
+B,vcs-migrations,git-submodules-awful,"Submodules are painful, fragile, and poorly integrated with Git.",2010-09,2026-10,still_open,1671261 8223270 13599302 31793243 42292654 49928090
+B,vcs-migrations,git-windows-experience-poor,Git on Windows is slow and poorly integrated with native tooling.,2009-08,2025-11,faded,765555 2292525 5145876 12385587 18786125 37307949 45793750
+B,vcs-migrations,mercurial-superiority-lament,Mercurial felt superior but lost to Git and GitHub.,2010-05,2026-11,still_open,1356123 6714424 17085121 26083404 33618260 49526987 50588697
+B,vcs-migrations,git-command-naming-inconsistent,"Command names and semantics are inconsistent, especially checkout and reset.",2008-08,2026-05,still_open,270758 1343106 3753494 9682586 34966029 37045382 48172980
+B,vcs-migrations,git-index-staging-confusing,Index/stage/cache naming and workflow confusion persists.,2008-08,2026-05,still_open,270758 1343106 29756866 36179940 42947810 48172980
+B,vcs-migrations,git-large-binary-files-lfs-poor,"Large binaries and LFS remain slow, fragile, poorly integrated.",2010-05,2026-08,still_open,1355224 27140644 33060358 48573458 49431004
+B,vcs-migrations,git-checkout-reset-destructive,Checkout/reset/undo remain hazardous for uncommitted work.,2008-12,2026-07,still_open,381965 1343106 9522828 27585723 35372990 46664465 48902638
+B,vcs-migrations,git-rename-tracking-poor,"Rename/copy detection is heuristic, breaking merges, blame, history.",2010-07,2026-08,still_open,1516749 9133636 19007109 31877013 38127867 49196292
+B,vcs-migrations,git-requires-internals-knowledge,Users must understand Git internals to use it safely.,2008-11,2026-11,still_open,373995 1343005 22307867 34965662 43235725 50483843
+B,vcs-migrations,git-rebase-confusing-dangerous,"Rebase is confusing, conflict-prone, destructive; repeated conflicts and history rewriting criticized.",2009-10,2026-07,still_open,863189 3947608 4108457 15265432 30529703 40768536 49068665
+B,vcs-migrations,git-sha1-to-sha256-migration,SHA-1 is broken; SHA-256 migration is slow and compatibility-painful.,2011-09,2026-10,still_open,2949687 13722500 21980387 28845312 39840122 49934743
+B,vcs-migrations,git-file-locking-missing,No native locking for binary assets; LFS workaround; Perforce preferred in games.,2016-10,2026-04,still_open,12679140 16455612 17477948 21980267 31548984 47491088 47752123
+B,vcs-migrations,hosted-forge-outages-disrupt,Centralized forge outages disrupt work despite Git being distributed.,2012-12,2026-10,still_open,4972735 24922308 28130290 35326057 46952963 49996541
+B,vcs-migrations,git-documentation-unhelpful,Git help text and documentation are jargon-heavy and hard to use.,2010-02,2024-07,faded,1131702 3683337 9145543 11680541 22306627 35709841 40890811
+B,vcs-migrations,distributed-issue-tracking-wanted,"Wanted issues, discussions and review stored inside Git repositories.",2013-03,2026-04,still_open,5406402 7691266 15302905 24922308 36152484 43987872 46954707 47940160
+B,vcs-migrations,fossil-immutable-history-no-rebase,Fossil's immutable history forbids rebase and squash workflows.,2014-12,2026-09,still_open,8698513 22241709 26579818 37812261 43971110 49331274 49680325 49681062
+B,vcs-migrations,github-centralization-lock-in,"GitHub centralizes issues, pull requests and CI despite Git's distributed design.",2012-12,2026-04,still_open,4972735 7692641 15302905 20374106 30818314 43971670 46952963 47942474
+B,vcs-migrations,git-path-level-permissions-missing,Git lacks per-directory permissions and access control for monorepos.,2021-07,2026-06,still_open,27763590 38931144 47053930 48632609
+B,vcs-migrations,github-pr-review-tooling-poor,"GitHub lacks good patch-series and stacked-diff review, forcing rebases and lost context.",2012-05,2026-04,still_open,3961461 23549552 38371748 39479429 41492178 42755715 47760913
+B,vcs-migrations,git-large-repo-scaling,"Git slows or breaks on huge repos, monorepos, binaries, submodules, and clone/fetch.",2013-04,2026-08,still_open,5521038 7787634 13599284 17606318 19006541 47053930 48107402 49231591
+B,vcs-migrations,git-partial-clone-sparse-checkout-needed,"Partial checkout, sparse clone, and submodule checkout remain clunky and non-default.",2014-08,2026-02,still_open,8126452 9564016 22579408 24510676 31897821 47053930
+B,vcs-migrations,git-hooks-sharing-annoying,"Shared hooks are slow, hard to distribute, and inconsistently installed across clones.",2019-08,2026-04,still_open,20810319 39099372 45976145 46617707 47875419
+B,vcs-migrations,git-master-main-rename-pain,"Master-to-main rename split defaults and broke tutorials, tooling, and mixed repos.",2020-06,2025-11,fixed,23501602 23522275 24532327 35069144 39403647 46031574
+B,vcs-migrations,jj-git-interop-gaps,"Git interop remains bumpy; no submodules, LFS, rename tracking; colocated detached HEAD issues.",2024-02,2026-07,still_open,39237055 40912761 42382031 45567035 46162427 48906145 49104048
+B,vcs-migrations,github-actions-ci-pain,"Actions/runners unreliable, slow, poorly tooled; teams consider alternatives and describe debugging frustration.",2021-08,2026-11,still_open,28130290 31288515 43450249 46133673 46617707 50310848 50364243
+C,web-servers,nginx-config-semantics,Nginx configuration is full of surprising inheritance rules and confusing if/location semantics.,2010-08,2025-10,recurring,1607856 5908175 30438313 43067116
+C,web-servers,apache-insecure-defaults,"Apache ships unsafe defaults and silently ignores broken .htaccess, exposing directories.",2012-11,2026-10,still_open,4841766 6457106 48082754 50068633
+C,web-servers,apache-config-complexity,Apache configuration and documentation are verbose and hard to reason about.,2010-12,2022-10,faded,2003949 7406485 18401783 33073765
+C,web-servers,apache-protocol-lag,Apache trails on HTTP/2 and HTTP/3 support.,2012-04,2023-10,faded,3855484 13358278 37793884
+C,web-servers,nginx-htaccess-compat,Nginx has no .htaccess-style per-directory configuration.,2011-11,2023-05,faded,3269256 26261912 36049587
+C,web-servers,nginx-upstream-dns,Nginx fails or misbehaves on unresolved or dynamic upstream hosts; DNS TTLs ignored.,2015-07,2025-11,recurring,9952752 11038737 21155671 45978043
+C,web-servers,letsencrypt-nginx-automation,ACME renewal with nginx/certbot mangles configs; short-lived certificates keep adding sysadmin work.,2015-10,2025-12,still_open,10457952 44079654 44891464 44896562 46282382
+C,web-servers,selfhost-publishing-friction,Ordinary people cannot self-host and publish without becoming sysadmins.,2016-06,2025-10,still_open,11887737 23299029 45484181
+C,web-servers,nginx-module-recompile,Adding modules to nginx requires rebuilding the whole server.,2010-02,2019-03,faded,1147252 2439764 5609764 11360435 19415953
+C,web-servers,k8s-ingress-nginx,"Kubernetes ingress with nginx is complex, annotation-heavy and hard to keep working.",2017-11,2025-11,recurring,15783504 24859746 31892879 45924342
+C,web-servers,webserver-app-deploy,Wiring an app server behind nginx/WSGI/gunicorn remains a deployment nightmare.,2012-10,2020-10,faded,4643685 5431719 17418893 24888269
+C,web-servers,caddy-trailing-dot,Caddy does not treat a fully-qualified hostname with trailing dot as valid.,2018-04,2025-10,recurring,16920200 23091621 25196833 45600977 45601106
+C,web-servers,nginx-oss-features-paywalled,"Health checks, metrics and cache purge are only in paid NGINX Plus.",2015-12,2022-12,faded,10782326 14099913 14101929 23467389 33830945
+C,web-servers,webserver-auth-sso,Integrating SSO/OIDC with web servers is painful and poorly documented.,2019-07,2026-02,still_open,20421251 38497815 39334305 47098581
+C,web-servers,apache-slow-process-model,Apache's process/thread model is slow and its event MPM limited.,2011-03,2017-04,faded,2301300 4178104 7404237 8343350 14082773
+C,web-servers,webserver-standard-config,Web server configs use bespoke syntaxes instead of standard formats.,2019-01,2025-02,recurring,18909201 22539291 35327432 43067246
+C,web-servers,ocsp-stapling-poor,"OCSP stapling is badly implemented outside a few servers, hurting reliability and privacy.",2020-02,2025-09,recurring,22374164 27452281 45252184
+C,web-servers,caddy-packaging,"Caddy lacks distro packages, forcing users onto its own repository.",2017-04,2022-05,faded,14201101 31439922 31440410
+C,web-servers,nginx-logging,"Nginx logging, including JSON output, is awkward and poorly structured.",2019-05,2023-12,faded,19952797 26260820 38570100
+C,web-servers,apache-prefork-memory,Apache prefork with mod_php blows up memory under load.,2010-06,2013-09,faded,1445152 2382713 3455585 6350346
+C,web-servers,caddy-v2-config-break,Caddy v2 broke v1 configurations and workflows.,2020-09,2023-08,faded,24437566 28152865 37150148
+C,web-servers,caddy-docs,"Caddy documentation is hard to navigate, mixing v1/v2 and JSON/Caddyfile.",2022-04,2025-02,recurring,31174547 36049135 37150148 41737412 43073922
+C,web-servers,caddy-sponsor-header,Caddy binaries advertised sponsors in response headers.,2017-09,2020-05,fixed,15243139 19364444 23071188 23071261
+C,web-servers,caddy-commercial-license,Confusing commercial licensing and pricing around Caddy.,2017-04,2019-10,faded,14200233 15238478 21155098
+C,web-servers,nginx-cgi-fpm,Nginx plus FastCGI/PHP-FPM is complicated compared with mod_php.,2009-03,2011-05,faded,519064 519249 2596609
+C,web-servers,brotli-nginx,Brotli in nginx requires compiling from source or third-party modules.,2017-04,2019-03,faded,14041685 17399749 19440098
+C,web-servers,http3-support-lag,"HTTP/3 stays experimental or unavailable in nginx, Go and ingress stacks.",2023-10,2025-03,recurring,37976204 37778723 42431050 43388520
+C,web-servers,php-fpm-container-split,Running PHP-FPM and a web server in one container takes awkward glue.,2022-10,2023-09,faded,33207031 37443526 37443911
+A,web-servers,nginx-dynamic-upstreams,Nginx cannot resolve dynamic upstreams; restarts and startup failures when backends are down.,2008-03,2025-11,recurring,128609 9952752 17399024 45975245
+A,web-servers,apache-config-complexity,"Apache configuration, vhosts, modules and packaging are verbose, inconsistent and hard to manage.",2008-11,2026-06,still_open,365282 8345292 11803395 24187020 29079516 31569563 37384872 48443395
+A,web-servers,apache-process-model-performance,"Apache process and thread model, mod_php memory and defaults scale poorly under load.",2009-03,2026-02,still_open,527097 1656626 4178104 8343350 12095215 23150162 32112105 46092544
+A,web-servers,web-server-security,"Web-server CVEs, patch lag, version disclosure and bundled modules create recurring upgrade pain.",2010-05,2026-11,still_open,1328885 3708173 18293006 45654091 50540650 50370497
+A,web-servers,app-deployment-behind-webserver,"Wiring PHP, Python and Node apps to nginx/Apache via FPM, WSGI is complex.",2010-07,2026-06,still_open,1540855 4578298 8477807 18539063 23477118 27961658 32705239 47798872
+A,web-servers,nginx-config-complexity,"Nginx configuration is arcane: inheritance, if, rewrite, resolver and unsafe defaults are error-prone.",2010-08,2026-06,still_open,1607856 4579918 9382018 11576451 25129904 28209275 32576273 48440364
+A,web-servers,tls-cert-automation,"TLS certificates, ACME, wildcard DNS, OCSP and secure defaults remain painful to automate.",2012-09,2026-03,still_open,4574179 8549749 15283326 23672922 27839919 32214495 44079654 47514803
+A,web-servers,websocket-proxying,"Proxying WebSockets through Apache, nginx and PHP is awkward and needlessly hard.",2012-06,2025-11,recurring,4101798 5517726 7137602 45937014
+A,web-servers,webserver-distro-packaging,"Distro packages for nginx, Apache and Caddy are stale, missing modules or inconsistently laid out.",2012-06,2025-09,recurring,4178657 5350230 12570821 12720354 29331408 45273282
+A,web-servers,webserver-performance-claims,Performance claims for nginx and Caddy lack transparent benchmarks and hide configuration or feature differences.,2013-06,2026-06,still_open,5907718 15195881 29382248 48527696
+A,web-servers,nginx-commercial-paywall-governance,"NGINX Plus paywalls, F5 governance and acquisition uncertainty fragment open-source trust.",2011-10,2024-02,recurring,3098540 6556390 9376738 14099913 19362717 32577633 39373327
+A,web-servers,nginx-modules-rebuild,"Nginx modules require rebuilds, lack a stable ABI and constrain Lua or third-party plugins.",2010-02,2021-01,recurring,1147252 5606119 9869803 10012245 17401148 23313978
+A,web-servers,web-server-containers,"Running nginx or Apache in containers brings permission, root, AppArmor and bundled-service conflicts.",2016-09,2026-11,still_open,12487465 18602860 31618693 50553741
+A,web-servers,caddy-docs,"Caddy documentation and examples are outdated, scattered and hard to navigate across versions.",2016-02,2025-08,recurring,11154695 24437566 28248398 32573746 37150148 43071493 44895686
+A,web-servers,k8s-ingress-nginx,"Kubernetes ingress-nginx is inflexible, YAML-heavy and now deprecated, forcing Gateway API migration.",2017-08,2026-11,still_open,15033642 17022674 24174656 27927043 31892879 38064921 45921431 50557162
+A,web-servers,nginx-observability-logging,"Nginx status, metrics and logs are minimal or unreliable, with advanced monitoring behind Plus.",2014-05,2021-05,recurring,7809451 14099951 18993572 23470263
+A,web-servers,caddy-config-ergonomics,"Caddy configuration is opinionated, silent and opaque, with hostname and default-setting surprises.",2020-05,2025-10,recurring,23091621 28152865 37478333 39528227 45600925 45605043
+A,web-servers,caddy-feature-gaps,"Caddy lacks cache handlers, embedded scripting, advanced hooks, compression and built-in WebDAV.",2020-06,2025-10,recurring,23468843 32543600 45707425
+A,web-servers,caddy-licensing,"Caddy commercial licensing, pricing and binary headers frustrate small commercial users.",2016-03,2019-10,recurring,11258824 15239013 16723406 21156203
+A,web-servers,nginx-docs-development-opacity,"Nginx development and documentation were opaque, with no public bug tracker and lagging modules.",2008-09,2012-02,faded,319317 519559 2436658 3647131
+A,web-servers,nginx-unit,"Nginx Unit suffers naming, packaging, worker and error-opacity problems and weak marketing.",2023-09,2026-03,still_open,37454695 40546973 43067291 47568312
+A,web-servers,nginx-http3,"Nginx HTTP/3 support is missing, experimental or poorly packaged, lagging upstream h2 streaming.",2023-10,2025-07,recurring,37778723 42431050 43388520 44438729
+A,web-servers,bot-mitigation-config,AI crawler traffic forces complex nginx and Caddy blocking and rate-limit configuration.,2025-03,2026-08,still_open,43485328 44181765 47466893 49276162
+A,web-servers,config-management-automation,"Automating nginx and Apache configuration with scripts, Salt or Ansible is painful.",2012-10,2013-08,faded,4686963 5933063 6205431
+A,web-servers,apache-reverse-proxy-keepalive,Apache reverse proxy drops backend connections without obscure keepalive settings.,2023-12,2024-04,faded,38497815 39334305 40037243
+A,web-servers,nginx-feature-gaps,"Nginx lacks cache invalidation, HTTP CONNECT and easy multi-version testing.",2021-08,2021-11,faded,28055573 28647614 29293956
+A,web-servers,apache-vs-nginx-migration-guidance,It is unclear when Apache remains preferable or whether migrating to nginx pays off.,2021-11,2022-02,faded,29293089 30439194 30439973 30440078
+A,web-servers,nginx-naming,The nginx name is hard to spell and pronounce for non-English speakers.,2013-05,2013-05,faded,5703768 5703818 5704459
+A,web-servers,caddy-maintainer-friction,"Caddy maintainers respond defensively to repeated bug reports, frustrating users.",2025-10,2025-10,faded,45601412 45601529 45601557
+B,web-servers,nginx-config-semantics,"Nginx config has surprising inheritance, if/location rules, and hard-to-predict semantics.",2010-08,2025-02,recurring,1607856 4579918 5908175 10144769 15348122 30440078 43067116
+B,web-servers,apache-insecure-defaults,Unsafe Apache defaults expose directories; malformed .htaccess is silently ignored.,2012-11,2026-10,still_open,4841766 5380497 18275293 50068633
+B,web-servers,apache-config-complexity,"Apache config and docs are verbose, surprising, and hard to reason about.",2008-11,2026-10,still_open,365282 3617974 7406485 18401783 34278011 44670248 50068633
+B,web-servers,apache-protocol-lag,Apache lags on HTTP/2 and still lacks HTTP/3.,2014-11,2023-10,recurring,8549749 13358278 37793884
+B,web-servers,nginx-htaccess-compat,"Nginx lacks .htaccess-style per-directory config, forcing rewrites or Apache.",2010-11,2025-07,recurring,1870249 3269256 26261912 36049587 44479499
+B,web-servers,nginx-upstream-dns,nginx mishandles dynamic or unresolved upstream DNS; whole instance can fail,2016-04,2025-11,recurring,11576451 17399024 21155671 32576273 37478528 45978043
+B,web-servers,letsencrypt-nginx-automation,certbot/ACME nginx integration mangles configs; renewal and short-lived certs add work,2015-10,2026-03,still_open,10457952 23882890 30873383 44891464 44896550 46282382 47514803
+B,web-servers,selfhost-publishing-friction,ordinary people need sysadmin skills to self-host and publish,2007-12,2026-11,still_open,86554 5550566 11887737 29717538 33155195 42761678 43433586 50494016
+B,web-servers,nginx-module-recompile,adding or changing nginx modules still requires rebuilding nginx,2010-02,2026-05,still_open,1147252 2439764 3618737 11024035 11360435 19415953 39380807 48148674
+B,web-servers,k8s-ingress-nginx,"Kubernetes nginx ingress is annotation-heavy, YAML-heavy, complex and now deprecated",2017-08,2026-11,still_open,15033642 17054686 24859746 26273303 32305419 38064921 45924650 50557344
+B,web-servers,webserver-app-deploy,Wiring app servers behind nginx/WSGI/gunicorn remains a deployment nightmare.,2010-10,2025-12,still_open,1848464 5754289 10431712 24888269 25808498 46301586
+B,web-servers,caddy-trailing-dot,"Caddy rejects fully-qualified hostnames with a trailing dot, breaking DNS RFCs.",2018-04,2022-05,faded,16920200 23091621 24614468 25200495 25201641 31484198
+B,web-servers,nginx-oss-features-paywalled,"Health checks, metrics and cache purge locked behind NGINX Plus.",2014-03,2022-12,recurring,7443462 10782326 14099913 14101929 33830945 33833503
+B,web-servers,webserver-auth-sso,SSO/OIDC integration with web servers is painful and poorly documented.,2017-06,2026-02,still_open,14641105 22798767 28231706 38733235 39334305 47098581
+B,web-servers,apache-slow-process-model,Apache's process/thread model and limited event MPM lag behind nginx.,2008-07,2025-07,recurring,242191 2670748 2986386 8343583 10617821 44479499
+B,web-servers,webserver-standard-config,Web servers use bespoke config syntaxes instead of standard formats like YAML or JSON.,2012-02,2025-02,recurring,3617974 7406485 10617233 18909201 26264000 35327432 43067246
+B,web-servers,ocsp-stapling-poor,OCSP stapling is poorly implemented and configured outside a few servers.,2017-09,2025-09,recurring,15283326 18616142 27452281 30155341 36344521 45252184
+B,web-servers,caddy-packaging,"Caddy lacks distro packages, so users must use its own repository.",2017-04,2022-05,faded,14201101 19364601 21156203 24430981 31440410
+B,web-servers,nginx-logging,Nginx log formats and JSON output are awkward to structure and parse.,2016-03,2023-12,faded,11202335 19952797 26260820 33670306 38570100
+B,web-servers,apache-prefork-memory,Apache prefork with mod_php consumes large memory under load.,2010-07,2025-11,recurring,1540855 2382713 3455585 6350346 40521692 46092544
+B,web-servers,caddy-v2-config-break,Caddy v2 config changes broke v1 workflows and still surprise users.,2020-09,2024-05,recurring,24437566 25012546 29383180 31174547 37150148 39528227 40518643
+B,web-servers,caddy-docs,"Caddy docs remain hard to navigate across v1, v2, JSON, and Caddyfile.",2020-09,2025-02,recurring,24437290 29383180 31174547 36049135 37150148 41737412 43073922
+B,web-servers,caddy-sponsor-header,Sponsor advertising in response headers was removed after backlash.,2017-09,2020-05,fixed,15238993 15265815 16723406 19364444 19364601 23071188 23071261
+B,web-servers,caddy-commercial-license,Commercial licensing and pricing confusion eased after Caddy was re-opened.,2016-03,2022-06,fixed,11269794 14887076 15239013 21156203 31775314
+B,web-servers,nginx-cgi-fpm,Nginx with FastCGI/PHP-FPM remains more complex than mod_php.,2009-03,2026-10,still_open,519064 1540855 2596609 18539063 26261767 29891239 37454695 50238599
+B,web-servers,brotli-nginx,"nginx Brotli needs source builds, PPAs or third-party modules.",2017-04,2019-03,faded,14041685 17401148 19440098
+B,web-servers,http3-support-lag,nginx HTTP/3 is experimental; Go stdlib and ingress lack stable support.,2022-01,2025-03,recurring,30053278 37976273 39165793 42431050 43388520 43388773
+B,web-servers,php-fpm-container-split,nginx plus PHP-FPM in one container needs Supervisor or split containers.,2022-10,2024-05,faded,33207031 33214188 37443526 37443911 37454695 40291427
+C,single-board-computers,rpi-supply-shortage-pricing,"Boards are scarce and prices keep rising, frustrating hobbyists and educators.",2012-02,2026-11,recurring,3646631 13409459 34614738 39001731 49562255 50428801
+C,single-board-computers,arduino-abstraction-quality,Arduino hides hardware details and its libraries teach poor engineering habits.,2011-10,2026-02,still_open,21984705 45503724 46844783
+C,single-board-computers,broadcom-closed-hardware,Broadcom SoC documentation and GPU drivers stay proprietary and NDA-bound.,2012-04,2026-03,still_open,3872587 4699630 10022278 26246726 26989405 47382197
+C,single-board-computers,rpi-desktop-too-slow,"Too slow for a comfortable desktop, browser or heavy UI.",2012-08,2026-01,still_open,4332865 20262090 29378668 31192250 46517284
+C,single-board-computers,arduino-ide-tooling,"The Arduino IDE and build system are slow, limited and poorly debuggable.",2012-07,2025-12,still_open,4187669 9026788 33014660 42429983 46272259
+C,single-board-computers,rpi-usb-io-bandwidth,"USB-attached Ethernet and storage share a narrow, fragile bus.",2013-05,2026-05,still_open,5648920 7593287 9771131 18950057 48064312
+C,single-board-computers,arduino-governance-license,"Trademark fights, closed Pro hardware and the Qualcomm acquisition threaten openness.",2013-08,2025-12,still_open,6284975 10365417 27766593 45502541 46015938
+C,single-board-computers,rpi-mission-drift,The education and hobbyist mission feels abandoned for commercial customers and higher prices.,2015-02,2026-09,still_open,8985236 19141806 35998220 49562307
+C,single-board-computers,rpi-audio-quality,The analog audio jack is noisy and low quality.,2012-05,2023-09,faded,3993117 5969424 11196554 18648456 37698874
+C,single-board-computers,arm-cross-compile-toolchain,Cross-compiling for ARM boards is painful to set up and maintain.,2014-03,2025-01,faded,7501110 8339808 18766872 25796786 42672624
+C,single-board-computers,rpi-gpio-adc-pwm-limits,Few PWM/ADC pins and awkward GPIO access limit real-time I/O.,2014-04,2024-07,faded,7656849 20261109 25768906 41095936
+C,single-board-computers,rpi-storage-interface,SD-card root storage is slow and unreliable; onboard eMMC/NVMe/SATA is wanted.,2016-03,2026-05,still_open,11288282 18459917 24619355 33418486 48064312
+C,single-board-computers,rpi-mainline-boot-support,Booting needs vendor blobs and a kernel fork; mainline and UEFI support lag.,2016-05,2026-03,still_open,11705504 16442932 30505005 42260204 45752038 47382813
+C,single-board-computers,eink-display-expensive,"Affordable, hackable e-ink panels for Pi and Arduino projects are rare.",2014-12,2024-06,faded,8780138 31195714 40768753
+C,single-board-computers,rpi-power-management,"Picky power supplies, poor power management and USB-C PD quirks.",2017-01,2026-05,still_open,13401321 22402211 44600814 48313189
+C,single-board-computers,arduino-header-spacing,Shield headers use awkward non-standard spacing and pin mapping.,2012-05,2020-05,faded,4590247 6490213 23144796
+C,single-board-computers,rpi-open-phone-wish,"Wish for a genuinely open, pocketable phone built from Pi-class hardware.",2019-03,2025-10,faded,19369369 28228484 42673578 45609098
+C,single-board-computers,rpi-thermal-throttling,"Boards throttle without heatsinks and fans, and official cooling is noisy or weak.",2019-07,2026-01,still_open,20451556 23475137 25485982 46517533
+C,single-board-computers,arduino-price-vs-clones,Official Arduino boards are overpriced relative to capable clones.,2015-04,2021-07,faded,9464217 18808026 19839977 27766593
+C,single-board-computers,ha-on-rpi-unreliable,Always-on services like Home Assistant keep failing on Pi hardware.,2022-05,2026-03,still_open,31553369 41403911 46124430 47398273
+C,single-board-computers,rpi-video-encoder,"Pi 5 dropped hardware video encoding, hurting media and streaming uses.",2023-10,2026-01,still_open,38070740 41548666 46517284
+A,single-board-computers,rpi-availability-and-value,"Boards scarce, overpriced or poor value versus x86; accessory costs high.",2012-02,2026-11,still_open,3646745 28698553 32328992 45140073 49562255
+A,single-board-computers,rpi-media-audio-video,"Audio noise, video playback, DRM and hardware encode/decode support remain weak.",2012-05,2026-12,still_open,3993117 23769291 28618631 38070812 45289187 50714129
+A,single-board-computers,rpi-performance-too-slow,"Too slow for desktop, browsers, Home Assistant and local workloads.",2012-08,2026-05,still_open,4332865 24401229 32567701 38115270 48165108
+A,single-board-computers,rpi-closed-broadcom-docs-blobs,"Closed Broadcom boot, GPU and Wi-Fi blobs lack documentation or openness.",2012-10,2026-06,still_open,4699630 16443113 26976208 32605353 38446478 48367018
+A,single-board-computers,arduino-ide-toolchain,"Arduino IDE and build tooling are slow, bloated and hard to automate.",2012-07,2025-12,still_open,4187669 15826520 21987805 27768519 38871734 46277698
+A,single-board-computers,rpi-io-storage-network-bottleneck,"USB, Ethernet and storage share bottlenecks; missing SATA, NVMe and robust I/O.",2013-05,2026-09,still_open,5648920 16777794 23335329 32331694 49657209
+A,single-board-computers,arduino-brand-ownership,"Trademark, ownership and licensing confusion around Arduino and Qualcomm.",2012-11,2025-12,still_open,4834616 14591194 27766066 45502980 46271781
+A,single-board-computers,rpi-education-and-mission,"Education mission, usability, deployment costs and overkill hardware for learning.",2014-02,2026-11,still_open,7189796 15177166 42364846 50499347
+A,single-board-computers,rpi-power-thermal-usb,"Picky power, USB-C charging, overheating and noisy cooling cause instability.",2014-04,2026-05,still_open,7656849 13402154 24623759 38144258 44600971 48313189
+A,single-board-computers,arduino-hardware-form-factor,"Non-standard headers, connectors and hardware quality hurt shields and reliability.",2012-09,2024-09,faded,4590247 23144796 41460429
+A,single-board-computers,rpi-sd-storage-reliability,"SD cards corrupt and wear out; users want eMMC, SSD or NVMe boot.",2016-02,2026-11,still_open,11183936 18459917 28141673 31988337 37985357 44835195 50594899
+A,single-board-computers,sbc-arm-software-support,"Non-Raspberry Pi SBCs lack drivers, mainline kernels and consistent boot standards.",2016-11,2026-12,still_open,12890275 23710584 31828324 38075865 50843342
+A,single-board-computers,rpi-gpio-and-real-time-io,"GPIO, analog input, real-time I/O and Pi 5 bridge compatibility are awkward.",2016-08,2025-06,recurring,12316394 23503934 42309059 44186230
+A,single-board-computers,arduino-production-grade,Arduino prototypes do not translate to reliable production embedded hardware.,2017-07,2023-09,faded,14848477 15309152 37419107
+A,single-board-computers,arduino-abstraction-programming-model,Arduino abstraction hides hardware details and adds timing and memory overhead.,2020-09,2026-02,still_open,24444600 31571823 32324988 46844783
+A,single-board-computers,rpi-mainline-os-support,"Mainline Linux, UEFI and BSD support lag; vendor kernel remains necessary.",2020-11,2025-08,recurring,25179476 31003362 44754814
+A,single-board-computers,rpi-software-ecosystem-gaps,"Raspberry Pi software stack had driver, package and tooling gaps.",2012-04,2015-09,faded,3872587 8339808 10202997
+A,single-board-computers,arduino-core-fragmentation,"Arduino cores and HALs are fragmented, incompatible and poorly explained.",2022-11,2026-02,still_open,33562617 36488741 47019271
+A,single-board-computers,rpi-networking-wifi-router,"Wi-Fi security, dual NIC, netboot and router features remain limited.",2020-09,2023-11,faded,24523020 28696845 38183759
+A,single-board-computers,rpi-rtc,No real-time clock causes time races and extra hardware after power loss.,2021-05,2023-11,faded,27225789 34202409 38120070
+A,single-board-computers,vendor-sdk-cross-compilation,"Vendor SDKs and cross-compiling for ARM remain buggy, undocumented and tedious.",2018-07,2020-08,faded,17640106 23645072 24258319
+A,single-board-computers,rpi-pi400-form-factor,"Pi 400 and Pi notebooks compromise ports, RAM, storage and upgradeability.",2020-11,2022-06,faded,24965614 30870692 31644126
+A,single-board-computers,rpi-boot-time-default-user,Slow boot and default-user removal are disliked and poorly documented.,2021-01,2022-04,faded,25162134 26865431 30955374
+A,single-board-computers,edge-ai-hardware,Edge AI HATs and accelerators disappoint; better hardware is wanted.,2024-01,2025-02,faded,38989318 41143081 43121859
+A,single-board-computers,rpi-camera-ecosystem,"Camera modules, sensors and lenses are limited and demos unimpressive.",2020-10,2021-09,faded,24744595 25575233 28464188
+A,single-board-computers,rpi-new-hardware-maturity,New Raspberry Pi hardware ships unstable or insecure before maturity.,2024-06,2025-01,faded,40700601 41143081 42600732
+A,single-board-computers,rpi-small-display-cost,Cheap small displays for Raspberry Pi are scarce and expensive.,2015-03,2015-09,faded,9152152 10184775 10184872
+A,single-board-computers,rpi-soldered-ram,Soldered RAM and firmware locks prevent user memory upgrades.,2026-04,2026-10,still_open,47607374 49788217 50090043
+A,single-board-computers,rpi-cluster-arm-storage,"Clustering Pis is hampered by ARM images, storage, heat and cost.",2020-03,2020-08,faded,22662216 23042518 24135432
+A,single-board-computers,arduino-battery-power,Arduino boards draw too much power for battery sensor nodes.,2016-06,2016-11,faded,11909534 13066211 13068762
+A,single-board-computers,rpi-hwrng-documentation,Hardware RNG lacks documentation and entropy-source details.,2013-07,2013-10,faded,6060428 6060509 6553111
+A,single-board-computers,intel-maker-boards,"Intel Edison, Galileo and Joule had connectors, I/O and reliability problems.",2017-03,2017-06,faded,13918478 14588110 14590988
+A,single-board-computers,beginner-docs-gap,Embedded tutorials stop at beginner level; intermediate documentation is scarce.,2023-06,2023-08,faded,36357978 37344018 37344238
+B,single-board-computers,rpi-supply-shortage-pricing,"Boards scarce and prices rising, frustrating hobbyists and educators.",2012-02,2026-01,still_open,3647298 3697631 30156010 33071408 36701913 46515438
+B,single-board-computers,arduino-abstraction-quality,Hardware abstractions hide details; libraries teach poor habits.,2016-03,2025-12,still_open,11228046 15592833 21984705 45503724 46274410
+B,single-board-computers,broadcom-closed-hardware,Broadcom SoC docs and GPU drivers stay proprietary and NDA-bound.,2012-12,2026-05,still_open,4977315 10022278 25208056 38070812 47307531 48313189
+B,single-board-computers,rpi-desktop-too-slow,"Too slow for a comfortable desktop, browser or heavy UI.",2012-05,2026-09,still_open,4039464 8029940 24401229 29378668 37687503 42304980 49675050
+B,single-board-computers,arduino-ide-tooling,"IDE and build system slow, limited and poorly debuggable.",2012-07,2025-12,still_open,4187391 4589902 9026788 21984526 33014660 42429983 45984823 46272259
+B,single-board-computers,rpi-usb-io-bandwidth,"USB-attached Ethernet and storage share a narrow, fragile bus",2013-05,2024-11,recurring,5648920 8030321 12916934 18272306 27866735 40701297 42255751
+B,single-board-computers,arduino-governance-license,"Trademark split, commercial drift, and Qualcomm acquisition threaten Arduino openness",2015-10,2025-12,still_open,10365417 11228132 14591194 45502541 46015938 46271781
+B,single-board-computers,rpi-mission-drift,Education and hobbyist mission seen as abandoned for commercial customers and higher prices,2012-03,2026-09,still_open,3698899 13397803 19141806 36000106 46409279 49562307
+B,single-board-computers,rpi-audio-quality,Analog audio jack is noisy and low quality; DAC hats advised,2012-05,2023-09,faded,3993117 5969424 8840266 18648456 25371198 32331694 37698874
+B,single-board-computers,arm-cross-compile-toolchain,ARM cross-compilation toolchains are tedious to set up and maintain,2014-03,2025-07,recurring,7501110 10828832 17655133 21555883 25765050 35624472 44465617
+B,single-board-computers,rpi-gpio-adc-pwm-limits,"Few ADC/PWM pins and awkward, slow GPIO access push users to microcontrollers.",2015-08,2025-12,still_open,10104143 12588686 20261109 25768906 41095936 46417988
+B,single-board-computers,rpi-storage-interface,"SD-card root storage is slow and unreliable; onboard eMMC, NVMe or SATA is wanted.",2016-03,2026-09,still_open,11288282 13398192 20404620 24619355 38904050 42910034 49657209
+B,single-board-computers,rpi-mainline-boot-support,Booting needs vendor blobs and a kernel fork; mainline and UEFI support lag.,2014-12,2025-12,still_open,8749430 11705504 24529024 36581418 40698795 44754814 46193263
+B,single-board-computers,eink-display-expensive,"Affordable, hackable e-ink panels for Pi and Arduino projects are rare.",2014-12,2025-02,faded,8780041 9152152 26157476 30472535 34147347 42429983 43158888
+B,single-board-computers,rpi-power-management,"Picky power supplies, brownouts, poor power management and USB-C PD quirks.",2014-02,2026-09,still_open,7189796 8030321 13401474 20093431 38998430 44600971 48313189 49562307
+B,single-board-computers,arduino-header-spacing,"Shield headers use non-standard spacing and pin mapping, blocking simple breadboard use",2012-09,2025-10,recurring,4590247 6283462 6490213 18808026 23144796 45503924
+B,single-board-computers,rpi-open-phone-wish,"Wish for a genuinely open, pocketable phone built from Pi-class hardware",2014-10,2025-10,recurring,8530310 14639930 17044693 28228484 45609098
+B,single-board-computers,rpi-thermal-throttling,"Boards throttle without heatsinks and fans, and official cooling is noisy or weak",2020-06,2026-05,still_open,23475137 29937463 38130731 46517533 47983895
+B,single-board-computers,arduino-price-vs-clones,Official Arduino boards are overpriced relative to capable clones,2015-12,2025-10,recurring,10734603 27768519 34926620 45507865
+B,single-board-computers,ha-on-rpi-unreliable,Always-on Home Assistant services keep failing on Pi hardware; mini PCs recommended,2022-02,2026-03,still_open,30376940 31552715 31553369 41403911 46124430 47398273
+B,single-board-computers,rpi-video-encoder,"Pi 5 lacks hardware video encoding, making streaming and OBS capture slow.",2020-10,2026-01,still_open,24732167 24733765 41548666 43223606 46517284

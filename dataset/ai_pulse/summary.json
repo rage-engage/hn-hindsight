@@ -1,0 +1,72 @@
+{
+ "k_min": 20,
+ "names": {
+  "openai": "OpenAI",
+  "anthropic": "Anthropic",
+  "google": "Google",
+  "meta": "Meta",
+  "mistral": "Mistral",
+  "xai": "xAI",
+  "deepseek": "DeepSeek",
+  "qwen": "Qwen (Alibaba)",
+  "microsoft": "Microsoft",
+  "amazon": "Amazon",
+  "cohere": "Cohere",
+  "moonshot": "Moonshot",
+  "subq": "Subquadratic",
+  "local": "Local / open weights",
+  "other": "Other"
+ },
+ "providers": [
+  "openai",
+  "anthropic",
+  "other",
+  "google",
+  "microsoft",
+  "local",
+  "deepseek",
+  "qwen",
+  "meta",
+  "xai",
+  "mistral",
+  "moonshot",
+  "amazon",
+  "subq",
+  "cohere"
+ ],
+ "totals": {
+  "mentions": 1340054,
+  "comments": 611445,
+  "authors": 79876,
+  "politics": 13280,
+  "first": "2022-11",
+  "last": "2026-12"
+ },
+ "switch_totals": [
+  {
+   "st": "completed",
+   "n": 4476,
+   "authors": 1484
+  },
+  {
+   "st": "considering",
+   "n": 3258,
+   "authors": 1224
+  },
+  {
+   "st": "reverted",
+   "n": 360,
+   "authors": 146
+  },
+  {
+   "st": "recommending",
+   "n": 165,
+   "authors": 86
+  }
+ ],
+ "conversion_all": {
+  "cohort": 1316,
+  "seen_again": 1094,
+  "acted": 655
+ }
+}

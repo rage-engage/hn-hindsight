@@ -179,6 +179,8 @@ cat reports/pilot_longctx.md           # L1–L3 pilot with ids you can open on 
 uv run pytest
 ```
 
+All the results are also plain CSV and JSON in **[dataset/](dataset/)** (CC BY 4.0, no HN text, every row with its HN ids). With `dataset/catalog/catalog.json`, a clone can rebuild our subject dossiers or run L1–L3 on a subject of its own ([README](README.md#run-it-on-your-own-subject)).
+
 Full L1 results: **[reports/l1_did_hn_call_it.md](reports/l1_did_hn_call_it.md)**. It has 991 judged predictions, the hit rate by the Judge's eras and by subject, the longest-range calls with links, and Savant's one-line verdict per subject. Rebuild it with `uv run hns lc report runs/judge/v1_curated.json --name v1_ge200_run1` (no model call).
 
 Pilot examples with IDs to open:

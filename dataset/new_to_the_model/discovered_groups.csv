@@ -1,0 +1,22 @@
+group,why
+OpenAI frontier models,"GPT-5.6 and GPT-6 variants from OpenAI, including Sol, Luna, Astra and Terra."
+OpenAI products and APIs,"OpenAI-branded products, APIs, CLIs, ad formats and image tools."
+Anthropic Claude models,"Claude Fable, Mythos, Opus, Sonnet and Haiku releases."
+Anthropic Claude products,"Claude-branded assistant, meeting, data and workspace products."
+Google Gemini models,"Gemini Flash, Live, Omni, Argon, Carbon, Hydrogen and Neon releases."
+Google AI products and platforms,"Google agent platforms, orchestrators, decision APIs and TPUs."
+Open-weight model families,"Qwen, GLM, Kimi, DeepSeek, MiniMax and other openly released model lines."
+Small and local models,Compact models aimed at local or on-device use.
+Decision models and tooling,"Jev-like typed decision models plus runners, benchmarks and variants."
+Agent harnesses and coding agents,"Harnesses, coding agents and managed-agent products."
+AI developer platforms and APIs,"SDKs, CLIs, frameworks and infrastructure APIs for AI developers."
+AI benchmarks and indices,Named benchmarks and model-intelligence indices.
+AI techniques and architectures,"Named methods for training, reasoning, diffusion, memory and weight-space work."
+AI hardware and infrastructure,"AI chips, TPUs, accelerators, inference APIs and compute products."
+Generative media and speech models,"Image, music, speech and transcription models."
+European and sovereign models,"Models framed as European, German or otherwise sovereign."
+AI companies and labs,New companies or institutes named around AI work.
+Meta Muse,Meta's Muse model and product family.
+AI consumer products,"End-user AI tools, games and local assistants."
+Weight-space and compression models,Models built around weight-space training or extreme compression.
+Multi-model systems,Systems that combine several models into one working setup.

@@ -1,0 +1,61 @@
+date,provider,kind,hn_id,what
+2022-11-03,microsoft,policy,33457063,Copilot copyright lawsuit filed
+2023-03-14,openai,model,35154527,GPT-4 released
+2023-03-31,local,product,35393284,Llama.cpp runs 30B in 6GB RAM
+2023-05-18,openai,product,35990552,ChatGPT iOS app launched
+2023-07-11,anthropic,model,36680755,Claude 2 released
+2023-07-18,meta,model,36774627,Llama 2 released
+2023-11-21,anthropic,model,38365934,Claude 2.1 adds 200k context
+2023-12-06,google,model,38544746,Gemini launched
+2024-02-08,google,product,39301495,Bard becomes Gemini; Gemini Advanced
+2024-02-15,google,model,39383446,Gemini 1.5 announced
+2024-03-04,anthropic,model,39590666,Claude 3 family released
+2024-04-18,meta,model,40077533,Llama 3 released
+2024-05-13,openai,model,40345775,GPT-4o released
+2024-06-20,anthropic,model,40738916,Claude 3.5 Sonnet released
+2024-07-18,openai,model,40997585,GPT-4o mini released
+2024-07-23,meta,model,41046540,Llama 3.1 released
+2024-09-13,openai,model,41527143,OpenAI o1 released
+2024-10-31,openai,product,42008569,ChatGPT Search launched
+2024-12-05,openai,pricing,42330732,ChatGPT Pro subscription launched
+2024-12-11,google,model,42388783,Gemini 2.0 released
+2024-12-26,deepseek,model,42514633,DeepSeek-V3 released
+2025-01-20,deepseek,model,42768072,DeepSeek-R1 released
+2025-02-05,google,model,42950454,Gemini 2.0 available to everyone
+2025-02-24,anthropic,model,43163011,Claude 3.7 Sonnet and Claude Code
+2025-02-27,openai,model,43197872,GPT-4.5 released
+2025-03-25,google,model,43473489,Gemini 2.5 released
+2025-04-16,openai,model,43707719,OpenAI o3 and o4-mini
+2025-04-16,openai,product,43708025,OpenAI Codex CLI launched
+2025-05-22,anthropic,model,44063703,Claude 4 released
+2025-06-25,google,product,44376919,Gemini CLI launched
+2025-07-10,xai,model,44524707,Grok 4 launched
+2025-07-28,anthropic,pricing,44713757,Claude Code weekly rate limits
+2025-08-05,openai,model,44800746,OpenAI open-weight models released
+2025-08-07,openai,model,44826997,GPT-5 released
+2025-08-29,anthropic,policy,45062738,Claude begins training on user data
+2025-11-12,openai,model,45904551,GPT-5.1 released
+2025-11-18,google,model,45967211,Gemini 3 released
+2025-11-24,anthropic,model,46037637,Claude Opus 4.5 released
+2026-02-05,anthropic,model,46902223,Claude Opus 4.6 released
+2026-02-05,openai,model,46902638,GPT-5.3-Codex released
+2026-02-19,google,model,47075318,Gemini 3.1 Pro released
+2026-03-05,openai,model,47265005,GPT-5.4 released
+2026-04-16,anthropic,model,47793493,Claude Opus 4.7 released
+2026-04-21,anthropic,pricing,47854477,Claude Code removed from Pro plan
+2026-04-27,microsoft,pricing,47923357,GitHub Copilot moves to usage-based billing
+2026-05-28,anthropic,model,48311647,Claude Opus 4.8 released
+2026-07-09,openai,model,48849066,GPT-5.6 released
+2026-09-01,anthropic,model,49525378,Claude Fable 5.1 and Mythos 5.1
+2026-09-02,google,model,49537553,Gemini 3.8 Flash and Flash Cyber
+2026-09-03,other,outage,49551096,"OpenAI, Claude, and Grok simultaneously down"
+2026-09-03,openai,model,49554273,GPT-6 Astra begins rollout
+2026-09-22,anthropic,model,49803892,Claude Opus 5.5 released
+2026-09-28,anthropic,model,49881850,Sonnet 5.5 released
+2026-09-30,google,model,49913571,Gemini 4 Argon released
+2026-10-06,mistral,model,49977979,Mistral Large 4 released
+2026-10-07,anthropic,model,49996437,Claude Haiku 5.5 released
+2026-10-17,deepseek,model,50129045,DeepSeek v4.1 Flash 1017
+2026-10-23,moonshot,model,50212065,Kimi K3.1 Pro released
+2026-10-28,google,model,50276792,Gemini 4 Carbon released
+2026-11-09,anthropic,model,50429068,Claude Fable 5.2 and Mythos 5.2

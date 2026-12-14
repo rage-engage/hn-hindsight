@@ -1,0 +1,177 @@
+entity_id,name,kind,aliases
+go,Go,language,golang | go language | go programming language
+rust,Rust,language,rust-lang | rustlang | rust language
+swift,Swift,language,swift language | swiftui | swift.org
+python,Python,language,python language | python3 | cpython
+ruby,Ruby,language,ruby language | ruby-lang | rubygems
+javascript,JavaScript,language,javascript | ecmascript
+typescript,TypeScript,language,typescript | ts language
+c,C,language,c language | ansi c | c99 | c23
+cpp,C++,language,cpp | c plus plus | c++ language
+csharp,C#,language,csharp | c sharp | c-sharp
+java,Java,language,java language | jvm
+php,PHP,language,php language | php8 | php 8
+perl,Perl,language,perl language | perl6 | raku
+haskell,Haskell,language,haskell language | ghc
+clojure,Clojure,language,clojure | clojurescript
+scala,Scala,language,scala language | scala-lang
+kotlin,Kotlin,language,kotlin language | kotlinlang
+elixir,Elixir,language,elixir language | elixirlang
+erlang,Erlang,language,erlang language | beam vm | otp
+zig,Zig,language,zig language | ziglang
+nim,Nim,language,nim language | nim-lang
+lua,Lua,language,lua language | lua-lang
+julia,Julia,language,julia language | julialang
+racket,Racket,language,racket language | racket-lang
+scheme,Scheme,language,scheme language | chez scheme | racket scheme
+common-lisp,Common Lisp,language,common lisp | sbcl | clisp
+prolog,Prolog,language,prolog language | swi-prolog
+ocaml,OCaml,language,ocaml language | ocaml-lang
+react,React,framework,reactjs | react.js
+vue,Vue,framework,vuejs | vue.js
+angular,Angular,framework,angularjs | angular.io
+svelte,Svelte,framework,sveltejs | svelte framework
+nextjs,Next.js,framework,next.js | nextjs
+nodejs,Node.js,framework,node.js | nodejs
+deno,Deno,framework,deno runtime | deno.land
+bun,Bun,framework,bun.js | bunjs
+django,Django,framework,django framework | djangoproject
+flask,Flask,framework,flask framework | flask python
+fastapi,FastAPI,framework,fastapi python
+rails,Ruby on Rails,framework,ruby on rails | rails framework
+laravel,Laravel,framework,laravel php
+phoenix,Phoenix,framework,phoenix framework | phoenix elixir
+jquery,jQuery,library,jquery
+bootstrap,Bootstrap,framework,bootstrap css | twitter bootstrap
+tailwindcss,Tailwind CSS,framework,tailwind | tailwind css
+htmx,htmx,library,htmx | intercoolerjs
+electron,Electron,framework,electron.js | electronjs
+tauri,Tauri,framework,tauri app
+flutter,Flutter,framework,flutter framework | flutter dart
+react-native,React Native,framework,react native
+webassembly,WebAssembly,concept,webassembly | wasm
+webgpu,WebGPU,concept,webgpu
+webrtc,WebRTC,concept,webrtc
+graphql,GraphQL,framework,graphql
+grpc,gRPC,framework,grpc
+protobuf,Protocol Buffers,library,protobuf | protocol buffers
+kubernetes,Kubernetes,platform,kubernetes | k8s
+docker,Docker,platform,docker container | docker engine
+podman,Podman,platform,podman container
+terraform,Terraform,platform,terraform iac
+ansible,Ansible,platform,ansible automation
+nginx,nginx,platform,nginx | engine x
+apache-http,Apache HTTP Server,platform,apache http server | httpd | apache web server
+caddy,Caddy,platform,caddy server | caddyserver
+postgres,PostgreSQL,database,postgresql | postgres
+mysql,MySQL,database,mysql
+mongodb,MongoDB,database,mongodb | mongo
+redis,Redis,database,redis cache
+sqlite,SQLite,database,sqlite3 | sqlite database
+duckdb,DuckDB,database,duckdb
+clickhouse,ClickHouse,database,clickhouse
+elasticsearch,Elasticsearch,database,elasticsearch | elastic search
+kafka,Apache Kafka,platform,kafka | apache kafka
+rabbitmq,RabbitMQ,platform,rabbitmq
+prometheus,Prometheus,platform,prometheus monitoring
+grafana,Grafana,platform,grafana dashboards
+git,Git,platform,git scm
+github,GitHub,platform,github.com | github inc
+gitlab,GitLab,platform,gitlab.com | gitlab inc
+sourcehut,SourceHut,platform,sourcehut | sr.ht
+codeberg,Codeberg,platform,codeberg.org | codeberg
+forgejo,Forgejo,platform,forgejo
+jujutsu,Jujutsu,platform,jujutsu vcs | jj vcs
+mercurial,Mercurial,platform,mercurial scm | hg
+fossil,Fossil,platform,fossil scm
+vim,Vim,product,vim editor | vi improved
+neovim,Neovim,product,neovim | nvim
+emacs,Emacs,product,emacs editor | gnu emacs
+vscode,VS Code,product,vs code | visual studio code | vscode
+sublime-text,Sublime Text,product,sublime text | sublime editor
+atom,Atom,product,atom editor | atom ide
+zed,Zed,product,zed editor | zed.dev
+helix,Helix,product,helix editor | helix-editor
+tmux,tmux,product,tmux terminal | tmux multiplexer
+bash,Bash,language,bash shell | bourne again shell
+zsh,Zsh,language,zsh shell | z shell
+fish,Fish shell,language,fish shell | fishshell
+powershell,PowerShell,language,powershell | pwsh
+wireguard,WireGuard,concept,wireguard vpn
+openssh,OpenSSH,product,openssh | ssh
+openssl,OpenSSL,library,openssl
+letsencrypt,Let's Encrypt,platform,letsencrypt | let's encrypt
+tor,Tor,platform,tor network | tor browser | torproject
+signal,Signal,platform,signal messenger | signal app
+matrix,Matrix,platform,matrix protocol | matrix.org
+mastodon,Mastodon,platform,mastodon social
+bluesky,Bluesky,platform,bluesky | bsky
+activitypub,ActivityPub,concept,activitypub | activity pub
+ipfs,IPFS,concept,ipfs | interplanetary file system
+bittorrent,BitTorrent,concept,bittorrent
+linux,Linux,platform,linux kernel | gnu/linux
+freebsd,FreeBSD,platform,freebsd
+openbsd,OpenBSD,platform,openbsd
+netbsd,NetBSD,platform,netbsd
+haiku,Haiku,platform,haiku os | haiku-os
+serenityos,SerenityOS,platform,serenityos | serenity os
+redox,Redox OS,platform,redox os
+qemu,QEMU,platform,qemu emulator
+virtualbox,VirtualBox,platform,virtualbox vm
+raspberry-pi,Raspberry Pi,hardware,raspberry pi | rpi
+arduino,Arduino,hardware,arduino board | arduino ide
+framework-laptop,Framework Laptop,hardware,framework laptop
+pinephone,PinePhone,hardware,pinephone | pine64 phone
+librem5,Librem 5,hardware,librem 5 | librem5
+steam-deck,Steam Deck,hardware,steam deck | steamdeck
+apple-silicon,Apple Silicon,hardware,apple silicon
+rtx-4090,Nvidia RTX 4090,hardware,rtx 4090 | 4090
+amd-ryzen,AMD Ryzen,hardware,ryzen | amd ryzen
+intel-core,Intel Core,hardware,intel core | core i7 | core i9
+nvidia-geforce,Nvidia GeForce,hardware,geforce | rtx
+kindle,Kindle,hardware,kindle e-reader | amazon kindle
+remarkable,reMarkable,hardware,remarkable tablet | remarkable 2
+playdate,Playdate,hardware,playdate console
+flipper-zero,Flipper Zero,hardware,flipper zero | flipper
+google,Google,company,google inc | google llc
+apple,Apple,company,apple inc | apple computer
+microsoft,Microsoft,company,microsoft corporation | msft
+amazon,Amazon,company,amazon.com | amazon inc
+meta,Meta,company,meta platforms
+nvidia,Nvidia,company,nvidia corporation
+amd,AMD,company,advanced micro devices
+intel,Intel,company,intel corporation
+cloudflare,Cloudflare,company,cloudflare
+stripe,Stripe,company,stripe payments | stripe inc
+paypal,PayPal,company,paypal
+shopify,Shopify,company,shopify
+hetzner,Hetzner,company,hetzner
+digitalocean,DigitalOcean,company,digitalocean
+heroku,Heroku,company,heroku
+fly-io,Fly.io,company,fly.io | flyio
+vercel,Vercel,company,vercel
+netlify,Netlify,company,netlify
+supabase,Supabase,company,supabase
+mozilla,Mozilla,company,mozilla foundation | mozilla corporation
+bitcoin,Bitcoin,crypto_asset,bitcoin | btc
+ethereum,Ethereum,crypto_asset,ethereum | eth
+gpt,GPT model family,ai_model,gpt-3 | gpt-4 | gpt-5 | gpt-6 | gpt-6 astra | gpt-6 sol | gpt-6.1 | gpt-6.2 | gpt-5.6 | gpt-5.3 | gpt-4.5 | gpt-5.1
+chatgpt,ChatGPT,ai_model,chatgpt
+claude,Claude,ai_model,claude | claude 3 | claude 3.5 | claude 4 | claude opus | claude sonnet | claude haiku | claude fable | claude mythos | opus 5.5 | sonnet 5.5 | haiku 5.5 | fable 5 | mythos 5
+gemini,Gemini,ai_model,gemini | gemini pro | gemini flash | gemini 2.5 | gemini 3 | gemini 4
+llama,Llama,ai_model,llama | llama 2 | llama 3 | llama 3.1 | llama 4
+deepseek,DeepSeek,ai_model,deepseek | deepseek-r1 | deepseek-v3 | deepseek v4.1
+qwen,Qwen,ai_model,qwen | qwen3 | qwen3.8 | qwen4
+stable-diffusion,Stable Diffusion,ai_model,stable diffusion | stable-diffusion | sdxl | stable video diffusion
+dalle,DALL-E,ai_model,dall-e | dalle | dall·e
+alphago,AlphaGo,ai_model,alphago
+alphafold,AlphaFold,ai_model,alphafold
+copilot,Copilot,ai_model,github copilot | microsoft copilot
+cursor,Cursor,ai_model,cursor editor | cursor ai
+jev,Jev,ai_model,jev
+fable,Fable,ai_model,fable 5 | fable 5.1 | fable 5.2
+open-source,Open source,concept,open source | open-source | foss | floss
+remote-work,Remote work,concept,remote work | work from home | wfh | remote-first
+crdt,CRDT,concept,crdt | conflict-free replicated data type | conflict free replicated data type
+rag,RAG,concept,rag | retrieval-augmented generation | retrieval augmented generation
+prompt-injection,Prompt injection,concept,prompt injection
