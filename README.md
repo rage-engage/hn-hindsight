@@ -170,7 +170,6 @@ A new question is a code change, not a setting. Add an instruction block, a pars
 | `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages; skipped while the repo is private |
 | `docs/` | SPEC, PLAN (with the engineering log), LONG_CONTEXT, AI_PULSE |
 | `reports/` | Measured findings: API probe, pilots, estimates, topic mix |
-| `JOURNAL.md` | The story of the build, with every correction |
 | `JUDGES.md` | For the contest judges |
 | `SAVANT_FIELD_NOTES.md` | Measured limits, errors, server faults, speed and caching, plus our own mistakes |
 

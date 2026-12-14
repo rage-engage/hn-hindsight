@@ -6,6 +6,9 @@
 /data/
 /runs/
 /videos/
+
+# personal build notes (kept locally, not published)
+/JOURNAL.md
 *.zst
 
 # python
