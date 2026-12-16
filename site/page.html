@@ -194,6 +194,40 @@ blockquote.pe-q p { margin: 0; font-size: 16px; }
   #nt-overview td:nth-child(3) { grid-column: 2; grid-row: 1; align-self: start }
   #nt-overview td:nth-child(4) { display: none }
 }
+/* Misc: who got hired through HN */
+button.stat { all: unset; box-sizing: border-box; background: var(--surface); padding: 16px 18px; display: grid; gap: 2px; align-content: start; cursor: pointer; }
+button.stat b { font-family: var(--font-display); font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+button.stat span { color: var(--muted); font-size: 13px; }
+button.stat:hover { background: var(--accent-soft); }
+button.stat[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
+button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.yb { position: relative; height: 280px; margin-top: 4px; }
+.yb-g { position: absolute; left: 44px; right: 0; height: 0; border-top: 1px solid var(--grid); }
+.yb-g.base { border-top-color: var(--faint); }
+.yb-g span { position: absolute; right: calc(100% + 8px); top: -8px; font-family: var(--font-mono); font-size: 11px; color: var(--faint); white-space: nowrap; }
+.yb-cols { position: absolute; left: 44px; right: 0; top: 0; bottom: 24px; display: flex; }
+.yb-col { all: unset; flex: 1 1 0; min-width: 0; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer; border-radius: 6px 6px 0 0; }
+.yb-col:hover { background: var(--accent-soft); }
+.yb-col:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.yb-stack { width: 62%; max-width: 36px; display: flex; flex-direction: column-reverse; gap: 2px; border-radius: 4px 4px 0 0; overflow: hidden; }
+.yb-stack i { display: block; min-height: 2px; }
+.yb-col .v { font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 3px; color: var(--ink); }
+.yb-col small { position: absolute; top: 100%; margin-top: 5px; font-family: var(--font-mono); font-size: 11px; color: var(--faint); }
+.yb-col[aria-pressed="true"] small { color: var(--ink); font-weight: 500; }
+.yb.has-sel .yb-col:not([aria-pressed="true"]) .yb-stack { opacity: .35; }
+@media (max-width: 640px) { .yb-col:nth-child(odd) small { visibility: hidden; } .yb-g, .yb-cols { left: 34px; } }
+.chip i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.chip.x::after { content: "×"; margin-left: 6px; color: var(--muted); }
+.hi-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 20px; }
+#hi-threads td button { font-size: 12px; padding: 2px 8px; }
+ul.list.dense li { grid-template-columns: 74px minmax(0, 1fr) auto; padding: 8px 2px; gap: 2px 12px; align-items: baseline; }
+ul.list.dense .claim { margin: 0; font-size: 14px; }
+ul.list.dense .meta i.sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
+@media (max-width: 640px) { ul.list.dense li { grid-template-columns: minmax(0, 1fr) auto; } ul.list.dense .when { grid-column: 1 / -1; } }
+#hi-threads td.t { min-width: 260px; }
+#hi-threads th, #hi-threads td.mono { white-space: nowrap; }
+.chip:disabled { opacity: .45; cursor: not-allowed; }
 </style>
 
 <div class="wrap">
@@ -216,6 +250,7 @@ blockquote.pe-q p { margin: 0; font-size: 16px; }
     <a href="#changed-its-mind" data-view="changed-its-mind">Changed its mind</a>
     <a href="#ai-pulse" data-view="ai-pulse">AI Pulse</a>
     <a href="#new-to-the-model" data-view="new-to-the-model">New to the model</a>
+    <a href="#misc" data-view="misc">Misc</a>
     <a href="#how-it-works" data-view="how-it-works">How it works</a>
   </nav>
 
@@ -346,6 +381,53 @@ blockquote.pe-q p { margin: 0; font-size: 16px; }
 
     <div id="v-how-it-works" hidden>
       <section class="prose" id="method"></section>
+    </div>
+
+    <div id="v-misc" hidden>
+      <section>
+        <div class="eyebrow">Misc · side questions</div>
+        <div class="section-head"><h2>Who got hired through Hacker News?</h2><span class="note" id="hi-count"></span></div>
+        <p class="note" id="hi-intro"></p>
+        <div class="stats" id="hi-stats" style="margin-top:4px"></div>
+      </section>
+      <section>
+        <div class="card" style="display:grid;gap:12px">
+          <div class="section-head"><h3 id="hi-chart-title"></h3><button class="btn" id="hi-table-t" type="button">Show as table</button></div>
+          <div class="toolbar">
+            <div class="controls" id="hi-split"></div>
+            <div class="controls"><button type="button" class="chip" id="hi-per" aria-pressed="false">Per million HN comments</button></div>
+          </div>
+          <div class="controls" id="hi-legend"></div>
+          <div id="hi-chart"></div>
+          <div id="hi-table" class="table-wrap" hidden></div>
+          <p class="note" id="hi-chart-note"></p>
+        </div>
+      </section>
+      <section id="hi-read">
+        <div class="section-head"><h2 id="hi-list-title"></h2><span class="note" id="hi-list-sub"></span></div>
+        <div class="controls" id="hi-filters"></div>
+        <div class="hi-quotes" id="hi-quotes"></div>
+        <div class="card" style="padding:4px 16px"><ul class="list dense" id="hi-list"></ul></div>
+        <button class="btn more" id="hi-more" type="button" hidden></button>
+      </section>
+      <section>
+        <div class="section-head"><h2>The threads that asked</h2><span class="note" id="hi-threads-sub"></span></div>
+        <p class="note">Every few months someone posts an Ask HN asking who got hired through HN, and a few Tell HN and discussion threads drew the same stories. These threads hold most of the stories and make the tall bars above. Pick one to read its comments.</p>
+        <div class="controls" id="hi-tsort"></div>
+        <div class="card table-wrap" id="hi-threads"></div>
+        <button class="btn more" id="hi-tmore" type="button"></button>
+      </section>
+      <section>
+        <div class="section-head"><h2>HN's two hiring threads flipped</h2><button class="btn" id="hi-flip-t" type="button">Show as table</button></div>
+        <p class="note">Every month HN opens two threads: “Who is hiring?”, where companies post jobs, and “Who wants to be hired?”, where people post themselves. These are top-level posts in each month's main thread, counted from the data with no model involved.</p>
+        <div class="card" style="display:grid;gap:12px">
+          <div class="controls" id="hi-flip-mode"></div>
+          <div id="hi-flip"></div>
+          <div id="hi-flip-table" class="table-wrap" hidden></div>
+          <p class="note" id="hi-flip-note"></p>
+        </div>
+      </section>
+      <section><p class="callout" id="hi-method"></p></section>
     </div>
 
     <div id="v-pelican" hidden>
@@ -680,7 +762,7 @@ blockquote.pe-q p { margin: 0; font-size: 16px; }
         const i = Math.max(0, Math.min(n - 1, Math.round((sx - l) * (n - 1) / (W - l - r))));
         cx.setAttribute("x1", x(i)); cx.setAttribute("x2", x(i)); cx.setAttribute("visibility", "visible");
         const rows = series.map(s => [s.name, s.vals[i]]).filter(r2 => r2[1] != null).sort((a, b2) => b2[1] - a[1]);
-        hit.dataset.tip = ym(months[i]) + ": " + (rows.map(([nm, v]) => `${nm} ${o.fmt(v)}`).join(" · ") || "no cell with 20+ people");
+        hit.dataset.tip = o.tip ? o.tip(i) : ym(months[i]) + ": " + (rows.map(([nm, v]) => `${nm} ${o.fmt(v)}`).join(" · ") || "no cell with 20+ people");
       });
       hit.addEventListener("pointerleave", () => cx.setAttribute("visibility", "hidden"));
     } };
@@ -888,9 +970,159 @@ blockquote.pe-q p { margin: 0; font-size: 16px; }
       <div class="meta"><span class="pill">${esc(n.kind)}</span>${n.kw ? "" : `<span class="pill"><i style="background:var(--st-open)"></i>not in our keyword list</span>`}${n.ev.map(e => `<a href="${item(e[0])}" target="_blank" rel="noopener">${ym(e[1].slice(0, 7))}</a>`).join(" ")}</div></div></li>`).join("");
   }
 
+  // ---------------------------------------------------------------- Misc: who got hired through HN
+  let HI = null, HT = {}, HQ = {};
+  const hiSt = { code: "H", split: "where", per: false, year: null, thread: null, k: null, shown: 25, tsort: "H", tall: false, fmode: "posts" };
+  const HCODE = { H: ["say HN got them a job", "Comments that say HN got them a job"],
+    O: ["got interviews or offers, no job said", "Comments that got interviews or offers, no job said"],
+    E: ["say they hired someone through HN", "Comments that say they hired someone through HN"],
+    N: ["tried it and say it didn't work", "Comments that tried HN and say it didn't work"] };
+  const HWH = { o: ["Elsewhere on HN", "var(--p3)"], t: ["Inside a hiring thread", "var(--p1)"], a: ["Answering someone who asked", "var(--p2)"] };
+  const HCH = { W: ["“Who is hiring?” post", "var(--p1)"], B: ["“Who wants to be hired?” post", "var(--p2)"],
+    C: ["Comment, Show HN or story", "var(--p3)"], J: ["Jobs page", "var(--p4)"], U: ["Didn't say how", "var(--v-part)"] };
+  const hiHow = () => hiSt.split === "how" && "HO".includes(hiSt.code);
+  const hiWhere = r => typeof r[4] === "number" || r[4] === "q" ? "a" : r[4] === "w" || r[4] === "b" ? "t" : "o";
+  const hiKeys = () => hiHow() ? ["W", "B", "C", "J", "U"] : ["o", "t", "a"];
+  const hiKey = r => hiHow() ? r[3] : hiWhere(r);
+  const hiLab = k => HCH[k] || HWH[k];
+  const hiYears = () => { const a = [], z = +HI.last_day.slice(0, 4); for (let y = 2009; y <= z; y++) a.push(y); return a; };
+  const nice = raw => { const p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw); };
+  const hiFmt = v => hiSt.per ? String(v >= 100 ? Math.round(v) : +v.toFixed(1)) : Math.round(v).toLocaleString();
+  const hiWhereTxt = r => typeof r[4] === "number" ? `answering “${esc((HT[r[4]] || {}).title || "an Ask HN")}”` : r[4] === "q" ? "replying to a comment that asked"
+    : r[4] === "w" ? "inside a “Who is hiring?” thread" : r[4] === "b" ? "inside a “Who wants to be hired?” thread" : "elsewhere on HN";
+  const HDESC = { H: { W: "Got a job through a “Who is hiring?” post", B: "Got a job after posting in “Who wants to be hired?”", C: "Got a job through a comment, Show HN or story on HN",
+      J: "Got a job through HN's jobs page", U: "Says HN got them a job (didn't say how)" },
+    O: { W: "Got interviews or offers through a “Who is hiring?” post", B: "Got interviews or offers after posting in “Who wants to be hired?”", C: "Got interviews or offers through a comment or Show HN",
+      J: "Got interviews or offers through HN's jobs page", U: "Got interviews or offers through HN" },
+    E: "Says they or their company hired someone through HN", N: "Tried HN to find a job or hire, says it didn't work" };
+
+  function hiCounts() {
+    const keys = hiKeys(), by = {};
+    for (const y of hiYears()) by[y] = Object.fromEntries(keys.map(k => [k, 0]));
+    for (const r of HI.rows) if (r[2] === hiSt.code) { const y = +r[1].slice(0, 4); if (by[y]) by[y][hiKey(r)]++; }
+    return { keys, by };
+  }
+  function hiStats() {
+    $("hi-stats").innerHTML = ["H", "O", "E", "N"].map(c => `<button type="button" class="stat" data-code="${c}" aria-pressed="${hiSt.code === c}"><b>${HI.totals[c].toLocaleString()}</b><span>${HCODE[c][0]}</span></button>`).join("");
+  }
+  function hiChart() {
+    const { keys, by } = hiCounts(), years = hiYears();
+    const sc = y => hiSt.per ? 1e6 / HI.comments_per_year[y] : 1;
+    const tot = y => keys.reduce((a, k) => a + by[y][k], 0);
+    const vals = years.map(y => tot(y) * sc(y)), vmax = Math.max(...vals, 1);
+    const step = nice(vmax / 4), max = Math.ceil(vmax * 1.06 / step) * step;
+    const peak = years[vals.indexOf(Math.max(...vals))];
+    $("hi-chart-title").textContent = HCODE[hiSt.code][1] + (hiSt.per ? ", per million HN comments" : "") + ", by year";
+    $("hi-split").innerHTML = [["where", "Where it was said"], ["how", "How they got it"]].map(([k, nm]) =>
+      `<button type="button" class="chip" data-split="${k}" aria-pressed="${hiSt.split === k}" ${k === "how" && !"HO".includes(hiSt.code) ? `disabled title="Only for jobs and offers"` : ""}>${nm}</button>`).join("");
+    $("hi-per").setAttribute("aria-pressed", hiSt.per);
+    const all = Object.fromEntries(keys.map(k => [k, years.reduce((a, y) => a + by[y][k], 0)]));
+    $("hi-legend").innerHTML = keys.filter(k => all[k]).map(k => `<button type="button" class="chip" data-k="${k}" aria-pressed="${hiSt.k === k}" title="Read only these"><i class="sw" style="background:${hiLab(k)[1]}"></i>${hiLab(k)[0]}<span>${all[k].toLocaleString()}</span></button>`).join("");
+    let g = "";
+    for (let v = 0; v <= max + 1e-9; v += step) g += `<div class="yb-g${v === 0 ? " base" : ""}" style="bottom:calc(24px + (100% - 24px) * ${(v / max).toFixed(4)})"><span>${hiFmt(v)}</span></div>`;
+    const cols = years.map((y, i) => {
+      const n = tot(y), parts = keys.filter(k => by[y][k]).map(k => `${by[y][k]} ${hiLab(k)[0].toLowerCase()}`);
+      const tipTxt = `${y}: ${n.toLocaleString()} ${HCODE[hiSt.code][0]}${hiSt.per ? ` (${hiFmt(vals[i])} per million comments)` : ""}${parts.length ? ". " + parts.join(", ") : ""}${n ? ". Click to read them." : ""}`;
+      const segs = keys.filter(k => by[y][k]).map(k => `<i style="flex:${by[y][k]} 1 0;background:${hiLab(k)[1]}"></i>`).join("");
+      return `<button type="button" class="yb-col" data-y="${y}" aria-pressed="${hiSt.year === y}" data-tip="${esc(tipTxt)}" aria-label="${esc(tipTxt)}">${(y === hiSt.year || y === peak) && n ? `<span class="v">${hiFmt(vals[i])}</span>` : ""}<span class="yb-stack" style="height:${(vals[i] / max * 100).toFixed(2)}%">${segs}</span><small>${y}</small></button>`;
+    }).join("");
+    $("hi-chart").innerHTML = `<div class="yb${hiSt.year ? " has-sel" : ""}" role="group" aria-label="${esc($("hi-chart-title").textContent)}">${g}<div class="yb-cols">${cols}</div></div>`;
+    $("hi-table").innerHTML = `<table><thead><tr><th>Year</th>${keys.map(k => `<th class="n">${hiLab(k)[0]}</th>`).join("")}<th class="n">Total</th><th class="n">Per million HN comments</th></tr></thead><tbody>${
+      years.map(y => `<tr><td>${y}</td>${keys.map(k => `<td class="n">${by[y][k]}</td>`).join("")}<td class="n"><b>${tot(y)}</b></td><td class="n">${(tot(y) * 1e6 / HI.comments_per_year[y]).toFixed(1)}</td></tr>`).join("")}</tbody></table>`;
+    const ask = HI.threads.filter(t => t.H >= 25).sort((a, b) => b.H - a.H).slice(0, 3);
+    $("hi-chart-note").innerHTML = hiSt.code === "E"
+      ? `Runs high: ${all.t || 0} of these were said inside the monthly hiring threads, mostly job posts saying the company has hired from HN before, often the same company month after month.`
+      : `The tall bars are years someone asked: ${ask.map(t => `<a href="${item(t.id)}" target="_blank" rel="noopener">${esc(t.title)}</a> (${t.date.slice(0, 4)}, ${t.H} said yes)`).join(", ")}. The year is when they said it, not when they were hired. Click a bar or a color to read the comments.`;
+  }
+  function hiRows() {
+    return HI.rows.filter(r => r[2] === hiSt.code && (!hiSt.year || +r[1].slice(0, 4) === hiSt.year)
+      && (!hiSt.thread || r[4] === hiSt.thread) && (!hiSt.k || hiKey(r) === hiSt.k));
+  }
+  function hiList() {
+    const rows = hiRows().slice().reverse();
+    const bits = [hiSt.year && `in ${hiSt.year}`, hiSt.thread && `in “${esc((HT[hiSt.thread] || {}).title || "")}”`, hiSt.k && `· ${esc(hiLab(hiSt.k)[0].toLowerCase())}`].filter(Boolean);
+    $("hi-list-title").innerHTML = `${rows.length.toLocaleString()} ${HCODE[hiSt.code][0]}${bits.length ? " " + bits.join(" ") : ""}`;
+    $("hi-list-sub").textContent = "newest first; each links to the comment on HN";
+    $("hi-filters").innerHTML = [hiSt.year && `<button type="button" class="chip x" data-clear="year">${hiSt.year}</button>`,
+      hiSt.thread && `<button type="button" class="chip x" data-clear="thread">${esc((HT[hiSt.thread] || {}).title || "thread")}</button>`,
+      hiSt.k && `<button type="button" class="chip x" data-clear="k"><i class="sw" style="background:${hiLab(hiSt.k)[1]}"></i>${esc(hiLab(hiSt.k)[0])}</button>`].filter(Boolean).join("")
+      || `<span class="note">Showing every year. Click a bar, a color or a thread to narrow it down.</span>`;
+    const qs = rows.filter(r => HQ[r[0]]).slice(0, 3);
+    $("hi-quotes").innerHTML = qs.map(r => `<blockquote class="pe-q"><p>“${esc(HQ[r[0]].quote)}”</p><a class="meta" href="${item(r[0])}" target="_blank" rel="noopener">${esc(HQ[r[0]].credit)}</a></blockquote>`).join("");
+    const desc = r => HQ[r[0]] ? `“${esc(HQ[r[0]].quote)}”` : typeof HDESC[r[2]] === "string" ? HDESC[r[2]] : (HDESC[r[2]][r[3]] || HDESC[r[2]].U);
+    $("hi-list").innerHTML = rows.slice(0, hiSt.shown).map(r => `<li><div class="when">${ym(r[1])}</div><div><p class="claim">${desc(r)}</p><div class="meta"><span><i class="sw" style="background:${hiLab(hiKey(r))[1]}"></i>${hiWhereTxt(r)}</span></div></div><a class="mono" href="${item(r[0])}" target="_blank" rel="noopener">open ↗</a></li>`).join("")
+      || `<li class="empty" style="display:block">None for this pick.</li>`;
+    const left = rows.length - hiSt.shown;
+    $("hi-more").hidden = left <= 0; $("hi-more").textContent = `Show ${Math.min(25, left)} more (${left.toLocaleString()} left)`;
+  }
+  function hiThreads() {
+    const T = HI.threads.slice().sort((a, b) => hiSt.tsort === "date" ? b.date.localeCompare(a.date) : b[hiSt.tsort] - a[hiSt.tsort] || b.date.localeCompare(a.date));
+    const show = hiSt.tall ? T : T.slice(0, 10);
+    $("hi-threads-sub").textContent = `${HI.threads.length} threads, ${HI.threads.reduce((a, t) => a + t.H, 0).toLocaleString()} say HN got them a job`;
+    $("hi-tsort").innerHTML = `<span class="note">Sort by</span>` + [["H", "Got a job"], ["N", "Didn't work"], ["comments", "Comments"], ["date", "Newest"]].map(([k, nm]) => `<button type="button" class="chip" data-tsort="${k}" aria-pressed="${hiSt.tsort === k}">${nm}</button>`).join("");
+    $("hi-threads").innerHTML = `<table><thead><tr><th>Date</th><th>Thread</th><th class="n">Comments</th><th class="n">Got a job</th><th class="n">Offers only</th><th class="n">Hired someone</th><th class="n">Didn't work</th><th></th></tr></thead><tbody>${
+      show.map(t => `<tr><td class="mono">${ym(t.date.slice(0, 7))}</td><td class="t"><a href="${item(t.id)}" target="_blank" rel="noopener">${esc(t.title)}</a></td><td class="n">${t.comments}</td><td class="n"><b>${t.H}</b></td><td class="n">${t.O}</td><td class="n">${t.E}</td><td class="n">${t.N}</td><td>${t.H + t.O + t.E + t.N ? `<button type="button" class="btn" data-thread="${t.id}">Read</button>` : ""}</td></tr>`).join("")}</tbody></table>`;
+    $("hi-tmore").textContent = hiSt.tall ? "Show top 10" : `Show all ${HI.threads.length}`;
+  }
+  function hiFlip() {
+    const MM = Object.fromEntries(HI.monthly.map(x => [x.m, x])), ms = monthsBetween(HI.monthly[0].m, HI.monthly[HI.monthly.length - 1].m);
+    const jobs = ms.map(m => MM[m] && MM[m].w ? MM[m].w[0] : null), ppl = ms.map(m => MM[m] && MM[m].b ? MM[m].b[0] : null);
+    const ratio = ms.map((m, i) => jobs[i] && ppl[i] ? ppl[i] / jobs[i] : null);
+    $("hi-flip-mode").innerHTML = [["posts", "Posts per month"], ["ratio", "People per job post"]].map(([k, nm]) => `<button type="button" class="chip" data-fmode="${k}" aria-pressed="${hiSt.fmode === k}">${nm}</button>`).join("");
+    const posts = hiSt.fmode === "posts";
+    const series = posts ? [{ name: "Job posts", color: "var(--p1)", vals: jobs }, { name: "People posts", color: "var(--p2)", vals: ppl }]
+      : [{ name: "People per job", color: "var(--p2)", vals: ratio }];
+    const vmax = Math.max(...series.flatMap(s => s.vals.filter(v => v != null)));
+    const step = posts ? 250 : 1, max = Math.ceil(vmax / step) * step, ticks = [];
+    for (let v = 0; v <= max; v += step) ticks.push(v);
+    const c = lineChart(ms, series, { id: "hif", h: 320, max, ticks, endLabels: true, fmt: v => posts ? v.toLocaleString() : v + "×",
+      label: posts ? "Top-level posts per month in Who is hiring and Who wants to be hired" : "People posts per job post, per month",
+      tip: i => `${ym(ms[i])}: ${jobs[i] != null ? jobs[i].toLocaleString() + " job posts" : "no job thread found"}, ${ppl[i] != null ? ppl[i].toLocaleString() + " people posts" : "no people thread"}${ratio[i] != null ? ` · ${ratio[i].toFixed(1)} people per job post` : ""}` });
+    $("hi-flip").innerHTML = c.html; c.wire($("hi-flip"));
+    const yr = {};
+    HI.monthly.forEach(x => { const y = x.m.slice(0, 4); yr[y] ||= [0, 0]; if (x.w) yr[y][0] += x.w[0]; if (x.b) yr[y][1] += x.b[0]; });
+    $("hi-flip-table").innerHTML = `<table><thead><tr><th>Year</th><th class="n">Job posts</th><th class="n">People posts</th><th class="n">People per job post</th></tr></thead><tbody>${
+      Object.entries(yr).map(([y, [w, b]]) => `<tr><td>${y}</td><td class="n">${w.toLocaleString()}</td><td class="n">${b ? b.toLocaleString() : "–"}</td><td class="n">${w && b ? (b / w).toFixed(2) : "–"}</td></tr>`).join("")}</tbody></table>`;
+    const both = ms.filter((m, i) => ratio[i] != null), over = ms.filter((m, i) => ratio[i] > 1);
+    const since = both.filter(m => m >= "2023-01"), sinceOver = since.filter(m => over.includes(m));
+    const last = ms.length - 1, best = ms.reduce((b, m, i) => ratio[i] != null && (b < 0 || ratio[i] < ratio[b]) ? i : b, -1);
+    $("hi-flip-note").innerHTML = `The first month with more people than jobs was ${ym(over[0])}. Since ${ym(since[0])}, ${sinceOver.length} of ${since.length} months have had more. ${ym(ms[last])} (to Dec 10): ${jobs[last]} job posts, ${ppl[last]} people, <b>${ratio[last].toFixed(1)} people per job post</b>. The most jobs per person was ${ym(ms[best])}: ${(1 / ratio[best]).toFixed(1)} job posts per person. Open this month's threads: <a href="${item(MM[ms[last]].w[1])}" target="_blank" rel="noopener">Who is hiring?</a> · <a href="${item(MM[ms[last]].b[1])}" target="_blank" rel="noopener">Who wants to be hired?</a>. Some months' threads didn't match our title search and show as gaps.`;
+  }
+  function hiMethod() {
+    const C = HI.checks, pc = a => `${a[0]} of ${a[1]}`;
+    $("hi-method").innerHTML = `<b>How we counted.</b> A loose keyword filter picked every comment since 2007 that puts hiring words near HN words (${HI.why.claim_regex.toLocaleString()}), plus every comment in the ${HI.why.ask_threads} threads above and the replies to ${HI.why.ask_comments} comments that asked the same question: ${HI.candidates.toLocaleString()} in all. SubQ Savant tagged each comment by what that comment itself says, in ${HI.windows} time-ordered slices. This is local tagging, not a long-context claim. `
+      + `<b>Checks.</b> ${C.hand ? pc(C.hand) + " random comments matched tags we made by hand before reading Savant's; " : ""}${pc(C.precision)} sampled “got a job” tags really said so; ${pc(C.recall)} comments that say it outright were caught; two separate runs agreed on ${Math.round(C.rerun[0] / C.rerun[1] * 100)}% of comments. `
+      + `<b>Read it as a floor.</b> These are comments, not people: one person can tell the story in several threads, and we don't track who wrote what. Most people who got hired never said so. And it isn't a success rate, since people who got a job are the ones who answer “who got hired?”. `
+      + `${HI.calls} Savant calls across two runs (the first missed some threads), $${HI.list_cost.toFixed(2)} at list price. Quotes are verbatim, at most 20 words.`;
+  }
+  function hired() {
+    if (!HI) { $("v-misc").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns hired site</span>.</p>`; return; }
+    HT = Object.fromEntries(HI.threads.map(t => [t.id, t])); HQ = Object.fromEntries(HI.quotes.map(q => [q.id, q]));
+    const ask = HI.rows.filter(r => r[2] === "H" && hiWhere(r) === "a").length;
+    $("hi-count").textContent = `${HI.candidates.toLocaleString()} comments read, ${HI.since.slice(0, 4)} to ${ym(HI.last_day)}`;
+    $("hi-intro").innerHTML = `HN has a monthly “Who is hiring?” thread for companies and a “Who wants to be hired?” thread for people. Does anyone actually get hired? We gathered every comment that might say so and had Savant tag each one. ${HI.totals.H.toLocaleString()} say HN got them a job, ${ask} of them answering someone who asked. Pick a number to chart it, then a year to read the comments behind it.`;
+    const all = () => { hiStats(); hiChart(); hiList(); };
+    $("hi-stats").addEventListener("click", e => { const b = e.target.closest("[data-code]"); if (!b) return;
+      hiSt.code = b.dataset.code; hiSt.k = null; hiSt.thread = null; hiSt.shown = 25; if (!"HO".includes(hiSt.code)) hiSt.split = "where"; all(); });
+    $("hi-split").addEventListener("click", e => { const b = e.target.closest("[data-split]"); if (!b || b.disabled) return; hiSt.split = b.dataset.split; hiSt.k = null; hiChart(); hiList(); });
+    $("hi-per").addEventListener("click", () => { hiSt.per = !hiSt.per; hiChart(); });
+    $("hi-legend").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; hiSt.k = hiSt.k === b.dataset.k ? null : b.dataset.k; hiSt.shown = 25; hiChart(); hiList(); });
+    $("hi-chart").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (!b) return; const y = +b.dataset.y; hiSt.year = hiSt.year === y ? null : y; hiSt.shown = 25; hiChart(); hiList(); });
+    $("hi-filters").addEventListener("click", e => { const b = e.target.closest("[data-clear]"); if (!b) return; hiSt[b.dataset.clear] = null; hiSt.shown = 25; hiChart(); hiList(); });
+    $("hi-more").addEventListener("click", () => { hiSt.shown += 25; hiList(); });
+    $("hi-table-t").addEventListener("click", () => { const t = $("hi-table"), show = t.hidden; t.hidden = !show; $("hi-chart").hidden = show; $("hi-table-t").textContent = show ? "Show as chart" : "Show as table"; });
+    $("hi-tsort").addEventListener("click", e => { const b = e.target.closest("[data-tsort]"); if (!b) return; hiSt.tsort = b.dataset.tsort; hiThreads(); });
+    $("hi-tmore").addEventListener("click", () => { hiSt.tall = !hiSt.tall; hiThreads(); });
+    $("hi-threads").addEventListener("click", e => { const b = e.target.closest("[data-thread]"); if (!b) return;
+      const t = HT[+b.dataset.thread]; hiSt.thread = t.id; hiSt.code = t.H ? "H" : ["O", "E", "N"].sort((a, z) => t[z] - t[a])[0]; if (!"HO".includes(hiSt.code)) hiSt.split = "where"; hiSt.year = null; hiSt.k = null; hiSt.shown = 25; all(); $("hi-read").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
+    $("hi-flip-mode").addEventListener("click", e => { const b = e.target.closest("[data-fmode]"); if (!b) return; hiSt.fmode = b.dataset.fmode; hiFlip(); });
+    $("hi-flip-t").addEventListener("click", () => { const t = $("hi-flip-table"), show = t.hidden; t.hidden = !show; $("hi-flip").hidden = show; $("hi-flip-t").textContent = show ? "Show as chart" : "Show as table"; });
+    all(); hiThreads(); hiFlip(); hiMethod();
+  }
+
   function route() {
     const h = location.hash.replace("#", "") || "predictions";
-    const views = ["predictions", "never-fixed", "changed-its-mind", "ai-pulse", "new-to-the-model", "how-it-works", "pelican"];
+    const views = ["predictions", "never-fixed", "changed-its-mind", "ai-pulse", "new-to-the-model", "misc", "how-it-works", "pelican"];
     const v = views.includes(h) ? h : "predictions";
     for (const k of views) $("v-" + k).hidden = k !== v;
     document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
@@ -899,11 +1131,11 @@ blockquote.pe-q p { margin: 0; font-size: 16px; }
 
   const opt = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([...["data/meta.json", "data/l1.json", "data/l2.json", "data/l3.json"].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); })),
-    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json"), opt("data/pelican.json")])
-    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd, pe]) => {
-      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd; PE = pe;
+    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json"), opt("data/pelican.json"), opt("data/hired.json")])
+    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd, pe, hi]) => {
+      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd; PE = pe; HI = hi;
       st.sub = [...L1.subjects].sort((a, b) => judged(b.c) - judged(a.c))[0].id;
-      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); pelican(); route();
+      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); pelican(); hired(); route();
     })
     .catch(err => { $("v-predictions").innerHTML = `<p class="empty">The data files didn't load (${esc(err.message)}). Run <span class="mono">hns site</span> and serve the site folder.</p>`; });
   route();

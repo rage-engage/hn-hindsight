@@ -1007,5 +1007,56 @@ def version_cmd() -> None:
     print(version("hn-hindsight"))
 
 
+
+hired_app = typer.Typer(no_args_is_help=True, help="How many HN commenters say they got hired through HN?")
+app.add_typer(hired_app, name="hired")
+
+
+@hired_app.command("build")
+def hired_build() -> None:
+    """Candidates + deterministic tables (no model call)."""
+    import json
+
+    from hns.hired import build
+
+    print(json.dumps(build(), indent=1))
+
+
+@hired_app.command("run")
+def hired_run(effort: str = typer.Option("high"), force: bool = typer.Option(False)) -> None:
+    """One Savant call per window: tag every candidate. Resumable."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.hired import run
+
+    async def main():
+        async with new_http(timeout_s=3600) as http:
+            return await run(http, effort, force)
+
+    print(json.dumps(asyncio.run(main()), indent=1))
+
+
+@hired_app.command("publish")
+def hired_publish() -> None:
+    """Count the tags per year, check quotes -> runs/hired/summary.json (no model call)."""
+    import json
+
+    from hns.hired import publish
+
+    print(json.dumps(publish(), indent=1))
+
+
+@hired_app.command("site")
+def hired_site() -> None:
+    """Write site/data/hired.json for the Misc tab from the published tags (no model call)."""
+    import json
+
+    from hns.hired import site
+
+    print(json.dumps(site(), indent=1))
+
+
 if __name__ == "__main__":
     app()

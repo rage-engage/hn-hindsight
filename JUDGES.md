@@ -159,6 +159,7 @@ The best system would likely combine them: a long call to find, judge and shape 
 
   Every claim links to the HN comments behind it.
 - **For people building with AI:** AI Pulse is weekly "Steam charts" of which assistants HN commenters say they use, how they feel about them, and who's switching or locked in. It covers every major provider under the same rules.
+- **For job seekers:** the site's Misc tab counts the 765 HN comments that say HN got someone a job, by year and by route, each linked, and charts HN's two monthly hiring threads crossing over (since 2023, more people posting "hire me" than companies posting jobs). This is a side question done by local tagging, not a long-context claim.
 - **For SubQ:** a reusable pattern for "**reason over a whole corpus by subject**": deterministic selection into full-history dossiers, then one long call per subject, with evidence IDs and ablations. It works for any archive with timestamps and IDs: support tickets, mailing lists, issue trackers, chat logs.
 
 ## 4. Originality
