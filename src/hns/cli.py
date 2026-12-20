@@ -1058,5 +1058,62 @@ def hired_site() -> None:
     print(json.dumps(site(), indent=1))
 
 
+one_app = typer.Typer(no_args_is_help=True, help='"1-star review" headlines: is HN turning into a complaints desk?')
+app.add_typer(one_app, name="onestar")
+
+
+@one_app.command("fetch")
+def onestar_fetch() -> None:
+    """Every story with 100+ points from the public Algolia HN Search API (no author field) -> data/onestar/stories.parquet.
+    The Hugging Face dump froze points and comment counts for Dec 2022-Nov 2023 and Jan-Aug 21 2026."""
+    import json
+
+    from hns.onestar import fetch
+
+    print(json.dumps(fetch(), indent=1))
+
+
+@one_app.command("build")
+def onestar_build() -> None:
+    """Popular non-political titles (Algolia list) -> shuffled 1,000-title files (no model call)."""
+    import json
+
+    from hns.onestar import build, dense_build
+
+    print(json.dumps(build() | dense_build(), indent=1))
+
+
+@one_app.command("run")
+def onestar_run(stage: str = typer.Option("dense", help="dense (every title) or kind (what kind of headline each hit is); both low effort"),
+                effort: str = typer.Option(""), force: bool = typer.Option(False), conc: int = typer.Option(9)) -> None:
+    """One Savant call per file; resumable. Run `kind` after `dense` (it builds its files from the dense hits)."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.onestar import _stage, run, verify_build
+
+    if stage in ("kind", "verify"):  # verify = the retired yes/no re-check
+        print(json.dumps(verify_build()))
+    names = sorted(p.stem for p in _stage(stage)[0].glob("*.txt"))
+
+    async def main():
+        async with new_http(timeout_s=1800, max_conns=16) as http:
+            return await run(http, names, stage, effort or ("high" if stage == "verify" else "low"), force, conc)
+
+    res = asyncio.run(main())
+    print(json.dumps({"files": len(res), "finish": {f: sum(r["finish"] == f for r in res.values()) for f in {r["finish"] for r in res.values()}}}))
+
+
+@one_app.command("publish")
+def onestar_publish() -> None:
+    """Count per year and quarter -> runs/onestar/summary.json and site/data/onestar.json (no model call)."""
+    import json
+
+    from hns.onestar import publish
+
+    print(json.dumps(publish(), indent=1))
+
+
 if __name__ == "__main__":
     app()

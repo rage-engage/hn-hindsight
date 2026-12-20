@@ -402,8 +402,36 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
     </div>
 
     <div id="v-misc" hidden>
+      <div id="os-wrap">
       <section>
         <div class="eyebrow">Misc · side questions</div>
+        <div class="section-head"><h2>Is HN turning into a complaints desk?</h2><span class="note" id="os-count"></span></div>
+        <p class="note" id="os-intro"></p>
+        <div class="stats" id="os-stats" style="margin-top:4px"></div>
+      </section>
+      <section>
+        <div class="card" style="display:grid;gap:12px">
+          <div class="section-head"><h3 id="os-chart-title"></h3><button class="btn" id="os-table-t" type="button">Show as table</button></div>
+          <div class="controls" id="os-legend"></div>
+          <div id="os-chart"></div>
+          <div id="os-table" class="table-wrap" hidden></div>
+          <p class="note" id="os-chart-note"></p>
+        </div>
+      </section>
+      <section id="os-read">
+        <div class="section-head"><h2 id="os-list-title"></h2><span class="note" id="os-list-sub"></span></div>
+        <div class="controls" id="os-filters"></div>
+        <div class="card" style="padding:4px 16px"><ul class="list dense" id="os-list"></ul></div>
+        <button class="btn more" id="os-more" type="button" hidden></button>
+      </section>
+      <section>
+        <div class="section-head"><h2>Who gets the 1-star reviews</h2><span class="note" id="os-tgt-sub"></span></div>
+        <div class="card table-wrap" id="os-targets"></div>
+      </section>
+      <section><p class="callout" id="os-method"></p></section>
+      </div>
+      <div id="hi-wrap">
+      <section>
         <div class="section-head"><h2>Who got hired through Hacker News?</h2><span class="note" id="hi-count"></span></div>
         <p class="note" id="hi-intro"></p>
         <div class="stats" id="hi-stats" style="margin-top:4px"></div>
@@ -446,6 +474,7 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
         </div>
       </section>
       <section><p class="callout" id="hi-method"></p></section>
+      </div>
     </div>
 
     <div id="v-pelican" hidden>
@@ -1114,7 +1143,7 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
       + `${HI.calls} Savant calls across two runs (the first missed some threads), $${HI.list_cost.toFixed(2)} at list price. Quotes are verbatim, at most 20 words.`;
   }
   function hired() {
-    if (!HI) { $("v-misc").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns hired site</span>.</p>`; return; }
+    if (!HI) { $("hi-wrap").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns hired site</span>.</p>`; return; }
     HT = Object.fromEntries(HI.threads.map(t => [t.id, t])); HQ = Object.fromEntries(HI.quotes.map(q => [q.id, q]));
     const ask = HI.rows.filter(r => r[2] === "H" && hiWhere(r) === "a").length;
     $("hi-count").textContent = `${HI.candidates.toLocaleString()} comments read, ${HI.since.slice(0, 4)} to ${ym(HI.last_day)}`;
@@ -1138,6 +1167,81 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
     all(); hiThreads(); hiFlip(); hiMethod();
   }
 
+  // ---------------------------------------------------------------- Misc: "1-star review" headlines
+  let OS = null;
+  const osSt = { year: null, k: null, shown: 25 };
+  const OKEYS = ["W", "A", "L", "D"];
+  const OLAB = { W: ["Says it's bad or got worse", "var(--p1)"], A: ["Accuses it of a scam, fraud or lying", "var(--p2)"],
+    L: ["Banned, locked out or refused", "var(--p3)"], D: ["Warns people off it", "var(--p4)"] };
+  const osYears = () => Object.keys(OS.years).map(Number).sort((a, b) => a - b);
+  const osN = (y, ks) => ks.reduce((a, k) => a + OS.years[y][k], 0);
+  const osPct = (y, ks) => 100 * osN(y, ks) / OS.years[y].stories;
+  const pct1 = v => v.toFixed(1) + "%";
+  function osStats() {
+    const ys = osYears(), all = OKEYS, sh = ys.map(y => osPct(y, all));
+    const lo = ys[sh.indexOf(Math.min(...sh))], hi = ys[sh.indexOf(Math.max(...sh))], last = ys[ys.length - 1];
+    const nAll = ys.reduce((a, y) => a + osN(y, all), 0), sAll = ys.reduce((a, y) => a + OS.years[y].stories, 0);
+    $("os-stats").innerHTML = [[nAll.toLocaleString(), `1-star headlines among ${sAll.toLocaleString()} popular stories`],
+      [pct1(osPct(last, all)), `of ${last}'s popular stories (to ${OS.last_date.slice(5).replace("-", "/")})`],
+      [pct1(osPct(hi, all)), `the peak, in ${hi}`], [pct1(osPct(lo, all)), `the low, in ${lo}`]]
+      .map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
+  }
+  function osChart() {
+    const ys = osYears(), ks = osSt.k ? [osSt.k] : OKEYS;
+    const vals = ys.map(y => osPct(y, ks)), vmax = Math.max(...vals, 0.1);
+    const step = nice(vmax / 4), max = Math.ceil(vmax * 1.08 / step) * step;
+    $("os-chart-title").textContent = `Share of popular stories that are 1-star headlines${osSt.k ? ": " + OLAB[osSt.k][0].toLowerCase() : ""}, by year`;
+    const tot = Object.fromEntries(OKEYS.map(k => [k, ys.reduce((a, y) => a + OS.years[y][k], 0)]));
+    $("os-legend").innerHTML = OKEYS.map(k => `<button type="button" class="chip" data-k="${k}" aria-pressed="${osSt.k === k}" title="Only these"><i class="sw" style="background:${OLAB[k][1]}"></i>${OLAB[k][0]}<span>${tot[k].toLocaleString()}</span></button>`).join("");
+    let g = "";
+    for (let v = 0; v <= max + 1e-9; v += step) g += `<div class="yb-g${v === 0 ? " base" : ""}" style="bottom:calc(24px + (100% - 24px) * ${(v / max).toFixed(4)})"><span>${+v.toFixed(2)}%</span></div>`;
+    const lo = ys[vals.indexOf(Math.min(...vals))], hi = ys[vals.indexOf(Math.max(...vals))], last = ys[ys.length - 1];
+    const cols = ys.map((y, i) => {
+      const n = osN(y, ks), parts = ks.filter(k => OS.years[y][k]).map(k => `${OS.years[y][k]} ${OLAB[k][0].toLowerCase()}`);
+      const tip = `${y}: ${n.toLocaleString()} of ${OS.years[y].stories.toLocaleString()} popular stories (${pct1(vals[i])})${ks.length > 1 ? ". " + parts.join(", ") : ""}. Click to read them.`;
+      const segs = ks.filter(k => OS.years[y][k]).map(k => `<i style="flex:${OS.years[y][k]} 1 0;background:${OLAB[k][1]}"></i>`).join("");
+      const lab = y === osSt.year || y === hi || y === lo || y === last;
+      return `<button type="button" class="yb-col" data-y="${y}" aria-pressed="${osSt.year === y}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">${lab ? `<span class="v">${pct1(vals[i])}</span>` : ""}<span class="yb-stack" style="height:${(vals[i] / max * 100).toFixed(2)}%">${segs}</span><small>${y}</small></button>`;
+    }).join("");
+    $("os-chart").innerHTML = `<div class="yb${osSt.year ? " has-sel" : ""}" role="group" aria-label="${esc($("os-chart-title").textContent)}">${g}<div class="yb-cols">${cols}</div></div>`;
+    $("os-table").innerHTML = `<table><thead><tr><th>Year</th><th class="n">Popular stories</th>${OKEYS.map(k => `<th class="n">${OLAB[k][0]}</th>`).join("")}<th class="n">1-star</th><th class="n">Share</th><th class="n">Politics (count only, not read)</th></tr></thead><tbody>${
+      ys.map(y => `<tr><td>${y}</td><td class="n">${OS.years[y].stories.toLocaleString()}</td>${OKEYS.map(k => `<td class="n">${OS.years[y][k]}</td>`).join("")}<td class="n"><b>${osN(y, OKEYS)}</b></td><td class="n">${pct1(osPct(y, OKEYS))}</td><td class="n">${(OS.political_count_only[y] || 0).toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
+    $("os-chart-note").innerHTML = OS.chart_note || "";
+  }
+  function osRows() { return OS.rows.filter(r => (!osSt.year || +r[1].slice(0, 4) === osSt.year) && (!osSt.k || r[3] === osSt.k)); }
+  function osList() {
+    const rows = osRows();
+    $("os-list-title").innerHTML = `${rows.length.toLocaleString()} 1-star headlines${osSt.year ? " in " + osSt.year : ""}${osSt.k ? " · " + esc(OLAB[osSt.k][0].toLowerCase()) : ""}`;
+    $("os-list-sub").textContent = "most points first; each links to the story on HN";
+    $("os-filters").innerHTML = [osSt.year && `<button type="button" class="chip x" data-clear="year">${osSt.year}</button>`,
+      osSt.k && `<button type="button" class="chip x" data-clear="k"><i class="sw" style="background:${OLAB[osSt.k][1]}"></i>${esc(OLAB[osSt.k][0])}</button>`].filter(Boolean).join("")
+      || `<span class="note">Showing every year. Click a bar or a color to narrow it down.</span>`;
+    $("os-list").innerHTML = rows.slice(0, osSt.shown).map(r => `<li><div class="when">${ym(r[1])}</div><div><p class="claim">${esc(r[5])}</p><div class="meta"><span><i class="sw" style="background:${OLAB[r[3]][1]}"></i>${esc(r[4])} · ${r[2].toLocaleString()} points</span></div></div><a class="mono" href="${item(r[0])}" target="_blank" rel="noopener">open ↗</a></li>`).join("")
+      || `<li class="empty" style="display:block">None for this pick.</li>`;
+    const left = rows.length - osSt.shown;
+    $("os-more").hidden = left <= 0; $("os-more").textContent = `Show ${Math.min(25, left)} more (${left.toLocaleString()} left)`;
+  }
+  function osTargets() {
+    const eras = Object.keys(OS.targets_by_era);
+    $("os-tgt-sub").textContent = "the companies and products named most often, by era";
+    const rows = Math.max(...eras.map(e => OS.targets_by_era[e].length));
+    $("os-targets").innerHTML = `<table><thead><tr><th>#</th>${eras.map(e => `<th>${e.replace("-", "–")}</th>`).join("")}</tr></thead><tbody>${
+      Array.from({ length: rows }, (_, i) => `<tr><td class="mono">${i + 1}</td>${eras.map(e => { const t = OS.targets_by_era[e][i]; return `<td>${t ? `${esc(t[0])} <span class="note">${t[1]}</span>` : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  function onestar() {
+    if (!OS) { $("os-wrap").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns onestar publish</span>.</p>`; return; }
+    $("os-count").textContent = `${osYears().reduce((a, y) => a + OS.years[y].stories, 0).toLocaleString()} popular stories read, 2009 to ${ym(OS.last_date)}`;
+    $("os-intro").innerHTML = OS.intro;
+    $("os-method").innerHTML = OS.method;
+    const all = () => { osChart(); osList(); };
+    $("os-legend").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; osSt.k = osSt.k === b.dataset.k ? null : b.dataset.k; osSt.shown = 25; all(); });
+    $("os-chart").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (!b) return; const y = +b.dataset.y; osSt.year = osSt.year === y ? null : y; osSt.shown = 25; all(); });
+    $("os-filters").addEventListener("click", e => { const b = e.target.closest("[data-clear]"); if (!b) return; osSt[b.dataset.clear] = null; osSt.shown = 25; all(); });
+    $("os-more").addEventListener("click", () => { osSt.shown += 25; osList(); });
+    $("os-table-t").addEventListener("click", () => { const t = $("os-table"), show = t.hidden; t.hidden = !show; $("os-chart").hidden = show; $("os-table-t").textContent = show ? "Show as chart" : "Show as table"; });
+    osStats(); all(); osTargets();
+  }
+
   function route() {
     const h = location.hash.replace("#", "") || "predictions";
     const views = ["predictions", "never-fixed", "changed-its-mind", "ai-pulse", "new-to-the-model", "misc", "how-it-works", "pelican"];
@@ -1149,11 +1253,11 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
 
   const opt = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([...["data/meta.json", "data/l1.json", "data/l2.json", "data/l3.json"].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); })),
-    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json"), opt("data/pelican.json"), opt("data/hired.json")])
-    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd, pe, hi]) => {
-      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd; PE = pe; HI = hi;
+    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json"), opt("data/pelican.json"), opt("data/hired.json"), opt("data/onestar.json")])
+    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd, pe, hi, os]) => {
+      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd; PE = pe; HI = hi; OS = os;
       st.sub = [...L1.subjects].sort((a, b) => judged(b.c) - judged(a.c))[0].id;
-      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); pelican(); hired(); route();
+      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); pelican(); hired(); onestar(); route();
     })
     .catch(err => { $("v-predictions").innerHTML = `<p class="empty">The data files didn't load (${esc(err.message)}). Run <span class="mono">hns site</span> and serve the site folder.</p>`; });
   route();
