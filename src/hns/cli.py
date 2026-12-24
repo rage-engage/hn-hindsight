@@ -1115,5 +1115,79 @@ def onestar_publish() -> None:
     print(json.dumps(publish(), indent=1))
 
 
+wv_app = typer.Typer(no_args_is_help=True, help="Waves: the topics HN got swept up in, and how big each one was.")
+app.add_typer(wv_app, name="waves")
+
+
+@wv_app.command("fetch")
+def waves_fetch(since: str = typer.Option("2026-12-01")) -> None:
+    """Top up the onestar story list with recent stories (10+ points) from the public Algolia API (no author field)."""
+    import json
+
+    from hns.waves import fetch_recent
+
+    print(json.dumps(fetch_recent(since), indent=1))
+
+
+@wv_app.command("build")
+def waves_build() -> None:
+    """Popular non-political titles -> history.txt (date order) and shuffled 1,000-title tag files; complaint candidates (no model call)."""
+    import json
+
+    from hns.waves import build, complaints_build
+
+    print(json.dumps(build() | {"complaints": complaints_build()}, indent=1))
+
+
+@wv_app.command("discover")
+def waves_discover(pilot: bool = typer.Option(False, help="every 10th title only"), effort: str = typer.Option("high"),
+                   force: bool = typer.Option(False)) -> None:
+    """One Savant call over every popular title in date order: it names the waves (resumable)."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.waves import catalog, discover
+
+    async def main():
+        async with new_http(timeout_s=3600, max_conns=4) as http:
+            return await discover(http, pilot, effort, force)
+
+    d = asyncio.run(main())
+    print(json.dumps({"usage": d["usage"], "finish": d["finish"], "waves": [w["name"] for w in catalog(pilot)["waves"]]}, indent=1))
+
+
+@wv_app.command("run")
+def waves_run(stage: str = typer.Option("tag", help="tag (every title) or complaints; add -pilot to use the pilot catalog"),
+              files: str = typer.Option("", help="comma-separated file names (default: all)"),
+              effort: str = typer.Option("low"), force: bool = typer.Option(False), conc: int = typer.Option(9)) -> None:
+    """One Savant call per file; resumable."""
+    import asyncio
+    import json
+
+    from hns.client import new_http
+    from hns.waves import _stage, run
+
+    names = files.split(",") if files else sorted(p.stem for p in _stage(stage)[0].glob("*.txt"))
+
+    async def main():
+        async with new_http(timeout_s=1800, max_conns=16) as http:
+            return await run(http, names, stage, effort, force, conc)
+
+    res = asyncio.run(main())
+    print(json.dumps({"files": len(res), "finish": {f: sum(r["finish"] == f for r in res.values()) for f in {r["finish"] for r in res.values()}},
+                      "list_cost": round(sum(r["usage"]["list_cost"] for r in res.values()), 3)}))
+
+
+@wv_app.command("publish")
+def waves_publish() -> None:
+    """Monthly counts per wave and family -> runs/waves/summary.json and site/data/waves.json (no model call)."""
+    import json
+
+    from hns.waves import publish
+
+    print(json.dumps(publish(), indent=1))
+
+
 if __name__ == "__main__":
     app()

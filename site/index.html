@@ -177,6 +177,7 @@ ul.list.single li { grid-template-columns: minmax(0, 1fr); }
 .viz .gl { stroke: var(--grid); stroke-width: 1; }
 .viz .zero { stroke: var(--faint); stroke-width: 1; }
 .viz .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.viz .ln.faint { stroke-width: 1.25; opacity: .5; }
 .viz .lbl { font-family: var(--font-body); font-size: 12px; font-weight: 600; }
 .viz .cross { stroke: var(--faint); stroke-width: 1; }
 .viz .ev { stroke: var(--surface); stroke-width: 1.5; cursor: default; }
@@ -402,9 +403,35 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
     </div>
 
     <div id="v-misc" hidden>
-      <div id="os-wrap">
+      <div id="wv-wrap">
       <section>
         <div class="eyebrow">Misc · side questions</div>
+        <div class="section-head"><h2>HN goes through waves. Was any of them like AI?</h2><span class="note" id="wv-count"></span></div>
+        <p class="note" id="wv-intro"></p>
+        <div class="stats" id="wv-stats" style="margin-top:4px"></div>
+      </section>
+      <section>
+        <div class="card" style="display:grid;gap:12px">
+          <div class="section-head"><h3 id="wv-chart-title"></h3><button class="btn" id="wv-table-t" type="button">Show as table</button></div>
+          <div class="controls" id="wv-fams"></div>
+          <div class="legend" id="wv-legend"></div>
+          <div id="wv-chart"></div>
+          <div id="wv-table" class="table-wrap" hidden></div>
+          <p class="note" id="wv-chart-note"></p>
+        </div>
+      </section>
+      <section>
+        <div class="section-head"><h2 id="wv-list-title"></h2><span class="note" id="wv-list-sub"></span></div>
+        <div class="card table-wrap" id="wv-waves"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2 id="wv-cp-title"></h2><span class="note" id="wv-cp-sub"></span></div>
+        <div class="card" style="padding:4px 16px"><ul class="list dense" id="wv-complaints"></ul></div>
+      </section>
+      <section><p class="callout" id="wv-method"></p></section>
+      </div>
+      <div id="os-wrap">
+      <section>
         <div class="section-head"><h2>Is HN turning into a complaints desk?</h2><span class="note" id="os-count"></span></div>
         <p class="note" id="os-intro"></p>
         <div class="stats" id="os-stats" style="margin-top:4px"></div>
@@ -781,22 +808,24 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
     for (const s of series) {
       let d = "", pen = false;
       s.vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true; });
-      g += `<path class="ln" d="${d}" style="stroke:${s.color}"/>`;
+      g += `<path class="ln${s.faint ? " faint" : ""}" d="${d}" style="stroke:${s.color}"/>`;
       const li = s.vals.map((v, i) => v == null ? -1 : i).filter(i => i >= 0).pop();
-      if (li != null && li >= 0) { g += `<circle cx="${x(li)}" cy="${y(s.vals[li])}" r="3.5" style="fill:${s.color}"/>`; ends.push({ s, yv: y(s.vals[li]) }); }
+      if (!s.faint && li != null && li >= 0) { g += `<circle cx="${x(li)}" cy="${y(s.vals[li])}" r="3.5" style="fill:${s.color}"/>`; ends.push({ s, yv: y(s.vals[li]) }); }
     }
     if (o.endLabels) {
       ends.sort((a, b2) => a.yv - b2.yv);
-      for (let i = 1; i < ends.length; i++) ends[i].yv = Math.max(ends[i].yv, ends[i - 1].yv + 15);
-      for (const e of ends) g += `<text class="lbl" x="${W - r + 10}" y="${e.yv + 4}" style="fill:var(--ink)">${esc(e.s.name)}</text>`;
+      const lab = ends.filter(e => !e.s.nolabel);
+      for (let i = 1; i < lab.length; i++) lab[i].yv = Math.max(lab[i].yv, lab[i - 1].yv + 15);
+      for (const e of ends) if (!e.s.nolabel) g += `<text class="lbl" x="${W - r + 10}" y="${e.yv + 4}" style="fill:var(--ink)">${esc(e.s.name)}</text>`;
     }
     if (o.events) {
       const ey = H - b + 34;
-      g += `<text x="${l - 8}" y="${ey + 4}" text-anchor="end">events</text>`;
+      g += `<text x="${l - 8}" y="${ey + 4}" text-anchor="end">${esc(o.eventsLabel || "events")}</text>`;
       for (const e of o.events) {
         const i = mi(e.date.slice(0, 7)); if (i < 0) continue;
         const dx = x(i) + (+e.date.slice(8, 10) / 31) * (W - l - r) / Math.max(1, n - 1);
-        g += `<circle class="ev" cx="${dx.toFixed(1)}" cy="${ey}" r="5" style="fill:${PCOL[e.p] || "var(--faint)"}" tabindex="0" data-tip="${esc(ym(e.date))} · ${esc(PNAME(e.p))}: ${esc(e.what)}"><title>${esc(e.what)}</title></circle>`;
+        const dot = `<circle class="ev" cx="${dx.toFixed(1)}" cy="${ey}" r="${e.r || 5}" style="fill:${e.color || PCOL[e.p] || "var(--faint)"}" tabindex="0" data-tip="${esc(e.tip || `${ym(e.date)} · ${PNAME(e.p)}: ${e.what}`)}"><title>${esc(e.what || e.tip)}</title></circle>`;
+        g += e.href ? `<a href="${e.href}" target="_blank" rel="noopener">${dot}</a>` : dot;
       }
     }
     g += `<line class="cross" id="${o.id}-x" x1="0" x2="0" y1="${t}" y2="${H - b}" visibility="hidden"/>`;
@@ -1242,6 +1271,101 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
     osStats(); all(); osTargets();
   }
 
+  // ---------------------------------------------------------------- Misc: waves
+  let WV = null;
+  const wvSt = { view: null, focus: null };
+  const WCOL = ["var(--p1)", "var(--p2)", "var(--p3)", "var(--p4)", "var(--p5)", "var(--p6)"];
+  let wvColor = {};
+  function wvRoll(c) {  // centered 3-month share, as in waves.py _roll
+    const n = WV.n, out = [];
+    for (let j = 0; j < n.length; j++) {
+      let s = 0, h = 0; for (let k = Math.max(0, j - 1); k <= Math.min(n.length - 1, j + 1); k++) { s += n[k]; h += c[k]; }
+      out.push(s >= 300 ? 100 * h / s : null);
+    }
+    return out;
+  }
+  const wvWave = code => WV.waves.find(w => w.code === code);
+  const wvCounts = key => key.startsWith("g:") ? WV.family_counts[key.slice(2)] : WV.wave_counts[key];
+  const wvKeyOf = code => { const w = wvWave(code); return WV.groups.some(g => g.name === w.family) ? "g:" + w.family : code; };
+  function wvSeries() {
+    if (wvSt.view) {
+      const ws = WV.waves.filter(w => w.family === wvSt.view);
+      return ws.map((w, i) => ({ k: w.code, name: w.name, color: WCOL[i % WCOL.length], vals: wvRoll(WV.wave_counts[w.code]) }));
+    }
+    return WV.series.map(x => {
+      const on = wvColor[x.key] || x.key === wvSt.focus;
+      return { k: x.key, name: x.name, color: wvColor[x.key] || (x.key === wvSt.focus ? "var(--ink)" : "var(--faint)"), faint: !on, nolabel: x.key !== "g:AI" && x.key !== wvSt.focus, vals: wvRoll(wvCounts(x.key)) };
+    }).sort((a, b) => b.faint - a.faint);
+  }
+  function wvChart() {
+    const series = wvSeries(), months = WV.months;
+    const vmax = Math.max(...series.flatMap(s => s.vals.filter(v => v != null)));
+    const step = vmax > 30 ? 10 : vmax > 12 ? 5 : vmax > 5 ? 2 : 1, max = Math.ceil(vmax / step) * step;
+    const ticks = []; for (let v = 0; v <= max + 1e-9; v += step) ticks.push(v);
+    const fmt = v => Math.round(v) + "%";
+    const cps = WV.complaints.filter(c => !wvSt.view || c.family === wvSt.view);
+    const cColor = c => wvSt.view ? (series.find(s => s.k === c.code) || {}).color || "var(--faint)" : (wvColor[wvKeyOf(c.code)] || (wvKeyOf(c.code) === wvSt.focus ? "var(--ink)" : "var(--faint)"));
+    const events = cps.map(c => ({ date: c.date, color: cColor(c), r: c.points >= 200 ? 6 : 4,
+      tip: `${ym(c.date)} · ${c.title} (${c.points.toLocaleString()} points)`, what: c.title, href: item(c.id) }));
+    const title = wvSt.view ? `${wvSt.view}: each wave's share of popular stories` : "Share of popular stories in each wave";
+    $("wv-chart-title").textContent = title + ", 3-month average";
+    const ch = lineChart(months, series, { id: "wvc", h: 380, max, ticks, fmt, endLabels: true, events, eventsLabel: "“too much”",
+      label: title, tip: i => `${ym(months[i])}: ` + series.map(s => [s.name, s.vals[i]]).filter(r => r[1] != null && r[1] >= 0.05)
+        .sort((a, b) => b[1] - a[1]).slice(0, 6).map(([nm, v]) => `${nm} ${v.toFixed(1)}%`).join(" · ") });
+    $("wv-chart").innerHTML = ch.html; ch.wire($("wv-chart"));
+    $("wv-legend").innerHTML = series.filter(s => !s.faint).sort((a, b) => Math.max(...b.vals.filter(v => v != null)) - Math.max(...a.vals.filter(v => v != null)))
+      .map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("") + (wvSt.view ? "" : `<span>Gray: the other ${series.filter(s => s.faint).length} waves</span>`);
+    const years = [...new Set(months.map(m => m.slice(0, 4)))];
+    const yr = c => years.map(y => { let s = 0, h = 0; months.forEach((m, j) => { if (m.startsWith(y)) { s += WV.n[j]; h += c[j]; } }); return s ? 100 * h / s : null; });
+    const rows = series.slice().reverse().map(x => [x.name, wvSt.view ? WV.wave_counts[x.k] : wvCounts(x.k)]);
+    rows.sort((a, b) => Math.max(...yr(b[1])) - Math.max(...yr(a[1])));
+    $("wv-table").innerHTML = `<table><thead><tr><th>Wave</th>${years.map(y => `<th class="n">${y}</th>`).join("")}</tr></thead><tbody>${
+      rows.map(([nm, c]) => `<tr><td>${esc(nm)}</td>${yr(c).map(v => `<td class="n">${v == null ? "–" : v.toFixed(1)}</td>`).join("")}</tr>`).join("")}
+      <tr><td class="note">Popular stories</td>${years.map(y => `<td class="n note">${months.reduce((a, m, j) => a + (m.startsWith(y) ? WV.n[j] : 0), 0).toLocaleString()}</td>`).join("")}</tr></tbody></table>`;
+    $("wv-fams").innerHTML = `<button type="button" class="chip" data-view="" aria-pressed="${!wvSt.view}">All waves</button>` +
+      WV.groups.map(g => `<button type="button" class="chip" data-view="${esc(g.name)}" aria-pressed="${wvSt.view === g.name}"><i class="sw" style="background:${wvColor["g:" + g.name] || "var(--faint)"}"></i>${esc(g.name)}'s ${g.codes.length} waves</button>`).join("") +
+      (wvSt.focus && !wvSt.view ? `<button type="button" class="chip x" data-focus="">${esc(WV.series.find(x => x.key === wvSt.focus).name)} ✕</button>` : "");
+    $("wv-chart-note").innerHTML = wvSt.view ? "" : WV.chart_note || "";
+  }
+  function wvWaves() {
+    const ws = WV.waves.filter(w => !wvSt.view || w.family === wvSt.view).sort((a, b) => b.share - a.share);
+    $("wv-list-title").textContent = wvSt.view ? `${wvSt.view}'s ${ws.length} waves` : (WV.named > WV.waves.length ? `${WV.waves.length} of the ${WV.named} waves Savant named` : `All ${WV.waves.length} waves Savant named`);
+    $("wv-list-sub").textContent = "peak = highest 3-month share of popular stories; click a wave to draw it next to AI";
+    const last = ym(WV.last_date);
+    $("wv-waves").innerHTML = `<table><thead><tr><th>Wave</th><th>Family</th><th class="n">Peak</th><th>When</th><th class="n">${last.split(" ")[0]} ${last.split(" ")[1]}</th><th class="n">Stories</th><th>Biggest story</th></tr></thead><tbody>${
+      ws.map(w => { const t = w.top[0], key = wvKeyOf(w.code); return `<tr><td><button type="button" class="chip" data-wave="${w.code}" aria-pressed="${wvSt.focus === key && !wvSt.view}"><i class="sw" style="background:${wvColor[key] || "var(--faint)"}"></i>${esc(w.name)}</button></td><td class="note">${esc(w.family)}</td><td class="n">${w.share.toFixed(1)}%</td><td class="mono" style="white-space:nowrap">${ym(w.month + "-01")}</td><td class="n">${w.last.toFixed(1)}%</td><td class="n">${w.total.toLocaleString()}</td><td>${t ? `<a href="${item(t.id)}" target="_blank" rel="noopener">${esc(t.title)}</a> <span class="note">${t.date.slice(0, 4)}</span>` : ""}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+  function wvComplaints() {
+    const keep = c => wvSt.view ? c.family === wvSt.view : !wvSt.focus || wvKeyOf(c.code) === wvSt.focus;
+    const cps = WV.complaints.filter(keep).slice().sort((a, b) => b.date.localeCompare(a.date));
+    const what = wvSt.view || (wvSt.focus ? WV.series.find(x => x.key === wvSt.focus).name : "X");
+    $("wv-cp-title").textContent = `${cps.length} “too much ${what}” post${cps.length === 1 ? "" : "s"}`;
+    $("wv-cp-sub").textContent = "posts complaining that a topic is taking over HN, 10+ points, newest first";
+    $("wv-complaints").innerHTML = cps.map(c => `<li><div class="when">${ym(c.date)}</div><div><p class="claim">${esc(c.title)}</p><div class="meta"><span><i class="sw" style="background:${wvColor[wvKeyOf(c.code)] || "var(--faint)"}"></i>${esc(wvWave(c.code).name)} · ${c.points.toLocaleString()} points</span></div></div><a class="mono" href="${item(c.id)}" target="_blank" rel="noopener">open ↗</a></li>`).join("")
+      || `<li class="empty" style="display:block">None for this pick.</li>`;
+  }
+  function waves() {
+    if (!WV) { $("wv-wrap").innerHTML = `<p class="empty">Not built yet. Run <span class="mono">hns waves publish</span>.</p>`; return; }
+    WV.series.slice(0, WCOL.length).forEach((x, i) => { wvColor[x.key] = WCOL[i]; });
+    $("wv-count").textContent = `${WV.stories.toLocaleString()} popular stories read, 2009 to ${ym(WV.last_date)}`;
+    $("wv-intro").innerHTML = WV.intro || "";
+    $("wv-method").innerHTML = WV.method || "";
+    $("wv-stats").innerHTML = (WV.stats || []).map(([b, t]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+    const all = () => { wvChart(); wvWaves(); wvComplaints(); };
+    const pick = e => {
+      const v = e.target.closest("[data-view]"), f = e.target.closest("[data-focus]"), w = e.target.closest("[data-wave]");
+      if (v) { wvSt.view = v.dataset.view || null; wvSt.focus = null; }
+      else if (f) wvSt.focus = null;
+      else if (w) { const key = wvKeyOf(w.dataset.wave);
+        if (key.startsWith("g:")) { wvSt.view = key.slice(2); wvSt.focus = null; } else { wvSt.view = null; wvSt.focus = wvSt.focus === key ? null : key; } }
+      else return;
+      all();
+    };
+    $("wv-fams").addEventListener("click", pick); $("wv-waves").addEventListener("click", pick);
+    $("wv-table-t").addEventListener("click", () => { const t = $("wv-table"), show = t.hidden; t.hidden = !show; $("wv-chart").hidden = show; $("wv-table-t").textContent = show ? "Show as chart" : "Show as table"; });
+    all();
+  }
+
   function route() {
     const h = location.hash.replace("#", "") || "predictions";
     const views = ["predictions", "never-fixed", "changed-its-mind", "ai-pulse", "new-to-the-model", "misc", "how-it-works", "pelican"];
@@ -1253,11 +1377,11 @@ ul.list.dense a.mono { font-size: 12px; white-space: nowrap; }
 
   const opt = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([...["data/meta.json", "data/l1.json", "data/l2.json", "data/l3.json"].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); })),
-    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json"), opt("data/pelican.json"), opt("data/hired.json"), opt("data/onestar.json")])
-    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd, pe, hi, os]) => {
-      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd; PE = pe; HI = hi; OS = os;
+    opt("data/aipulse.json"), opt("data/launches.json"), opt("data/l4.json"), opt("data/ablation.json"), opt("data/newtech.json"), opt("data/newtech_discover.json"), opt("data/pelican.json"), opt("data/hired.json"), opt("data/onestar.json"), opt("data/waves.json")])
+    .then(([m, l1, l2, l3, ap, ev, j4, ab, nt, nd, pe, hi, os, wv]) => {
+      M = m; L1 = l1; L2 = l2; L3 = l3; AP = ap; EV = ev || []; J4 = j4; AB = ab; NT = nt; ND = nd; PE = pe; HI = hi; OS = os; WV = wv;
       st.sub = [...L1.subjects].sort((a, b) => judged(b.c) - judged(a.c))[0].id;
-      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); pelican(); hired(); onestar(); route();
+      stats(); eraChart(); calls(); rail(); detail(); neverFixed(); changed(); aiPulse(); newTech(); newDiscover(); method(); pelican(); hired(); waves(); onestar(); route();
     })
     .catch(err => { $("v-predictions").innerHTML = `<p class="empty">The data files didn't load (${esc(err.message)}). Run <span class="mono">hns site</span> and serve the site folder.</p>`; });
   route();
